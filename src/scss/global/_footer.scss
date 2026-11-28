@@ -24,7 +24,7 @@
 	// Align the final text baseline with the top of Short Logo in either language.
 	padding-bottom: calc(var(--sidebar-short-logo-inset) - var(--footer-baseline-descent));
 
-	> .container {
+	>.container {
 		display: flex;
 	}
 
@@ -34,7 +34,8 @@
 
 		.footer__address {
 			max-width: none;
-			> span {
+
+			>span {
 				white-space: normal;
 			}
 		}
@@ -98,7 +99,7 @@
 		align-content: space-between;
 		align-items: last baseline;
 
-		> div {
+		>div {
 			width: auto;
 			min-width: 0;
 			padding: 0;
@@ -107,13 +108,15 @@
 
 		@media (min-width: $md6) {
 			grid-template-columns: repeat(3, 1fr);
-			// Allow for the heading's CSS line box instead of Figma's trimmed text box.
-			row-gap: min(#{rem(24)}, calc(var(--footer-height) - var(--footer-padding-top) - var(--sidebar-short-logo-inset) + var(--footer-baseline-descent) - #{rem(12 + 60)}));
+			align-content: start;
+			align-items: start;
+			row-gap: #{rem(23)};
 		}
 
 		@media (min-width: $md3) {
 			grid-template-columns: repeat(4, 1fr);
 			align-content: end;
+			align-items: last baseline;
 		}
 	}
 
@@ -139,12 +142,12 @@
 			display: contents;
 		}
 
-		> .row {
+		>.row {
 			@media (min-width: $md6) and (max-width: $md3) {
 				display: contents;
 			}
 
-			> div {
+			>div {
 				@media (min-width: $md6) and (max-width: $md3) {
 					width: auto;
 					padding: 0;
@@ -152,7 +155,7 @@
 				}
 			}
 
-			> div:last-child {
+			>div:last-child {
 				@media (min-width: $md6) and (max-width: $md3) {
 					grid-column: 2 / -1;
 				}
@@ -270,7 +273,7 @@
 			line-height: math.div(21, 18);
 		}
 
-		> span {
+		>span {
 			@media (min-width: $md6) {
 				display: block;
 				white-space: nowrap;

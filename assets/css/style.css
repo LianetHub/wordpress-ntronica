@@ -4696,7 +4696,12 @@ body.has-cookie-notice .site-body {
   .footer__grid {
     -ms-grid-columns: (1fr)[3];
     grid-template-columns: repeat(3, 1fr);
-    row-gap: min(1.5rem, var(--footer-height) - var(--footer-padding-top) - var(--sidebar-short-logo-inset) + var(--footer-baseline-descent) - 4.5rem);
+    -ms-flex-line-pack: start;
+        align-content: start;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: start;
+    row-gap: 1.4375rem;
   }
 
   .footer__year {
@@ -6985,6 +6990,9 @@ body.has-cookie-notice .site-body {
     grid-template-columns: repeat(4, 1fr);
     -ms-flex-line-pack: end;
         align-content: end;
+    -webkit-box-align: last baseline;
+        -ms-flex-align: last baseline;
+            align-items: last baseline;
   }
 
   .footer__copy .row {

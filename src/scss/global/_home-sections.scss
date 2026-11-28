@@ -419,7 +419,7 @@
 	// info__title
 	&__title {
 		body.lang-ru & {
-			@media (max-width: ($md6 - 0.02px)) {
+			@media (max-width: $md6) {
 				line-height: 1.1;
 			}
 		}

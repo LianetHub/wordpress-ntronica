@@ -135,17 +135,17 @@
 			}
 		}
 
-		@media (min-width: $md6) and (max-width: ($md3 - 0.02px)) {
+		@media (min-width: $md6) and (max-width: $md3) {
 			display: contents;
 		}
 
 		> .row {
-			@media (min-width: $md6) and (max-width: ($md3 - 0.02px)) {
+			@media (min-width: $md6) and (max-width: $md3) {
 				display: contents;
 			}
 
 			> div {
-				@media (min-width: $md6) and (max-width: ($md3 - 0.02px)) {
+				@media (min-width: $md6) and (max-width: $md3) {
 					width: auto;
 					padding: 0;
 					margin: 0;
@@ -153,7 +153,7 @@
 			}
 
 			> div:last-child {
-				@media (min-width: $md6) and (max-width: ($md3 - 0.02px)) {
+				@media (min-width: $md6) and (max-width: $md3) {
 					grid-column: 2 / -1;
 				}
 			}

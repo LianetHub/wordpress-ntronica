@@ -249,14 +249,17 @@
 					width: math.percentage(math.div(8, 12));
 					margin-left: math.percentage(math.div(4, 12));
 				}
+
 				@media (min-width: $md5) {
 					width: math.percentage(math.div(7, 12));
 					margin-left: math.percentage(math.div(5, 12));
 				}
+
 				@media (min-width: $md3) {
 					width: 50%;
 					margin-left: 50%;
 				}
+
 				@media (min-width: $md2) {
 					width: math.percentage(math.div(5, 12));
 					margin-left: math.percentage(math.div(7, 12));
@@ -301,8 +304,15 @@
 
 			body.lang-ru & {
 				max-width: none;
-				@media (max-width: ($md6 - 0.02px)) {
+
+				@media (max-width: $md6) {
 					font-size: clamp(#{rem(20)}, calc((100vw - #{rem(132)}) / 9.1), #{rem(42)});
+				}
+			}
+
+			body.lang-en & {
+				@media (max-width: $md6) {
+					font-size: clamp(#{rem(20)}, calc((100vw - #{rem(132)}) / 7.7), #{rem(42)});
 				}
 			}
 		}

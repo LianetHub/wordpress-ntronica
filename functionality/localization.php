@@ -49,6 +49,8 @@ function ntronica_ui_text($english)
 		'Error Loading Page' => 'Не удалось загрузить страницу',
 		'RESULTS: ' => 'НАЙДЕНО: ',
 		'Nothing found.' => 'Ничего не найдено.',
+		'Results' => 'Результаты',
+		'Sorry, we couldn’t find anything matching your search' => 'К сожалению, по вашему запросу ничего не найдено',
 		'No products found in this category.' => 'В этой категории пока нет оборудования.',
 		'Error 404' => 'Ошибка 404',
 		'Sorry, we can’t find the page you are looking for. It may have been moved, deleted or the address may be incorrect' => 'Не удалось найти страницу. Возможно, она была перемещена или удалена, либо в адресе допущена ошибка.',

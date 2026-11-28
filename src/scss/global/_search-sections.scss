@@ -2,6 +2,46 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
+.utility--search {
+	.utility__form {
+		@media (min-width: $md2) {
+			margin-top: rem(56);
+		}
+
+		@media (min-width: $md1) {
+			margin-top: rem(76);
+		}
+	}
+
+	.search-form--page .search-form__input {
+		@media (min-width: $md2) {
+			min-height: rem(34);
+			padding-top: 0;
+			padding-bottom: rem(2);
+		}
+
+		@media (min-width: $md1) {
+			min-height: rem(41);
+			padding-top: rem(8);
+			padding-bottom: rem(4);
+		}
+	}
+
+	.utility__count {
+		@media (min-width: $md2) {
+			margin-bottom: rem(90);
+		}
+
+		@media (min-width: $md1) {
+			margin-bottom: rem(110);
+		}
+
+		&.utility__count--empty {
+			margin-bottom: rem(24);
+		}
+	}
+}
+
 .search-card {
 	display: flex;
 	flex-direction: column;
@@ -32,6 +72,14 @@
 	&__title {
 		transition: color 0.1s ease-in-out;
 		color: $color-muted;
+
+		@media (min-width: $md2) {
+			line-height: math.div(30, 28);
+		}
+
+		@media (min-width: $md1) {
+			line-height: math.div(34, 36);
+		}
 	}
 
 	// search-card__excerpt

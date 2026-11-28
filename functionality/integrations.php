@@ -133,6 +133,9 @@ add_filter(
 			$label    = isset($crumb[0]) ? (string) $crumb[0] : '';
 			$url      = isset($crumb[1]) ? (string) $crumb[1] : '';
 			$is_last  = (int) $key === $last;
+			if (is_search() && $is_last) {
+				$label = ntronica_ui_text('Results');
+			}
 			$li_class = $is_last ? 'breadcrumbs__item breadcrumbs__item--last' : 'breadcrumbs__item';
 
 			$output .= '<li class="' . esc_attr($li_class) . '">';

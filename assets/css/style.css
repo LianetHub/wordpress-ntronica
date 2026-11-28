@@ -2552,6 +2552,10 @@ body.lang-ru .info .info__list {
   font-style: italic;
 }
 
+.utility--search .utility__count.utility__count--empty {
+  margin-bottom: 1.5rem;
+}
+
 .search-card {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -8261,6 +8265,24 @@ body.has-cookie-notice .site-body {
     margin-bottom: 5.375rem;
   }
 
+  .utility--search .utility__form {
+    margin-top: 3.5rem;
+  }
+
+  .utility--search .search-form--page .search-form__input {
+    min-height: 2.125rem;
+    padding-top: 0;
+    padding-bottom: 0.125rem;
+  }
+
+  .utility--search .utility__count {
+    margin-bottom: 5.625rem;
+  }
+
+  .search-card__title {
+    line-height: 1.0714285714;
+  }
+
   .btn {
     min-height: 3.75rem;
     padding: 0.875rem 1.25rem;
@@ -9183,8 +9205,26 @@ body.has-cookie-notice .site-body {
     --gutter-y: 5.625rem;
   }
 
+  .utility--search .utility__form {
+    margin-top: 4.75rem;
+  }
+
+  .utility--search .search-form--page .search-form__input {
+    min-height: 2.5625rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .utility--search .utility__count {
+    margin-bottom: 6.875rem;
+  }
+
   .search-card {
     gap: 1.5rem;
+  }
+
+  .search-card__title {
+    line-height: 0.9444444444;
   }
 
   .btn {

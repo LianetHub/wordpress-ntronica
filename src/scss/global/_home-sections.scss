@@ -463,58 +463,73 @@
 
 	// info__list
 	.info__list {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+
 		body.lang-ru & {
 			--marker-col: calc(4em + var(--marker-size));
 			overflow-wrap: anywhere;
 		}
-		font-family: $font-family;
 		--font-ascent: 0.912em;
 		--font-descent: 0.192em;
 		--font-cap: 0.704em;
 		--marker-top: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
 		--marker-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
-		gap: rem(0);
 		--marker-size: #{rem(12)};
 		--marker-gap: #{rem(12)};
-		--marker-col: #{rem(56)};
-		font-size: rem(15);
-		line-height: math.div(18, 15);
+		--marker-col: #{rem(60)};
 
 		@media (min-width:$md3) {
 			--marker-size: #{rem(13)};
 			--marker-gap: #{rem(14)};
-			--marker-col: #{rem(63)};
-			gap: rem(0);
-			font-size: rem(18);
-			line-height: math.div(21, 18);
+			--marker-col: #{rem(68)};
 		}
 
 		@media (min-width:$md2) {
 			--marker-size: #{rem(16)};
 			--marker-gap: #{rem(16)};
-			--marker-col: #{rem(74)};
-			font-size: rem(21);
-			line-height: math.div(24, 21);
+			--marker-col: #{rem(80)};
 		}
 
 		@media (min-width:$md1) {
 			--marker-size: #{rem(19)};
 			--marker-gap: #{rem(19)};
 			--marker-col: #{rem(94)};
-			font-size: rem(26);
-			line-height: math.div(32, 26);
+		}
+
+		a {
+			color: inherit;
 		}
 
 		>li {
+			position: relative;
+			padding-left: calc(var(--marker-col) + var(--marker-gap));
+
 			&::before {
+				content: "";
+				position: absolute;
 				top: var(--marker-top);
+				left: calc(var(--marker-col) - var(--marker-size));
+				width: var(--marker-size);
 				height: var(--marker-size);
+				background-color: currentColor;
 			}
 
 			&:has(br)::before,
 			&:has(address)::before {
 				height: auto;
 				bottom: var(--marker-bottom);
+			}
+
+			&::after {
+				content: attr(data-label);
+				position: absolute;
+				top: 0;
+				left: 0;
+				max-width: calc(var(--marker-col) - var(--marker-size) - #{rem(8)});
+				font-weight: 700;
+				white-space: nowrap;
 			}
 		}
 	}

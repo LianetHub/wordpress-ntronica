@@ -1338,35 +1338,66 @@ body.lang-ru .footer .footer__address > span {
   --gutter-y: 1.875rem;
 }
 
+.info .info__list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 0;
+}
+
 body.lang-ru .info .info__list {
   --marker-col: calc(4em + var(--marker-size));
   overflow-wrap: anywhere;
 }
 
 .info .info__list {
-  font-family: "Nanotronica_Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ascent: 0.912em;
   --font-descent: 0.192em;
   --font-cap: 0.704em;
   --marker-top: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
   --marker-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
-  gap: 0rem;
   --marker-size: 0.75rem;
   --marker-gap: 0.75rem;
-  --marker-col: 3.5rem;
-  font-size: 0.9375rem;
-  line-height: 1.2;
+  --marker-col: 3.75rem;
+}
+
+.info .info__list a {
+  color: inherit;
+}
+
+.info .info__list > li {
+  position: relative;
+  padding-left: calc(var(--marker-col) + var(--marker-gap));
 }
 
 .info .info__list > li::before {
+  content: "";
+  position: absolute;
   top: var(--marker-top);
+  left: calc(var(--marker-col) - var(--marker-size));
+  width: var(--marker-size);
   height: var(--marker-size);
+  background-color: currentColor;
 }
 
 .info .info__list > li:has(br)::before,
 .info .info__list > li:has(address)::before {
   height: auto;
   bottom: var(--marker-bottom);
+}
+
+.info .info__list > li::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: calc(var(--marker-col) - var(--marker-size) - 0.5rem);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .contact {
@@ -7072,10 +7103,7 @@ body.has-cookie-notice .site-body {
   .info .info__list {
     --marker-size: 0.8125rem;
     --marker-gap: 0.875rem;
-    --marker-col: 3.9375rem;
-    gap: 0rem;
-    font-size: 1.125rem;
-    line-height: 1.1666666667;
+    --marker-col: 4.25rem;
   }
 
   .contact {
@@ -7938,9 +7966,7 @@ body.has-cookie-notice .site-body {
   .info .info__list {
     --marker-size: 1rem;
     --marker-gap: 1rem;
-    --marker-col: 4.625rem;
-    font-size: 1.3125rem;
-    line-height: 1.1428571429;
+    --marker-col: 5rem;
   }
 
   .contact {
@@ -8798,8 +8824,6 @@ body.has-cookie-notice .site-body {
     --marker-size: 1.1875rem;
     --marker-gap: 1.1875rem;
     --marker-col: 5.875rem;
-    font-size: 1.625rem;
-    line-height: 1.2307692308;
   }
 
   .contact {

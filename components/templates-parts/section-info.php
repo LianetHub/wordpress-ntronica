@@ -36,7 +36,7 @@ $ntronica_cin     = is_string($ntronica_cin) && '' !== $ntronica_cin ? $ntronica
 			</div>
 
 			<div class="col-12 col-md-6">
-				<ul class="info__list feature-list">
+				<ul class="info__list text-block">
 					<li data-label="<?php echo esc_attr(ntronica_ui_text('Mail')); ?>">
 						<a href="mailto:<?php echo esc_attr($ntronica_email_1); ?>"><?php echo esc_html($ntronica_email_1); ?></a><br>
 						<a href="mailto:<?php echo esc_attr($ntronica_email_2); ?>"><?php echo esc_html($ntronica_email_2); ?></a>

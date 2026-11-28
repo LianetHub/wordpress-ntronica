@@ -9593,11 +9593,6 @@ body.has-cookie-notice .site-body {
     font-size: clamp(1.25rem, (100vw - 8.25rem) / 7.7, 2.625rem);
   }
 
-  .sticky-navbar[data-reveal-after-hero][data-variant=nav] {
-    display: block;
-    padding-block: 0.9375rem;
-  }
-
   .sticky-navbar[data-variant=breadcrumbs] {
     padding-top: 1.3125rem;
   }
@@ -9624,6 +9619,16 @@ body.has-cookie-notice .site-body {
 
   .footer__copy > .row > div:last-child {
     grid-column: 2/-1;
+  }
+}
+
+@media (min-width: 1439.98px) and (max-width: 1664.98px) {
+  .utility__content h2 {
+    line-height: 1;
+  }
+
+  .utility__content p:has(> strong:only-child > em:only-child) {
+    line-height: 1.1071428571;
   }
 }
 

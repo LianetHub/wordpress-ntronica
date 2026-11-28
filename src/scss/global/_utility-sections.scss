@@ -150,11 +150,19 @@
 			@extend .title-md;
 			line-height: 1;
 			margin-top: var(--utility-section-gap);
+
+			@media (min-width: $md3) and (max-width: $md2) {
+				line-height: 1;
+			}
 		}
 
 		p:has(> strong:only-child > em:only-child) {
 			@extend .subtitle;
 			line-height: 1.1071428571;
+
+			@media (min-width: $md3) and (max-width: $md2) {
+				line-height: 1.1071428571;
+			}
 		}
 
 		ul {

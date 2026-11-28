@@ -54,13 +54,6 @@
 		pointer-events: none;
 		transition: none;
 
-		&[data-variant="nav"] {
-			@media (max-width: $md6) {
-				display: block;
-				padding-block: rem(15);
-			}
-		}
-
 		&.is-visible {
 			opacity: 1;
 			visibility: visible;

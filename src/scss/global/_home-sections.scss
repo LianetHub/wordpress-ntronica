@@ -466,34 +466,32 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0;
+		overflow-wrap: anywhere;
 
 		body.lang-ru & {
 			--marker-col: calc(4em + var(--marker-size));
-			overflow-wrap: anywhere;
 		}
 		--font-ascent: 0.912em;
 		--font-descent: 0.192em;
 		--font-cap: 0.704em;
-		--marker-top: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
-		--marker-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
-		--marker-size: #{rem(12)};
+		// All markers span the visible text, including rows that wrap naturally.
+		--marker-top: calc((1em * var(--text-block-line-height) - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
+		--marker-bottom: calc((1em * var(--text-block-line-height) - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
+		--marker-size: var(--font-cap);
 		--marker-gap: #{rem(12)};
 		--marker-col: #{rem(60)};
 
 		@media (min-width:$md3) {
-			--marker-size: #{rem(13)};
 			--marker-gap: #{rem(14)};
 			--marker-col: #{rem(68)};
 		}
 
 		@media (min-width:$md2) {
-			--marker-size: #{rem(16)};
 			--marker-gap: #{rem(16)};
 			--marker-col: #{rem(80)};
 		}
 
 		@media (min-width:$md1) {
-			--marker-size: #{rem(19)};
 			--marker-gap: #{rem(19)};
 			--marker-col: #{rem(94)};
 		}
@@ -510,16 +508,10 @@
 				content: "";
 				position: absolute;
 				top: var(--marker-top);
+				bottom: var(--marker-bottom);
 				left: calc(var(--marker-col) - var(--marker-size));
 				width: var(--marker-size);
-				height: var(--marker-size);
 				background-color: currentColor;
-			}
-
-			&:has(br)::before,
-			&:has(address)::before {
-				height: auto;
-				bottom: var(--marker-bottom);
 			}
 
 			&::after {

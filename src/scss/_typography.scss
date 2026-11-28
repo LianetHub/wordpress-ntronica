@@ -83,24 +83,25 @@
 }
 
 .text-block {
+	--text-block-line-height: #{math.div(18, 15)};
 	font-family: $font-family;
 	font-weight: 400;
 	font-size: rem(15);
-	line-height: math.div(18, 15);
+	line-height: var(--text-block-line-height);
 
 	@media (min-width: $md3) {
+		--text-block-line-height: #{math.div(21, 18)};
 		font-size: rem(18);
-		line-height: math.div(21, 18);
 	}
 
 	@media (min-width: $md2) {
+		--text-block-line-height: #{math.div(24, 21)};
 		font-size: rem(21);
-		line-height: math.div(24, 21);
 	}
 
 	@media (min-width: $md1) {
+		--text-block-line-height: #{math.div(32, 26)};
 		font-size: rem(26);
-		line-height: math.div(32, 26);
 	}
 }
 

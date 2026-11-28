@@ -219,10 +219,11 @@ body.page-template-page-policy {
 
 .text-block,
 .link-more {
+  --text-block-line-height: 1.2;
   font-family: "Nanotronica_Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 400;
   font-size: 0.9375rem;
-  line-height: 1.2;
+  line-height: var(--text-block-line-height);
 }
 
 .text-lead {
@@ -1347,20 +1348,20 @@ body.lang-ru .footer .footer__address > span {
       -ms-flex-direction: column;
           flex-direction: column;
   gap: 0;
+  overflow-wrap: anywhere;
 }
 
 body.lang-ru .info .info__list {
   --marker-col: calc(4em + var(--marker-size));
-  overflow-wrap: anywhere;
 }
 
 .info .info__list {
   --font-ascent: 0.912em;
   --font-descent: 0.192em;
   --font-cap: 0.704em;
-  --marker-top: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
-  --marker-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
-  --marker-size: 0.75rem;
+  --marker-top: calc((1em * var(--text-block-line-height) - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
+  --marker-bottom: calc((1em * var(--text-block-line-height) - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
+  --marker-size: var(--font-cap);
   --marker-gap: 0.75rem;
   --marker-col: 3.75rem;
 }
@@ -1378,16 +1379,10 @@ body.lang-ru .info .info__list {
   content: "";
   position: absolute;
   top: var(--marker-top);
+  bottom: var(--marker-bottom);
   left: calc(var(--marker-col) - var(--marker-size));
   width: var(--marker-size);
-  height: var(--marker-size);
   background-color: currentColor;
-}
-
-.info .info__list > li:has(br)::before,
-.info .info__list > li:has(address)::before {
-  height: auto;
-  bottom: var(--marker-bottom);
 }
 
 .info .info__list > li::after {
@@ -6680,8 +6675,8 @@ body.has-cookie-notice .site-body {
 
   .text-block,
   .link-more {
+    --text-block-line-height: 1.1666666667;
     font-size: 1.125rem;
-    line-height: 1.1666666667;
   }
 
   .text-lead {
@@ -7101,7 +7096,6 @@ body.has-cookie-notice .site-body {
   }
 
   .info .info__list {
-    --marker-size: 0.8125rem;
     --marker-gap: 0.875rem;
     --marker-col: 4.25rem;
   }
@@ -7778,8 +7772,8 @@ body.has-cookie-notice .site-body {
 
   .text-block,
   .link-more {
+    --text-block-line-height: 1.1428571429;
     font-size: 1.3125rem;
-    line-height: 1.1428571429;
   }
 
   .text-lead {
@@ -7964,7 +7958,6 @@ body.has-cookie-notice .site-body {
   }
 
   .info .info__list {
-    --marker-size: 1rem;
     --marker-gap: 1rem;
     --marker-col: 5rem;
   }
@@ -8595,8 +8588,8 @@ body.has-cookie-notice .site-body {
 
   .text-block,
   .link-more {
+    --text-block-line-height: 1.2307692308;
     font-size: 1.625rem;
-    line-height: 1.2307692308;
   }
 
   .text-lead {
@@ -8821,7 +8814,6 @@ body.has-cookie-notice .site-body {
   }
 
   .info .info__list {
-    --marker-size: 1.1875rem;
     --marker-gap: 1.1875rem;
     --marker-col: 5.875rem;
   }

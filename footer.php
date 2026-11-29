@@ -40,7 +40,7 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 							<p class="footer__company">Нанотроника</p>
 						<?php else : ?>
 							<p class="footer__company">Nanotronica India
-								<span class="footer__company--desktop-text">Private Limited Company</span>
+								<span class="footer__company--desktop-text">Private<br>Limited Company</span>
 								<span class="footer__company--tablet-text">Pvt Ltd</span>
 								<span class="footer__company--mobile-text">Private Limited</span>
 							</p>

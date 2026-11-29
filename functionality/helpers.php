@@ -471,9 +471,10 @@ function ntronica_get_nav_tree()
 function ntronica_get_page_section_nav($slug)
 {
 	$slug = sanitize_title($slug);
+	$page_url = untrailingslashit(ntronica_page_url($slug));
 
 	foreach (ntronica_get_nav_tree() as $ntronica_item) {
-		if ($slug === $ntronica_item['slug']) {
+		if ($slug === $ntronica_item['slug'] || $page_url === untrailingslashit($ntronica_item['url'] ?? '')) {
 			return $ntronica_item['children'];
 		}
 	}

@@ -43,25 +43,35 @@ get_template_part(
 );
 ?>
 <?php
-get_template_part(
-	'components/templates-parts/section',
-	'products-thin-films',
-	array(
-		'title'     => $ntronica_thin_films_title,
-		'intro_c1'  => $ntronica_thin_films_intro_c1,
-		'intro_c2'  => $ntronica_thin_films_intro_c2,
-		'items'     => $ntronica_thin_films_items,
-	)
-);
-?>
-<?php
-get_template_part(
-	'components/templates-parts/section',
-	'products-lines',
-	array(
-		'lines' => $ntronica_lines,
-	)
-);
+if ('ru' === ntronica_current_language()) {
+	get_template_part(
+		'components/templates-parts/section',
+		'products-developments',
+		array(
+			'intro_c1' => $ntronica_thin_films_intro_c1,
+			'intro_c2' => $ntronica_thin_films_intro_c2,
+			'lines'    => $ntronica_lines,
+		)
+	);
+} else {
+	get_template_part(
+		'components/templates-parts/section',
+		'products-thin-films',
+		array(
+			'title'    => $ntronica_thin_films_title,
+			'intro_c1' => $ntronica_thin_films_intro_c1,
+			'intro_c2' => $ntronica_thin_films_intro_c2,
+			'items'    => $ntronica_thin_films_items,
+		)
+	);
+	get_template_part(
+		'components/templates-parts/section',
+		'products-lines',
+		array(
+			'lines' => $ntronica_lines,
+		)
+	);
+}
 ?>
 
 <?php

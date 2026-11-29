@@ -31,7 +31,7 @@
 						'reveal_after_hero' => true,
 					)
 				);
-			} elseif (is_page('about')) {
+			} elseif (is_page('about') || is_page_template('page-about.php')) {
 				$sticky_nav = get_field('sticky_nav_about', 'option');
 				if (empty($sticky_nav)) {
 					$sticky_nav = ntronica_get_page_section_nav('about');
@@ -59,7 +59,7 @@
 						'nav'       => $sticky_nav,
 					)
 				);
-			} elseif (is_page('products')) {
+			} elseif (is_page('products') || is_page_template('page-products.php')) {
 				$sticky_nav = get_field('sticky_nav_products', 'option');
 				if (empty($sticky_nav)) {
 					$sticky_nav = ntronica_get_page_section_nav('products');
@@ -73,7 +73,7 @@
 						'nav'       => $sticky_nav,
 					)
 				);
-			} elseif (is_page('careers')) {
+			} elseif (is_page('careers') || is_page_template('page-careers.php')) {
 				$sticky_nav = get_field('sticky_nav_careers', 'option');
 				if (empty($sticky_nav)) {
 					$sticky_nav = ntronica_get_page_section_nav('careers');
@@ -87,7 +87,7 @@
 						'nav'       => $sticky_nav,
 					)
 				);
-			} elseif (is_page('contacts')) {
+			} elseif (is_page('contacts') || is_page_template('page-contacts.php')) {
 				$sticky_nav = get_field('sticky_nav_contacts', 'option');
 				if (empty($sticky_nav)) {
 					$sticky_nav = ntronica_get_page_section_nav('contacts');

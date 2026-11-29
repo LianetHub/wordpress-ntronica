@@ -113,6 +113,29 @@
 		}
 	}
 
+	&--development &__title {
+		font-weight: 700;
+		@media (min-width: $md5) and (max-width: $md3) {
+			line-height: math.div(20, 18);
+		}
+	}
+
+	&__description {
+		margin-top: rem(10);
+		@media (min-width: $md3) {
+			margin-top: rem(14);
+			line-height: math.div(21, 17);
+		}
+		@media (min-width: $md2) {
+			margin-top: rem(16);
+			line-height: math.div(24, 20);
+		}
+		@media (min-width: $md1) {
+			margin-top: rem(24);
+			line-height: math.div(29, 27);
+		}
+	}
+
 	// product-card--small
 	&--small {
 		min-width: 0;

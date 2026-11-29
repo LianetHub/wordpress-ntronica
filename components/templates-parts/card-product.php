@@ -15,6 +15,7 @@
  *     @type int    $width     Image width. Default 622.
  *     @type int    $height    Image height. Default 412.
  *     @type string $modifier  Optional BEM modifier (e.g. small).
+ *     @type string $description Optional text below the title.
  * }
  */
 
@@ -32,6 +33,7 @@ $ntronica_card = wp_parse_args(
 		'width'     => 622,
 		'height'    => 412,
 		'modifier'  => '',
+		'description' => '',
 	)
 );
 
@@ -64,4 +66,7 @@ $ntronica_has_image = '' !== $ntronica_card['image'];
 		<?php endif; ?>
 	</div>
 	<h3 class="product-card__title"><?php echo esc_html($ntronica_card['title']); ?></h3>
+	<?php if ('' !== $ntronica_card['description']) : ?>
+		<p class="text-lead product-card__description"><?php echo esc_html($ntronica_card['description']); ?></p>
+	<?php endif; ?>
 </a>

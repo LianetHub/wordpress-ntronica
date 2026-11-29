@@ -2,6 +2,41 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
+.products-developments {
+	padding: rem(30) 0 rem(50);
+
+	&__intro {
+		--gutter-x: #{rem(24)};
+		--gutter-y: #{rem(18)};
+		margin-bottom: rem(30);
+	}
+
+	&__cards {
+		--gutter-x: #{rem(24)};
+		--gutter-y: #{rem(30)};
+	}
+
+	@media (min-width: $md5) {
+		padding-top: rem(36);
+		padding-bottom: rem(70);
+	}
+	@media (min-width: $md3) {
+		padding-top: rem(40);
+		padding-bottom: rem(80);
+		&__intro { margin-bottom: rem(40); }
+	}
+	@media (min-width: $md2) {
+		padding-top: rem(50);
+		padding-bottom: rem(90);
+		&__intro { margin-bottom: rem(50); }
+	}
+	@media (min-width: $md1) {
+		padding-top: rem(90);
+		padding-bottom: rem(110);
+		&__intro { margin-bottom: rem(70); }
+	}
+}
+
 .products-thin-films {
 	padding-top: rem(30);
 

@@ -251,6 +251,10 @@
 		right: rem(53);
 		z-index: 2;
 
+		@media (max-width: $md6) and (hover: hover) and (pointer: fine) {
+			right: rem(16);
+		}
+
 		.lang-switcher {
 			font-size: rem(21);
 			line-height: math.div(35, 21);

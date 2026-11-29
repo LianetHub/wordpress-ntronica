@@ -13,7 +13,7 @@ $ntronica_products_query = new WP_Query(
 	array(
 		'post_type'      => 'product',
 		'posts_per_page' => -1,
-		'orderby'        => 'title',
+		'orderby'        => array('menu_order' => 'ASC', 'title' => 'ASC'),
 		'order'          => 'ASC',
 		'tax_query'      => array(
 			array(
@@ -37,17 +37,19 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 	<div class="container">
 		<h1 class="title product-category__title" id="product-category-title"><?php echo esc_html($ntronica_category->name); ?></h1>
 		<?php if (! empty($ntronica_intro_paragraphs)) : ?>
-			<div class="product-category__intro">
+			<div class="row product-category__intro">
 				<?php foreach ($ntronica_intro_paragraphs as $ntronica_row) : ?>
 					<?php $ntronica_paragraph = is_array($ntronica_row) ? ($ntronica_row['paragraph'] ?? '') : ''; ?>
 					<?php if ('' !== $ntronica_paragraph) : ?>
-						<p class="text-block"><?php echo esc_html($ntronica_paragraph); ?></p>
+						<div class="col-12 col-md-6">
+							<p class="text-block"><?php echo esc_html($ntronica_paragraph); ?></p>
+						</div>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
 		<?php if ($ntronica_products_query->have_posts()) : ?>
-			<div class="product-category__grid">
+			<div class="row product-category__grid">
 				<?php while ($ntronica_products_query->have_posts()) : $ntronica_products_query->the_post(); ?>
 					<?php
 					$ntronica_product_id    = get_the_ID();
@@ -56,17 +58,20 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 					$ntronica_product_image = get_the_post_thumbnail_url($ntronica_product_id, 'large');
 					$ntronica_product_image = is_string($ntronica_product_image) ? $ntronica_product_image : '';
 					?>
-					<?php
-					get_template_part('components/templates-parts/card', 'product', array(
-						'title'    => $ntronica_product_title,
-						'url'      => $ntronica_product_url,
-						'image'    => $ntronica_product_image,
-						'image_alt' => $ntronica_product_title,
-						'width'    => 1351,
-						'height'   => 1351,
-						'modifier' => 'small',
-					));
-					?>
+					<div class="col-12 col-md-6 col-xl-3">
+						<?php
+						get_template_part('components/templates-parts/card', 'product', array(
+							'title'    => $ntronica_product_title,
+							'url'      => $ntronica_product_url,
+							'image'    => $ntronica_product_image,
+							'image_alt' => $ntronica_product_title,
+							'width'    => 1351,
+							'height'   => 1351,
+							'modifier' => 'category',
+							'description' => get_field('product_tagline', $ntronica_product_id) ?: '',
+						));
+						?>
+					</div>
 				<?php endwhile;
 				wp_reset_postdata(); ?>
 			</div>

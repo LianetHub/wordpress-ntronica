@@ -52,7 +52,8 @@ if (! is_wp_error($ntronica_terms) && ! empty($ntronica_terms)) {
 			$ntronica_sibling_id   = get_the_ID();
 			$ntronica_sibling_rows = get_field('product_spec_rows', $ntronica_sibling_id);
 
-			if (is_array($ntronica_sibling_rows)) {
+			// Only compare equipment with the same parameter schema, never unrelated row positions.
+			if (is_array($ntronica_sibling_rows) && array_column($ntronica_sibling_rows, 'label') === array_column($ntronica_spec_rows, 'label')) {
 				$ntronica_sibling_values = array();
 				foreach ($ntronica_sibling_rows as $ntronica_sibling_row) {
 					$ntronica_sibling_values[] = isset($ntronica_sibling_row['value']) ? $ntronica_sibling_row['value'] : '';
@@ -100,10 +101,12 @@ if (! is_wp_error($ntronica_terms) && ! empty($ntronica_terms)) {
 							<?php endforeach; ?>
 						</div>
 
-						<div class="product-specs__nav">
-							<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous machine')); ?>
-							<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next machine')); ?>
-						</div>
+						<?php if (count($ntronica_spec_columns) > 1) : ?>
+							<div class="product-specs__nav">
+								<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous machine')); ?>
+								<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next machine')); ?>
+							</div>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>

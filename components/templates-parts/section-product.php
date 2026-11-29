@@ -18,6 +18,8 @@ $ntronica_key_features   = get_field('product_key_features');
 $ntronica_process_text   = get_field('product_process_text');
 $ntronica_process_stages = get_field('product_process_stages');
 $ntronica_micrographs    = get_field('product_micrographs');
+$ntronica_sections      = get_field('product_sections');
+$ntronica_sections      = is_array($ntronica_sections) ? $ntronica_sections : array();
 
 if (! is_array($ntronica_quick_specs)) {
 	$ntronica_quick_specs = array();
@@ -28,7 +30,7 @@ if (! is_array($ntronica_gallery)) {
 if (! is_array($ntronica_key_features)) {
 	$ntronica_key_features = array();
 }
-$ntronica_key_features_chunks = array_chunk($ntronica_key_features, 3);
+$ntronica_key_features_chunks = array_chunk($ntronica_key_features, max(1, (int) ceil(count($ntronica_key_features) / 2)));
 
 if (! is_string($ntronica_process_text) || '' === $ntronica_process_text) {
 	$ntronica_process_text = false;
@@ -63,9 +65,9 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 					<p class="text-block product__intro"><?php echo esc_html($ntronica_intro); ?></p>
 				<?php endif; ?>
 
-				<?php if (! empty($ntronica_quick_specs)) : ?>
-					<div class="row product__summary-footer">
-						<div class="col-12 col-md-8">
+				<div class="row product__summary-footer">
+					<div class="col-12 col-md-8">
+						<?php if (! empty($ntronica_quick_specs)) : ?>
 							<dl class="product__specs">
 								<?php foreach ($ntronica_quick_specs as $ntronica_spec) : ?>
 									<div class="product__spec">
@@ -74,11 +76,11 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 									</div>
 								<?php endforeach; ?>
 							</dl>
+						<?php endif; ?>
 
-							<a class="btn-box product__contact" href="<?php echo esc_url(ntronica_page_url('contacts')); ?>"><?php echo esc_html(ntronica_ui_text('CONTACT US')); ?></a>
-						</div>
+						<a class="btn-box product__contact" href="<?php echo esc_url(ntronica_page_url('contacts')); ?>"><?php echo esc_html(ntronica_ui_text('CONTACT US')); ?></a>
 					</div>
-				<?php endif; ?>
+				</div>
 			</div>
 
 			<?php if (! empty($ntronica_gallery)) : ?>
@@ -144,6 +146,23 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 			</div>
 		<?php endif; ?>
 
+		<?php foreach ($ntronica_sections as $ntronica_section) : ?>
+			<section class="product__features">
+				<?php if (! empty($ntronica_section['title'])) : ?><h2 class="subtitle fs-italic product__subtitle"><?php echo esc_html($ntronica_section['title']); ?></h2><?php endif; ?>
+				<?php if (! empty($ntronica_section['text'])) : ?><p class="text-block product__section-text"><?php echo esc_html($ntronica_section['text']); ?></p><?php endif; ?>
+				<?php if (! empty($ntronica_section['items'])) : ?>
+					<div class="row product__features-grid">
+						<?php foreach (array_chunk($ntronica_section['items'], max(1, (int) ceil(count($ntronica_section['items']) / 2))) as $ntronica_items) : ?>
+							<div class="col-12 col-md-6">
+								<ul class="feature-list">
+									<?php foreach ($ntronica_items as $ntronica_item) : ?><li><?php echo esc_html($ntronica_item['text'] ?? ''); ?></li><?php endforeach; ?>
+								</ul>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+			</section>
+		<?php endforeach; ?>
 		<?php if ($ntronica_has_process) : ?>
 			<div class="row product__process">
 				<div class="col-12 col-md-6">
@@ -175,7 +194,7 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 					$ntronica_shot_alt = is_array($ntronica_shot) ? ($ntronica_shot['alt'] ?: '') : '';
 					?>
 					<?php if ($ntronica_shot_url) : ?>
-						<div class="col-6 col-md-3">
+						<div class="<?php echo count($ntronica_micrographs) >= 4 ? 'col-6 col-md-3' : 'col-12 col-md-' . (int) (12 / count($ntronica_micrographs)); ?>">
 							<a class="product__image-link" href="<?php echo esc_url($ntronica_shot_url); ?>" data-fancybox="product-images">
 								<img
 									class="product__micrograph"

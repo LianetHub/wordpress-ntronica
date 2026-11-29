@@ -218,6 +218,11 @@
 }
 
 .product {
+	&__intro,
+	&__process-text,
+	&__section-text {
+		white-space: pre-line;
+	}
 	--rule-width: 1px;
 
 
@@ -555,8 +560,8 @@
 	&__micrograph {
 		display: block;
 		width: 100%;
-		aspect-ratio: 324 / 215;
-		object-fit: cover;
+		height: auto;
+		object-fit: contain;
 	}
 
 	&__media {

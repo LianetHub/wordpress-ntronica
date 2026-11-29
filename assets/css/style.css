@@ -1766,6 +1766,12 @@ body.lang-ru .info .info__list {
   --gutter-y: 0.75rem;
 }
 
+.product__intro,
+.product__process-text,
+.product__section-text {
+  white-space: pre-line;
+}
+
 .product {
   --rule-width: 1px;
   padding-top: 4.5rem;
@@ -1866,9 +1872,9 @@ body.lang-ru .info .info__list {
 .product__micrograph {
   display: block;
   width: 100%;
-  aspect-ratio: 324/215;
-  -o-object-fit: cover;
-     object-fit: cover;
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .product__media {
@@ -2046,18 +2052,13 @@ body.lang-ru .info .info__list {
 }
 
 .product-category__intro {
-  display: -ms-grid;
-  display: grid;
-  gap: 1.125rem;
+  --gutter-y: 1.125rem;
   margin-bottom: 1.5rem;
 }
 
 .product-category__grid {
-  display: -ms-grid;
-  display: grid;
-  -ms-grid-columns: 1fr;
-  grid-template-columns: 1fr;
-  gap: 1.75rem 0.875rem;
+  --gutter-x: 0.875rem;
+  --gutter-y: 1.75rem;
 }
 
 .tech-microchips {
@@ -3800,6 +3801,29 @@ body.lang-ru .page-hero--home .page-hero__tagline {
   margin-top: 0.625rem;
 }
 
+.product-card--category .product-card__media {
+  aspect-ratio: 1;
+}
+
+.product-card--category .product-card__img {
+  -o-object-position: center;
+     object-position: center;
+}
+
+.product-card--category .product-card__title {
+  font-family: "Nanotronica_Title", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.product-card--category .product-card__description {
+  font-family: "CoFo_Robert", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.1875;
+}
+
 .product-card--small {
   min-width: 0;
 }
@@ -5095,18 +5119,11 @@ body.has-cookie-notice .site-body {
   }
 
   .product-category__intro {
-    -ms-grid-columns: (1fr)[2];
-    grid-template-columns: repeat(2, 1fr);
-    -webkit-column-gap: 1.5rem;
-       -moz-column-gap: 1.5rem;
-            column-gap: 1.5rem;
     margin-bottom: 1.125rem;
   }
 
   .product-category__grid {
-    -ms-grid-columns: (1fr)[2];
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem 1.5rem;
+    --gutter-x: 1.5rem;
   }
 
   .tech-microchips {
@@ -6626,11 +6643,6 @@ body.has-cookie-notice .site-body {
     margin-bottom: 1.5rem;
   }
 
-  .product-category__grid {
-    -ms-grid-columns: (1fr)[4];
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .tech-microchips {
     padding-bottom: 4.375rem;
   }
@@ -7412,7 +7424,7 @@ body.has-cookie-notice .site-body {
   }
 
   .product-category__grid {
-    row-gap: 2rem;
+    --gutter-y: 2rem;
   }
 
   .tech-microchips {
@@ -7739,6 +7751,16 @@ body.has-cookie-notice .site-body {
   .product-card__description {
     margin-top: 0.875rem;
     line-height: 1.2352941176;
+  }
+
+  .product-card--category .product-card__title {
+    font-size: 1.5rem;
+    line-height: 1.0833333333;
+  }
+
+  .product-card--category .product-card__description {
+    font-size: 1.125rem;
+    line-height: 1.1666666667;
   }
 
   .product-card--small .product-card__title {
@@ -8267,11 +8289,11 @@ body.has-cookie-notice .site-body {
   }
 
   .product-category__intro {
-    margin-bottom: 4.75rem;
+    margin-bottom: 3.125rem;
   }
 
   .product-category__grid {
-    row-gap: 2.75rem;
+    --gutter-y: 2.75rem;
   }
 
   .tech-microchips {
@@ -8587,6 +8609,18 @@ body.has-cookie-notice .site-body {
   .product-card__description {
     margin-top: 1rem;
     line-height: 1.2;
+  }
+
+  .product-card--category .product-card__title {
+    margin-top: 1.25rem;
+    font-size: 1.6875rem;
+    line-height: 0.8888888889;
+  }
+
+  .product-card--category .product-card__description {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.15;
   }
 
   .product-card--small .product-card__title {
@@ -9187,7 +9221,7 @@ body.has-cookie-notice .site-body {
   }
 
   .product-category__grid {
-    row-gap: 3.125rem;
+    --gutter-y: 3.125rem;
   }
 
   .tech-microchips {
@@ -9544,6 +9578,16 @@ body.has-cookie-notice .site-body {
 
   .product-card__description {
     margin-top: 1.5rem;
+    line-height: 1.0740740741;
+  }
+
+  .product-card--category .product-card__title {
+    font-size: 2.25rem;
+    line-height: 1.0555555556;
+  }
+
+  .product-card--category .product-card__description {
+    font-size: 1.6875rem;
     line-height: 1.0740740741;
   }
 

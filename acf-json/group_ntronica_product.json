@@ -221,6 +221,58 @@
             ]
         },
         {
+            "key": "field_ntronica_product_sections",
+            "label": "Additional product sections",
+            "name": "product_sections",
+            "type": "repeater",
+            "required": 0,
+            "wpml_cf_preferences": 1,
+            "layout": "block",
+            "button_label": "Add section",
+            "sub_fields": [
+                {
+                    "key": "field_ntronica_product_section_title",
+                    "label": "Heading",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0,
+                    "wpml_cf_preferences": 2
+                },
+                {
+                    "key": "field_ntronica_product_section_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "required": 0,
+                    "wpml_cf_preferences": 2,
+                    "rows": 4,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ntronica_product_section_items",
+                    "label": "List",
+                    "name": "items",
+                    "type": "repeater",
+                    "required": 0,
+                    "wpml_cf_preferences": 1,
+                    "layout": "table",
+                    "button_label": "Add item",
+                    "sub_fields": [
+                        {
+                            "key": "field_ntronica_product_section_item_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "required": 0,
+                            "wpml_cf_preferences": 2,
+                            "rows": 2,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "key": "field_ntronica_product_process_text",
             "label": "Process Description",
             "name": "product_process_text",
@@ -455,5 +507,6 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1795967094
 }

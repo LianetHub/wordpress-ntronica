@@ -87,6 +87,10 @@ function ntronica_get_product_category_url($name)
 {
 	$slug = ntronica_get_product_category_slug($name);
 	$term = $slug ? get_term_by('slug', $slug, 'product_category') : false;
+	if ($term) {
+		$ntronica_term_id = apply_filters('wpml_object_id', $term->term_id, 'product_category', true, ntronica_current_language());
+		$term = get_term($ntronica_term_id, 'product_category');
+	}
 	$url = $term ? get_term_link($term) : false;
 	return $url && ! is_wp_error($url) ? $url : home_url('/products/' . $slug . '/');
 }

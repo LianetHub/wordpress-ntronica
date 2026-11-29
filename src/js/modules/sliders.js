@@ -81,7 +81,7 @@ export class Slider {
 					prevEl,
 					nextEl,
 				},
-				pagination: fractionPagination,
+				...(fractionPagination ? { pagination: fractionPagination } : {}),
 			});
 			return;
 		}
@@ -112,7 +112,7 @@ export class Slider {
 					prevEl,
 					nextEl,
 				},
-				pagination: fractionPagination,
+				...(fractionPagination ? { pagination: fractionPagination } : {}),
 				on: {
 					init: updateCaption,
 					slideChange: updateCaption,
@@ -174,7 +174,7 @@ export class Slider {
 					prevEl,
 					nextEl,
 				},
-				pagination: fractionPagination,
+				...(fractionPagination ? { pagination: fractionPagination } : {}),
 			});
 		}
 	}

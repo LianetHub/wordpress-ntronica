@@ -55,13 +55,10 @@
 
 	// product-category__intro
 	&__intro {
-		display: grid;
-		gap: rem(18);
+		--gutter-y: #{rem(18)};
 		margin-bottom: rem(24);
 
 		@media (min-width: $md6) {
-			grid-template-columns: repeat(2, 1fr);
-			column-gap: rem(24);
 			margin-bottom: rem(18);
 		}
 
@@ -78,7 +75,7 @@
 		}
 
 		@media (min-width: $md2) {
-			margin-bottom: rem(76);
+			margin-bottom: rem(50);
 		}
 
 		@media (min-width: $md1) {
@@ -88,29 +85,23 @@
 
 	// product-category__grid
 	&__grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: rem(28) rem(14);
+		--gutter-x: #{rem(14)};
+		--gutter-y: #{rem(28)};
 
 		@media (min-width: $md6) {
-			grid-template-columns: repeat(2, 1fr);
-			gap: rem(28) rem(24);
-		}
-
-		@media (min-width: $md4) {
-			grid-template-columns: repeat(4, 1fr);
+			--gutter-x: #{rem(24)};
 		}
 
 		@media (min-width: $md3) {
-			row-gap: rem(32);
+			--gutter-y: #{rem(32)};
 		}
 
 		@media (min-width: $md2) {
-			row-gap: rem(44);
+			--gutter-y: #{rem(44)};
 		}
 
 		@media (min-width: $md1) {
-			row-gap: rem(50);
+			--gutter-y: #{rem(50)};
 		}
 	}
 }

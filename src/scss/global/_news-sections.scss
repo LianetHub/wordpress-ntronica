@@ -185,6 +185,24 @@
 		}
 	}
 
+	// news-feed__grid
+	&__grid {
+		--gutter-x: #{rem(24)};
+		--gutter-y: #{rem(15)};
+
+		@media (min-width: $md6) {
+			--gutter-y: #{rem(18)};
+		}
+
+		@media (min-width: $md3) {
+			--gutter-y: #{rem(30)};
+		}
+
+		@media (min-width: $md1) {
+			--gutter-y: #{rem(40)};
+		}
+	}
+
 	.swiper-slide {
 		height: auto;
 		box-sizing: border-box;

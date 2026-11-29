@@ -128,21 +128,32 @@ export class Slider {
 
 		if (el.classList.contains("media-publications-slider")) {
 			new Swiper(el, {
-				on: { slidesUpdated: updateGridRows },
+				on: {
+					slidesUpdated(swiper) {
+						updateGridRows(swiper);
+						swiper.slides.forEach((slide) => {
+							slide.style.height = "auto";
+							if (swiper.params.grid.fill === "column") {
+								slide.style.order = "";
+							}
+						});
+					},
+				},
 				watchOverflow: true,
 				slidesPerView: 1,
-				slidesPerGroup: 3,
+				// Grid groups count columns, not cards across all rows.
+				slidesPerGroup: 1,
 				spaceBetween: 24,
 				speed: 0,
 				allowTouchMove: true,
 				grid: {
 					rows: 3,
-					fill: "row",
+					fill: "column",
 				},
 				breakpoints: {
 					767.98: {
 						slidesPerView: 3,
-						slidesPerGroup: 6,
+						slidesPerGroup: 3,
 						spaceBetween: 24,
 						grid: {
 							rows: 2,
@@ -151,7 +162,7 @@ export class Slider {
 					},
 					2559.98: {
 						slidesPerView: 3,
-						slidesPerGroup: 6,
+						slidesPerGroup: 3,
 						spaceBetween: 43,
 						grid: {
 							rows: 2,

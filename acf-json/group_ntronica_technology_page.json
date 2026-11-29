@@ -69,6 +69,144 @@
             "preview_size": "full"
         },
         {
+            "key": "field_ntronica_tech_microchips_title",
+            "label": "Microchips — Section Title",
+            "name": "tech_microchips_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_tech_microchips_intro_1",
+            "label": "Microchips — Intro 1",
+            "name": "tech_microchips_intro_1",
+            "type": "textarea",
+            "instructions": "First row, left column. First paragraph on mobile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 5,
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_tech_microchips_intro_2",
+            "label": "Microchips — Intro 2",
+            "name": "tech_microchips_intro_2",
+            "type": "textarea",
+            "instructions": "First row, right column. Second paragraph on mobile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 5,
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_tech_microchips_intro_3",
+            "label": "Microchips — Classification",
+            "name": "tech_microchips_intro_3",
+            "type": "textarea",
+            "instructions": "Second row, left column. Third paragraph on mobile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 5,
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_tech_microchips_extra",
+            "label": "Microchips — Manufacturing",
+            "name": "tech_microchips_extra",
+            "type": "textarea",
+            "instructions": "Second row, right column. Revealed by Show more on mobile; leave empty to hide the button.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 5,
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_tech_microchips_topics",
+            "label": "Microchips — Topics",
+            "name": "tech_microchips_topics",
+            "type": "repeater",
+            "instructions": "Topic cards below the introduction, in reading order.",
+            "required": 0,
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_ntronica_tech_microchips_topic_title",
+            "button_label": "Add Topic",
+            "wpml_cf_preferences": 1,
+            "sub_fields": [
+                {
+                    "key": "field_ntronica_tech_microchips_topic_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "wpml_cf_preferences": 2
+                },
+                {
+                    "key": "field_ntronica_tech_microchips_topic_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "rows": 5,
+                    "new_lines": "",
+                    "wpml_cf_preferences": 2
+                }
+            ]
+        },
+        {
             "key": "field_ntronica_tech_media_category",
             "label": "Media Publications Category",
             "name": "tech_media_category",
@@ -240,5 +378,6 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "modified": 1795957760
 }

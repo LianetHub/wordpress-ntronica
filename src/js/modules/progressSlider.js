@@ -118,6 +118,7 @@ export function initProgressSlider(el) {
 
 	return new Swiper(el, {
 		watchOverflow: true,
+		rewind: true,
 		autoHeight: false,
 		slidesPerView: 1,
 		spaceBetween: 24,

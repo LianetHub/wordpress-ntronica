@@ -70,7 +70,7 @@ if (! empty($ntronica_slider_items)) {
 				<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous process')); ?>
 			</div>
 			<div class="col-1">
-				<div class="progress-slider__index"></div>
+				<div class="progress-slider__index"><span class="swiper-pagination-current">1</span></div>
 			</div>
 			<div class="col-1 progress-slider__next">
 				<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next process')); ?>

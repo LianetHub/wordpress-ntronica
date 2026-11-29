@@ -16,7 +16,6 @@
 	}
 
 	@media (min-width: $md4) {
-		padding-top: rem(30);
 		padding-bottom: rem(70);
 	}
 
@@ -48,7 +47,7 @@
 
 		@media (min-width: $md5) {
 			font-size: rem(26);
-			line-height: math.div(24, 26);
+			line-height: math.div(20, 26);
 		}
 
 		@media (min-width: $md3) {
@@ -60,14 +59,12 @@
 		@media (min-width: $md2) {
 			font-size: rem(36);
 			line-height: math.div(24, 36);
-			margin-bottom: 0;
-			padding-bottom: rem(32);
+			margin-bottom: rem(30);
 		}
 
 		@media (min-width: $md1) {
 			font-size: rem(46);
 			line-height: math.div(32, 46);
-			padding-bottom: 0;
 			margin-bottom: rem(36);
 		}
 	}
@@ -81,14 +78,6 @@
 			--gutter-x: #{rem(24)};
 			--gutter-y: 1rem;
 			align-items: start;
-		}
-
-		@media (min-width: $md5) {
-			--gutter-y: 1.125rem;
-		}
-
-		@media (min-width: $md4) {
-			--gutter-y: 2.7rem;
 		}
 
 		@media (min-width: $md3) {

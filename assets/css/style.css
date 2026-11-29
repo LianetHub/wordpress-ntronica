@@ -6037,11 +6037,7 @@ body.has-cookie-notice .site-body {
 
   .tech-microchips__title {
     font-size: 1.625rem;
-    line-height: 0.9230769231;
-  }
-
-  .tech-microchips__intro {
-    --gutter-y: 1.125rem;
+    line-height: 0.7692307692;
   }
 
   .tech-microchips__cards {
@@ -6609,12 +6605,7 @@ body.has-cookie-notice .site-body {
   }
 
   .tech-microchips {
-    padding-top: 1.875rem;
     padding-bottom: 4.375rem;
-  }
-
-  .tech-microchips__intro {
-    --gutter-y: 2.7rem;
   }
 
   .tech-microchips__cards {
@@ -8260,8 +8251,7 @@ body.has-cookie-notice .site-body {
   .tech-microchips__title {
     font-size: 2.25rem;
     line-height: 0.6666666667;
-    margin-bottom: 0;
-    padding-bottom: 2rem;
+    margin-bottom: 1.875rem;
   }
 
   .tech-microchips__cards {
@@ -9177,7 +9167,6 @@ body.has-cookie-notice .site-body {
   .tech-microchips__title {
     font-size: 2.875rem;
     line-height: 0.6956521739;
-    padding-bottom: 0;
     margin-bottom: 2.25rem;
   }
 

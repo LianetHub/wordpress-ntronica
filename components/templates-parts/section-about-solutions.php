@@ -16,6 +16,23 @@ $ntronica_categories = get_terms(array(
 	'orderby'    => 'name',
 	'order'      => 'ASC',
 ));
+$ntronica_solutions = get_field('about_solutions_items') ?: array();
+$ntronica_category_urls = array();
+if (! is_wp_error($ntronica_categories)) {
+	foreach ($ntronica_categories as $ntronica_cat) {
+		$ntronica_category_urls[] = get_term_link($ntronica_cat);
+	}
+}
+// Ignore legacy placeholder cards that link back to the About page itself.
+$ntronica_solutions = array_filter($ntronica_solutions, function ($item) use ($ntronica_category_urls) {
+	return in_array($item['url'] ?? '', $ntronica_category_urls, true);
+});
+// ACF owns the card order, photographs and links; terms remain the empty-field fallback.
+if (! $ntronica_solutions && ! is_wp_error($ntronica_categories)) {
+	foreach ($ntronica_categories as $ntronica_cat) {
+		$ntronica_solutions[] = array('title' => $ntronica_cat->name, 'url' => get_term_link($ntronica_cat), 'image' => '');
+	}
+}
 ?>
 <section class="about-solutions" id="solutions">
 	<div class="container">
@@ -25,13 +42,13 @@ $ntronica_categories = get_terms(array(
 			</div>
 		</div>
 
-		<?php if (! empty($ntronica_categories) && ! is_wp_error($ntronica_categories)) : ?>
+		<?php if ($ntronica_solutions) : ?>
 		<ul class="row about-solutions__grid">
-			<?php foreach ($ntronica_categories as $ntronica_cat) : ?>
+			<?php foreach ($ntronica_solutions as $ntronica_solution) : ?>
 				<?php
-				$ntronica_cat_url   = get_term_link($ntronica_cat);
-				$ntronica_cat_title = $ntronica_cat->name;
-				$ntronica_cat_image = '';
+				$ntronica_cat_url   = $ntronica_solution['url'] ?? '';
+				$ntronica_cat_title = $ntronica_solution['title'] ?? '';
+				$ntronica_cat_image = $ntronica_solution['image'] ?? '';
 				?>
 				<li class="col-12 col-md-4">
 					<?php

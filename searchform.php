@@ -30,7 +30,7 @@ $ntronica_has_value = '' !== $ntronica_query;
 	method="get"
 	class="<?php echo esc_attr($ntronica_form_class); ?>"
 	action="<?php echo esc_url(home_url('/')); ?>">
-	<label class="<?php echo esc_attr($ntronica_label_class); ?>" for="<?php echo esc_attr($ntronica_search_id); ?>"><?php echo esc_html(ntronica_ui_text('Search')); ?></label>
+	<label class="<?php echo esc_attr($ntronica_label_class); ?>" for="<?php echo esc_attr($ntronica_search_id); ?>"><?php echo esc_html($args['ntronica_label'] ?? ntronica_ui_text('Search')); ?></label>
 	<div class="search-form__field">
 		<input
 			type="search"

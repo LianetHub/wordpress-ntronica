@@ -218,6 +218,14 @@
 }
 
 .product {
+	// Sections without micrographs need the same separation before specifications/footer.
+	&:not(:has(.product__micrographs)) {
+		padding-bottom: rem(36);
+		@media (min-width: $md5) { padding-bottom: rem(44); }
+		@media (min-width: $md3) { padding-bottom: rem(56); }
+		@media (min-width: $md2) { padding-bottom: rem(90); }
+		@media (min-width: $md1) { padding-bottom: rem(130); }
+	}
 	&__intro,
 	&__process-text,
 	&__section-text {
@@ -575,6 +583,7 @@
 	&__img {
 		display: block;
 		width: 100%;
+		height: auto;
 		aspect-ratio: 1;
 		object-fit: cover;
 	}
@@ -599,6 +608,27 @@
 }
 
 // Row minimums preserve the layout; JS synchronizes natural content heights.
+.product-modules {
+	background: $color-muted;
+	padding: rem(36) 0;
+	&__title { margin-bottom: rem(28); }
+	&__grid { --gutter-y: #{rem(28)}; }
+	&__heading { margin-bottom: rem(20); }
+	&__text { color: $color-white; white-space: pre-line; padding-left: rem(24); }
+	@media (min-width: $md5) {
+		padding: rem(44) 0;
+		&__title { margin-bottom: rem(40); }
+		&__grid { --gutter-y: #{rem(36)}; }
+	}
+	@media (min-width: $md2) {
+		padding: rem(50) 0 rem(72);
+		&__title { margin-bottom: rem(66); }
+		&__grid { --gutter-y: #{rem(52)}; }
+		&__heading { margin-bottom: rem(30); }
+		&__text { padding-left: rem(88); }
+	}
+}
+
 .product-specs {
 	--rule-width: 1px;
 	--spec-row-height: #{rem(52)};

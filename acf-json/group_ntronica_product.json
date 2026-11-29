@@ -230,6 +230,20 @@
             "layout": "block",
             "button_label": "Add section",
             "sub_fields": [
+        {
+          "key": "field_ntronica_product_section_modules",
+          "label": "Installation modules (two-column section)",
+          "name": "modules",
+          "type": "repeater",
+          "required": 0,
+          "wpml_cf_preferences": 1,
+          "layout": "block",
+          "button_label": "Add module",
+          "sub_fields": [
+            {"key": "field_ntronica_product_module_title", "label": "Title", "name": "title", "type": "text", "wpml_cf_preferences": 2},
+            {"key": "field_ntronica_product_module_text", "label": "Description", "name": "text", "type": "textarea", "wpml_cf_preferences": 2, "rows": 3, "new_lines": ""}
+          ]
+        },
                 {
                     "key": "field_ntronica_product_section_title",
                     "label": "Heading",
@@ -508,5 +522,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1795967094
+    "modified": 1795976279
 }

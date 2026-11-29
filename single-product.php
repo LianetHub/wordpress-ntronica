@@ -15,6 +15,7 @@ if (have_posts()) {
 	}
 }
 
+get_template_part('components/templates-parts/section', 'product-modules');
 get_template_part('components/templates-parts/section', 'product-specs');
 
 get_footer();

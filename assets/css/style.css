@@ -997,19 +997,6 @@ body.page-template-page-policy {
   display: flex;
 }
 
-body.lang-ru .footer {
-  --footer-label: 4em;
-  overflow-wrap: anywhere;
-}
-
-body.lang-ru .footer .footer__address {
-  max-width: none;
-}
-
-body.lang-ru .footer .footer__address > span {
-  white-space: normal;
-}
-
 .footer a {
   color: inherit;
   -webkit-transition: color 0.2s ease;
@@ -1191,6 +1178,24 @@ body.lang-ru .footer .footer__address > span {
 
 .footer__link {
   color: inherit;
+}
+
+.footer--ru .footer__grid {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+}
+
+.footer--ru .footer__address {
+  max-width: none;
+}
+
+.footer--ru .footer__address > span {
+  white-space: normal;
+}
+
+.footer--ru .footer__address > span:last-child {
+  display: block;
 }
 
 .overview {
@@ -1443,7 +1448,7 @@ body.lang-ru .info .info__list {
   z-index: 2;
   color: #ffffff;
   margin-bottom: 0.625rem;
-  line-height: 0.7;
+  line-height: 1.2;
 }
 
 .progress-slider__slider {
@@ -1766,6 +1771,10 @@ body.lang-ru .info .info__list {
   --gutter-y: 0.75rem;
 }
 
+.product:not(:has(.product__micrographs)) {
+  padding-bottom: 2.25rem;
+}
+
 .product__intro,
 .product__process-text,
 .product__section-text {
@@ -1884,6 +1893,7 @@ body.lang-ru .info .info__list {
 .product-gallery__img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
   -o-object-fit: cover;
      object-fit: cover;
@@ -1901,6 +1911,29 @@ body.lang-ru .info .info__list {
           justify-content: space-between;
   gap: 1rem;
   padding-top: 0.625rem;
+}
+
+.product-modules {
+  background: #acadaf;
+  padding: 2.25rem 0;
+}
+
+.product-modules__title {
+  margin-bottom: 1.75rem;
+}
+
+.product-modules__grid {
+  --gutter-y: 1.75rem;
+}
+
+.product-modules__heading {
+  margin-bottom: 1.25rem;
+}
+
+.product-modules__text {
+  color: #ffffff;
+  white-space: pre-line;
+  padding-left: 1.5rem;
 }
 
 .product-specs {
@@ -4785,6 +4818,10 @@ body.has-cookie-notice .site-body {
     white-space: nowrap;
   }
 
+  .footer--ru .footer__address > span {
+    white-space: nowrap;
+  }
+
   .overview {
     padding-top: 2.25rem;
   }
@@ -6032,6 +6069,10 @@ body.has-cookie-notice .site-body {
             align-items: start;
   }
 
+  .product:not(:has(.product__micrographs)) {
+    padding-bottom: 2.75rem;
+  }
+
   .product {
     padding-top: 5rem;
   }
@@ -6056,6 +6097,18 @@ body.has-cookie-notice .site-body {
   .product__micrographs {
     padding-top: 2.75rem;
     padding-bottom: 2.75rem;
+  }
+
+  .product-modules {
+    padding: 2.75rem 0;
+  }
+
+  .product-modules__title {
+    margin-bottom: 2.5rem;
+  }
+
+  .product-modules__grid {
+    --gutter-y: 2.25rem;
   }
 
   .product-specs {
@@ -7069,6 +7122,11 @@ body.has-cookie-notice .site-body {
     display: none;
   }
 
+  .footer--ru .footer__grid {
+    -ms-flex-line-pack: start;
+        align-content: start;
+  }
+
   .overview {
     padding-top: 2.5rem;
   }
@@ -7332,6 +7390,10 @@ body.has-cookie-notice .site-body {
 
   .products-lines__text {
     margin-bottom: 2.5rem;
+  }
+
+  .product:not(:has(.product__micrographs)) {
+    padding-bottom: 3.5rem;
   }
 
   .product {
@@ -8221,6 +8283,10 @@ body.has-cookie-notice .site-body {
     margin-bottom: 2rem;
   }
 
+  .product:not(:has(.product__micrographs)) {
+    padding-bottom: 5.625rem;
+  }
+
   .product {
     --rule-width: 1px;
     padding-top: 6.125rem;
@@ -8259,6 +8325,26 @@ body.has-cookie-notice .site-body {
   .product__micrographs {
     padding-top: 5rem;
     padding-bottom: 5.625rem;
+  }
+
+  .product-modules {
+    padding: 3.125rem 0 4.5rem;
+  }
+
+  .product-modules__title {
+    margin-bottom: 4.125rem;
+  }
+
+  .product-modules__grid {
+    --gutter-y: 3.25rem;
+  }
+
+  .product-modules__heading {
+    margin-bottom: 1.875rem;
+  }
+
+  .product-modules__text {
+    padding-left: 5.5rem;
   }
 
   .product-specs {
@@ -9130,6 +9216,10 @@ body.has-cookie-notice .site-body {
 
   .products-lines__cards {
     --gutter-y: 1.25rem;
+  }
+
+  .product:not(:has(.product__micrographs)) {
+    padding-bottom: 8.125rem;
   }
 
   .product {

@@ -108,7 +108,7 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 							<?php endforeach; ?>
 						</div>
 
-						<?php if (count($ntronica_gallery) > 1) : ?>
+						<?php if (count($ntronica_gallery) > 1 || ! empty($ntronica_gallery[0]['caption'])) : ?>
 							<div class="product-gallery__footer">
 								<p class="text-block product-gallery__caption" aria-live="polite">
 									<?php
@@ -116,11 +116,13 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 									echo esc_html(is_array($ntronica_first) ? ($ntronica_first['caption'] ?: '') : '');
 									?>
 								</p>
+								<?php if (count($ntronica_gallery) > 1) : ?>
 								<div class="slider-nav product-gallery__nav">
 									<?php ntronica_slider_nav_button('prev', 'Previous view'); ?>
 									<p class="text-block slider-nav__fraction" aria-live="polite"></p>
 									<?php ntronica_slider_nav_button('next', 'Next view'); ?>
 								</div>
+								<?php endif; ?>
 							</div>
 						<?php endif; ?>
 					</div>
@@ -147,6 +149,7 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 		<?php endif; ?>
 
 		<?php foreach ($ntronica_sections as $ntronica_section) : ?>
+			<?php if (! empty($ntronica_section['modules'])) { continue; } ?>
 			<section class="product__features">
 				<?php if (! empty($ntronica_section['title'])) : ?><h2 class="subtitle fs-italic product__subtitle"><?php echo esc_html($ntronica_section['title']); ?></h2><?php endif; ?>
 				<?php if (! empty($ntronica_section['text'])) : ?><p class="text-block product__section-text"><?php echo esc_html($ntronica_section['text']); ?></p><?php endif; ?>

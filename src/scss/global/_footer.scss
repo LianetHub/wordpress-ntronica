@@ -28,19 +28,6 @@
 		display: flex;
 	}
 
-	body.lang-ru & {
-		--footer-label: 4em;
-		overflow-wrap: anywhere;
-
-		.footer__address {
-			max-width: none;
-
-			>span {
-				white-space: normal;
-			}
-		}
-	}
-
 	@media (min-width: $md6) {
 		--footer-height: #{rem(144)};
 		--footer-text-gap: #{rem(7)};
@@ -435,5 +422,18 @@
 	// footer__link
 	&__link {
 		color: inherit;
+	}
+
+	&--ru {
+		.footer__grid { align-items: start; }
+		.footer__address { max-width: none; }
+		.footer__address > span { white-space: normal; }
+		.footer__address > span:last-child { display: block; }
+		@media (min-width: $md6) {
+			.footer__address > span { white-space: nowrap; }
+		}
+		@media (min-width: $md3) {
+			.footer__grid { align-content: start; }
+		}
 	}
 }

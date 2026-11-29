@@ -132,6 +132,10 @@ add_filter(
 		foreach ($crumbs as $key => $crumb) {
 			$label    = isset($crumb[0]) ? (string) $crumb[0] : '';
 			$url      = isset($crumb[1]) ? (string) $crumb[1] : '';
+			if (0 === (int) $key && $url) {
+				$url = home_url('/');
+				$label = ntronica_ui_text('Home');
+			}
 			$is_last  = (int) $key === $last;
 			if (is_search() && $is_last) {
 				$label = ntronica_ui_text('Results');
@@ -164,6 +168,8 @@ add_filter(
 	'rank_math/frontend/breadcrumb/settings',
 	function ($settings) {
 		$settings['separator'] = '';
+		$settings['home_link'] = home_url('/');
+		$settings['home_label'] = ntronica_ui_text('Home');
 		return $settings;
 	}
 );
@@ -171,7 +177,7 @@ add_filter(
 add_filter(
 	'rank_math/frontend/breadcrumb/strings',
 	function ($strings) {
-		$strings['error404'] = 'Error 404';
+		$strings['error404'] = 'ru' === ntronica_current_language() ? 'Ошибка 404' : 'Error 404';
 		return $strings;
 	}
 );

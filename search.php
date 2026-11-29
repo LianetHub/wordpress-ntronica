@@ -35,7 +35,7 @@ $ntronica_found   = $ntronica_results->have_posts() ? $ntronica_results->post_co
 					<div class="col-12 col-md-6 col-xl-4">
 						<a class="search-card" href="<?php the_permalink(); ?>">
 							<span class="search-card__title subtitle"><?php the_title(); ?></span>
-							<span class="search-card__excerpt text-lead"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 30, '…')); ?></span>
+							<span class="search-card__excerpt text-lead"><?php echo esc_html(ntronica_search_excerpt(get_the_ID())); ?></span>
 						</a>
 					</div>
 				<?php endwhile;

@@ -13,6 +13,7 @@ $ntronica_website       = get_field('ntronica_footer_website', 'option');
 $ntronica_address       = get_field('ntronica_footer_address', 'option');
 $ntronica_privacy_url   = get_field('ntronica_footer_privacy_url', 'option');
 $ntronica_terms_url     = get_field('ntronica_footer_terms_url', 'option');
+$ntronica_footer_ru     = 'ru' === ntronica_current_language();
 
 $ntronica_email_1     = is_string($ntronica_email_1) && '' !== $ntronica_email_1 ? $ntronica_email_1 : '';
 $ntronica_email_2     = is_string($ntronica_email_2) && '' !== $ntronica_email_2 ? $ntronica_email_2 : '';
@@ -27,17 +28,21 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 }
 ?>
 </main>
-<footer class="footer">
+<footer class="footer<?php echo $ntronica_footer_ru ? ' footer--ru' : ''; ?>">
 	<div class="container">
 		<div class="row footer__grid g-4">
 			<div class="col-12 col-xxl-3 footer__copy">
 				<div class="row">
 					<div class="col-12 col-md-4 col-xxl-12">
-						<p class="footer__year"><?php echo esc_html(ntronica_ui_text('Copyright (c) 2025-2026')); ?></p>
+						<p class="footer__year">Copyright (c) 2025-2026</p>
 					</div>
 					<div class="col-12 col-md-8 col-xxl-12">
 						<?php if ('ru' === ntronica_current_language()) : ?>
-							<p class="footer__company">Нанотроника</p>
+							<p class="footer__company">
+								<span class="footer__company--desktop-text">Акционерное Общество<br>«Нанотроника»</span>
+								<span class="footer__company--tablet-text">АО «Нанотроника»</span>
+								<span class="footer__company--mobile-text">Акционерное Общество «Нанотроника»</span>
+							</p>
 						<?php else : ?>
 							<p class="footer__company">Nanotronica India
 								<span class="footer__company--desktop-text">Private<br>Limited Company</span>
@@ -51,14 +56,14 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 
 			<div class="col-12 col-md-4 col-xxl-3">
 				<ul class="feature-list">
-					<li data-label="<?php echo esc_attr(ntronica_ui_text('Mail')); ?>" data-label-short="<?php echo esc_attr(ntronica_ui_text('Eml')); ?>">
+					<li data-label="Mail" data-label-short="Eml">
 						<a href="mailto:<?php echo esc_attr($ntronica_email_1); ?>"><?php echo esc_html($ntronica_email_1); ?></a><br>
 						<a href="mailto:<?php echo esc_attr($ntronica_email_2); ?>"><?php echo esc_html($ntronica_email_2); ?></a>
 					</li>
-					<li data-label="<?php echo esc_attr(ntronica_ui_text('Tel')); ?>">
+					<li data-label="Tel">
 						<a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', $ntronica_phone)); ?>"><?php echo esc_html($ntronica_phone); ?></a>
 					</li>
-					<li data-label="<?php echo esc_attr(ntronica_ui_text('Web')); ?>">
+					<li data-label="Web">
 						<a href="<?php echo esc_url($ntronica_website); ?>"><?php echo esc_html(preg_replace('#^https?://#', '', $ntronica_website)); ?></a>
 					</li>
 				</ul>
@@ -66,7 +71,7 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 
 			<div class="col-12 col-md-4 col-xxl-3">
 				<?php if (! empty($ntronica_address_lines)) : ?>
-					<address class="footer__address" data-label="<?php echo esc_attr(ntronica_ui_text('Add')); ?>">
+					<address class="footer__address" data-label="Add">
 						<?php foreach ($ntronica_address_lines as $ntronica_line) : ?>
 							<?php $ntronica_line = trim($ntronica_line); ?>
 							<?php if ('' !== $ntronica_line) : ?>
@@ -80,11 +85,11 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 			<div class="col-12 col-md-4 col-xxl-3">
 				<div class="footer__links">
 					<div class="footer__search">
-						<?php get_search_form(array('ntronica_variant' => 'footer')); ?>
+						<?php get_search_form(array('ntronica_variant' => 'footer', 'ntronica_label' => $ntronica_footer_ru ? 'Поиск по сайту' : ntronica_ui_text('Search'))); ?>
 					</div>
 					<div class="footer__policies">
-						<a class="footer__link" href="<?php echo esc_url($ntronica_privacy_url); ?>"><?php echo esc_html(ntronica_ui_text('Privacy policy')); ?></a>
-						<a class="footer__link" href="<?php echo esc_url($ntronica_terms_url); ?>"><?php echo esc_html(ntronica_ui_text('Terms of use')); ?></a>
+						<a class="footer__link" href="<?php echo esc_url($ntronica_privacy_url); ?>"><?php echo esc_html($ntronica_footer_ru ? 'Защита данных' : ntronica_ui_text('Privacy policy')); ?></a>
+						<a class="footer__link" href="<?php echo esc_url($ntronica_terms_url); ?>"><?php echo esc_html($ntronica_footer_ru ? 'Соглашение' : ntronica_ui_text('Terms of use')); ?></a>
 					</div>
 				</div>
 			</div>

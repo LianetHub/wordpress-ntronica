@@ -21,16 +21,16 @@ $ntronica_lines = isset($args['lines']) && is_array($args['lines']) ? $args['lin
 			<?php foreach ($ntronica_lines as $ntronica_line) :
 				$ntronica_item = $ntronica_line['items'][0] ?? array();
 				$ntronica_title = $ntronica_line['title'] ?? '';
-				$ntronica_anchor = $ntronica_line['anchor_id'] ?? '';
-				if ('' === $ntronica_title) {
+				$ntronica_anchor = sanitize_title($ntronica_line['anchor_id'] ?? '');
+				if ('' === trim($ntronica_title) || '' === $ntronica_anchor) {
 					continue;
 				}
 			?>
-				<div class="col-12 col-md-4" id="<?php echo esc_attr($ntronica_anchor); ?>">
+				<div class="col-12 col-md-4 products-developments__col" id="<?php echo esc_attr($ntronica_anchor); ?>">
 					<?php get_template_part('components/templates-parts/card', 'product', array(
 						'title'       => $ntronica_title,
 						'url'         => ntronica_get_product_category_url($ntronica_anchor),
-						'image'       => $ntronica_item['image'] ?? '',
+						'image'       => ntronica_get_product_group_image($ntronica_anchor, $ntronica_line['preview_image'] ?? ''),
 						'image_alt'   => $ntronica_item['alt'] ?? $ntronica_title,
 						'description' => $ntronica_line['text'] ?? '',
 						'modifier'    => 'development',

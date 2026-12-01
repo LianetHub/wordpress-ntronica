@@ -13,7 +13,7 @@ $ntronica_lines = isset($args['lines']) && is_array($args['lines']) ? $args['lin
 	<div class="container">
 		<div class="row products-lines__layout">
 			<?php foreach ($ntronica_lines as $ntronica_line) :
-				$ntronica_line_id    = isset($ntronica_line['anchor_id']) ? $ntronica_line['anchor_id'] : '';
+				$ntronica_line_id    = sanitize_title($ntronica_line['anchor_id'] ?? '');
 				$ntronica_line_title = isset($ntronica_line['title']) ? $ntronica_line['title'] : '';
 				$ntronica_line_text  = isset($ntronica_line['text']) ? $ntronica_line['text'] : '';
 				$ntronica_line_items = isset($ntronica_line['items']) && is_array($ntronica_line['items']) ? $ntronica_line['items'] : array();

@@ -9,7 +9,7 @@ function ntronica_search_field_names()
 		'about_hero_title', 'about_hero_tagline', 'about_overview_title', 'about_overview_intro',
 		'about_overview_subtitle', 'about_overview_features', 'about_goal_title', 'about_goal_text',
 		'about_stats_title', 'about_stats_text_left', 'about_stats_text_right', 'about_stats_items',
-		'about_solutions_lead', 'about_solutions_items',
+		'about_solutions_lead',
 		'careers_hero_title', 'careers_hero_tagline', 'careers_team_title', 'careers_team_tagline',
 		'careers_team_text', 'careers_vacancies_title',
 		'contacts_hero_title', 'contacts_hero_tagline', 'contacts_rep_title', 'contacts_rep_address',

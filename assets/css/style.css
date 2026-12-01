@@ -3589,7 +3589,8 @@ body.lang-ru .page-hero--home .page-hero__tagline {
 }
 
 :root:has(.sticky-navbar[data-variant=nav]) .main section[id],
-:root:has(.sticky-navbar[data-variant=nav]) .main .products-lines__col[id] {
+:root:has(.sticky-navbar[data-variant=nav]) .main .products-lines__col[id],
+:root:has(.sticky-navbar[data-variant=nav]) .main .products-developments__col[id] {
   scroll-margin-top: var(--sticky-navbar-offset);
 }
 

@@ -31,7 +31,8 @@
 	.main {
 
 		section[id],
-		.products-lines__col[id] {
+		.products-lines__col[id],
+		.products-developments__col[id] {
 			scroll-margin-top: var(--sticky-navbar-offset);
 		}
 	}

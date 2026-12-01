@@ -1,5 +1,4 @@
 {
-    "_wpml_note": "Products page fields. After importing, configure WPML > Settings > Custom Fields Translation per field.",
     "key": "group_ntronica_products_page",
     "title": "Products Page",
     "fields": [
@@ -21,7 +20,8 @@
             "maxlength": 256,
             "placeholder": "",
             "prepend": "",
-            "append": ""
+            "append": "",
+            "wpml_cf_preferences": 2
         },
         {
             "key": "field_ntronica_products_hero_tagline",
@@ -41,7 +41,8 @@
             "maxlength": 512,
             "placeholder": "",
             "prepend": "",
-            "append": ""
+            "append": "",
+            "wpml_cf_preferences": 2
         },
         {
             "key": "field_ntronica_products_hero_image",
@@ -66,7 +67,8 @@
             "max_width": "",
             "max_height": "",
             "max_size": "",
-            "mime_types": ""
+            "mime_types": "",
+            "wpml_cf_preferences": 3
         },
         {
             "key": "field_ntronica_products_thin_films_title",
@@ -86,7 +88,34 @@
             "maxlength": 256,
             "placeholder": "",
             "prepend": "",
-            "append": ""
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_products_thin_films_preview_image",
+            "label": "Group cover (Home / About)",
+            "name": "products_thin_films_preview_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Shared group cover on the homepage and About. Leave empty to use the matching theme photograph.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "preview_size": "medium",
+            "library": "all",
+            "wpml_cf_preferences": 3,
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
         },
         {
             "key": "field_ntronica_products_thin_films_intro_col1",
@@ -106,7 +135,8 @@
             "maxlength": "",
             "rows": 4,
             "placeholder": "",
-            "new_lines": ""
+            "new_lines": "",
+            "wpml_cf_preferences": 2
         },
         {
             "key": "field_ntronica_products_thin_films_intro_col2",
@@ -126,7 +156,8 @@
             "maxlength": "",
             "rows": 4,
             "placeholder": "",
-            "new_lines": ""
+            "new_lines": "",
+            "wpml_cf_preferences": 2
         },
         {
             "key": "field_ntronica_products_thin_films_items",
@@ -149,6 +180,7 @@
             "collapsed": "",
             "button_label": "Add Category Card",
             "rows_per_page": 20,
+            "wpml_cf_preferences": 3,
             "sub_fields": [
                 {
                     "key": "field_ntronica_products_tf_item_title",
@@ -168,7 +200,9 @@
                     "maxlength": 256,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "parent_repeater": "field_ntronica_products_thin_films_items",
+                    "wpml_cf_preferences": 2
                 },
                 {
                     "key": "field_ntronica_products_tf_item_image",
@@ -193,7 +227,9 @@
                     "max_width": "",
                     "max_height": "",
                     "max_size": "",
-                    "mime_types": ""
+                    "mime_types": "",
+                    "parent_repeater": "field_ntronica_products_thin_films_items",
+                    "wpml_cf_preferences": 3
                 },
                 {
                     "key": "field_ntronica_products_tf_item_alt",
@@ -213,7 +249,9 @@
                     "maxlength": 256,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "parent_repeater": "field_ntronica_products_thin_films_items",
+                    "wpml_cf_preferences": 2
                 }
             ]
         },
@@ -223,7 +261,7 @@
             "name": "products_lines",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "Product lines shown in the bottom section (Wet process equipment, Process control).",
+            "instructions": "Catalogue groups. Titles, order and covers are also used on the homepage, About and in section navigation. Russian and English groups are independent.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -238,6 +276,7 @@
             "collapsed": "",
             "button_label": "Add Product Line",
             "rows_per_page": 20,
+            "wpml_cf_preferences": 3,
             "sub_fields": [
                 {
                     "key": "field_ntronica_products_line_id",
@@ -257,7 +296,9 @@
                     "maxlength": 64,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2,
+                    "parent_repeater": "field_ntronica_products_lines"
                 },
                 {
                     "key": "field_ntronica_products_line_title",
@@ -277,7 +318,36 @@
                     "maxlength": 256,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2,
+                    "parent_repeater": "field_ntronica_products_lines"
+                },
+                {
+                    "key": "field_ntronica_products_line_preview_image",
+                    "label": "Group cover (Home / About)",
+                    "name": "preview_image",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "Shared group cover on the homepage and About. Leave empty to use the matching theme photograph.",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wpml_cf_preferences": 3,
+                    "min_width": 0,
+                    "min_height": 0,
+                    "min_size": 0,
+                    "max_width": 0,
+                    "max_height": 0,
+                    "max_size": 0,
+                    "mime_types": "",
+                    "parent_repeater": "field_ntronica_products_lines"
                 },
                 {
                     "key": "field_ntronica_products_line_text",
@@ -286,7 +356,7 @@
                     "aria-label": "",
                     "type": "textarea",
                     "instructions": "Descriptive paragraph.",
-                    "required": 1,
+                    "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
                         "width": "34",
@@ -297,7 +367,9 @@
                     "maxlength": "",
                     "rows": 4,
                     "placeholder": "",
-                    "new_lines": ""
+                    "new_lines": "",
+                    "wpml_cf_preferences": 2,
+                    "parent_repeater": "field_ntronica_products_lines"
                 },
                 {
                     "key": "field_ntronica_products_line_items",
@@ -320,6 +392,8 @@
                     "collapsed": "",
                     "button_label": "Add Category Card",
                     "rows_per_page": 20,
+                    "wpml_cf_preferences": 3,
+                    "parent_repeater": "field_ntronica_products_lines",
                     "sub_fields": [
                         {
                             "key": "field_ntronica_products_line_item_title",
@@ -339,7 +413,9 @@
                             "maxlength": 256,
                             "placeholder": "",
                             "prepend": "",
-                            "append": ""
+                            "append": "",
+                            "wpml_cf_preferences": 2,
+                            "parent_repeater": "field_ntronica_products_line_items"
                         },
                         {
                             "key": "field_ntronica_products_line_item_image",
@@ -364,7 +440,9 @@
                             "max_width": "",
                             "max_height": "",
                             "max_size": "",
-                            "mime_types": ""
+                            "mime_types": "",
+                            "wpml_cf_preferences": 3,
+                            "parent_repeater": "field_ntronica_products_line_items"
                         },
                         {
                             "key": "field_ntronica_products_line_item_alt",
@@ -384,7 +462,9 @@
                             "maxlength": 256,
                             "placeholder": "",
                             "prepend": "",
-                            "append": ""
+                            "append": "",
+                            "wpml_cf_preferences": 2,
+                            "parent_repeater": "field_ntronica_products_line_items"
                         }
                     ]
                 }
@@ -408,5 +488,11 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "_wpml_note": "Products page fields. After importing, configure WPML > Settings > Custom Fields Translation per field.",
+    "modified": 1796142115,
+    "acfml_field_group_mode": "localization"
 }

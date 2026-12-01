@@ -121,14 +121,6 @@ add_filter(
                         ),
                     ),
                     array('name' => 'about_solutions_lead', 'type' => 'textarea'),
-                    array(
-                        'name' => 'about_solutions_items',
-                        'type' => 'repeater',
-                        'children' => array(
-                            array('name' => 'title', 'type' => 'text'),
-                            array('name' => 'alt', 'type' => 'text'),
-                        ),
-                    ),
                 ),
             ),
         );

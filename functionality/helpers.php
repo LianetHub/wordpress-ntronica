@@ -308,7 +308,7 @@ function ntronica_get_nav_tree()
 
 	if (! empty($ntronica_acf_tree)) {
 		$ntronica_tree = $ntronica_acf_tree;
-		return $ntronica_tree;
+		return ntronica_product_groups_nav($ntronica_tree);
 	}
 
 	$ntronica_tree = array(
@@ -459,7 +459,7 @@ function ntronica_get_nav_tree()
 		),
 	);
 
-	return $ntronica_tree;
+	return ntronica_product_groups_nav($ntronica_tree);
 }
 
 /**

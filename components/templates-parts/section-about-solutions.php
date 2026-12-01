@@ -10,7 +10,7 @@ $ntronica_lead = get_field('about_solutions_lead');
 
 $ntronica_lead = is_string($ntronica_lead) ? $ntronica_lead : '';
 
-$ntronica_solutions = ntronica_get_product_groups();
+$ntronica_solutions = ntronica_get_catalog_groups();
 ?>
 <section class="about-solutions" id="solutions">
 	<div class="container">
@@ -32,6 +32,7 @@ $ntronica_solutions = ntronica_get_product_groups();
 							'title'  => $ntronica_solution['title'],
 							'url'    => $ntronica_solution['url'],
 							'image'  => $ntronica_solution['image'],
+							'disabled' => $ntronica_solution['disabled'],
 							'width'  => 622,
 							'height' => 414,
 						)

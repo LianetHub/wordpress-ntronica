@@ -7,7 +7,9 @@
  */
 
 get_header();
-$ntronica_category = get_queried_object();
+$ntronica_category      = get_queried_object();
+$ntronica_category_name = ntronica_term_name($ntronica_category);
+$ntronica_children      = ntronica_get_catalog_tree($ntronica_category->term_id);
 
 $ntronica_products_query = new WP_Query(
 	array(
@@ -20,6 +22,7 @@ $ntronica_products_query = new WP_Query(
 				'taxonomy' => 'product_category',
 				'field'    => 'slug',
 				'terms'    => $ntronica_category->slug,
+				'include_children' => false,
 			),
 		),
 	)
@@ -35,7 +38,7 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 ?>
 <section class="product-category" aria-labelledby="product-category-title">
 	<div class="container">
-		<h1 class="title product-category__title" id="product-category-title"><?php echo esc_html($ntronica_category->name); ?></h1>
+		<h1 class="title product-category__title" id="product-category-title"><?php echo esc_html($ntronica_category_name); ?></h1>
 		<?php if (! empty($ntronica_intro_paragraphs)) : ?>
 			<div class="row product-category__intro">
 				<?php foreach ($ntronica_intro_paragraphs as $ntronica_row) : ?>
@@ -45,6 +48,26 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 							<p class="text-block"><?php echo esc_html($ntronica_paragraph); ?></p>
 						</div>
 					<?php endif; ?>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+		<?php if ($ntronica_children) : ?>
+			<div class="row product-category__grid">
+				<?php foreach ($ntronica_children as $ntronica_child) : ?>
+					<div class="col-12 col-md-6 col-xl-3">
+						<?php
+						get_template_part(
+							'components/templates-parts/card',
+							'product',
+							array(
+								'title'    => $ntronica_child['title'],
+								'url'      => $ntronica_child['url'],
+								'image'    => $ntronica_child['image'],
+								'disabled' => $ntronica_child['disabled'],
+							)
+						);
+						?>
+					</div>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
@@ -75,7 +98,7 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 				<?php endwhile;
 				wp_reset_postdata(); ?>
 			</div>
-		<?php else : ?>
+		<?php elseif (! $ntronica_children) : ?>
 			<div class="product-category__empty">
 				<p class="text-block"><?php echo esc_html(ntronica_ui_text('No products found in this category.')); ?></p>
 			</div>

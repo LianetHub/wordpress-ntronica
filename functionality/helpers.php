@@ -224,35 +224,47 @@ function ntronica_get_vacancy_crumbs($post_id = null)
 }
 
 /**
- * Breadcrumb crumbs for a product: Products, category, title.
+ * Breadcrumb crumbs for a product: Products, category ancestors, title.
  *
- * The middle crumb uses the category that determines the product permalink.
+ * Category crumbs follow the term that determines the product permalink.
  *
  * @param int|null $post_id Post ID.
  * @return array<int, array{label: string, url: string}>
  */
 function ntronica_get_product_crumbs($post_id = null)
 {
-	$post_id = $post_id ? (int) $post_id : get_the_ID();
-
-	$terms = wp_get_object_terms($post_id, 'product_category', array('orderby' => 'term_id'));
-	$category = ! is_wp_error($terms) && $terms ? $terms[0] : null;
-	$category_url = $category ? get_term_link($category) : '';
-
-	return array(
+	$post_id  = $post_id ? (int) $post_id : get_the_ID();
+	$category = ntronica_get_primary_product_category($post_id);
+	$crumbs   = array(
 		array(
 			'label' => ntronica_ui_text('Products'),
 			'url'   => ntronica_page_url('products'),
 		),
-		array(
-			'label' => $category ? $category->name : ntronica_ui_text('Uncategorized'),
-			'url'   => ! is_wp_error($category_url) ? $category_url : '',
-		),
-		array(
-			'label' => get_the_title($post_id),
-			'url'   => '',
-		),
 	);
+
+	if ($category) {
+		$ancestor_ids = get_ancestors($category->term_id, 'product_category', 'taxonomy');
+		$ancestor_ids = array_reverse($ancestor_ids);
+		$ancestor_ids[] = $category->term_id;
+		foreach ($ancestor_ids as $ancestor_id) {
+			$term = get_term($ancestor_id, 'product_category');
+			if (! $term || is_wp_error($term)) {
+				continue;
+			}
+			$url = get_term_link($term);
+			$crumbs[] = array(
+				'label' => ntronica_term_name($term),
+				'url'   => is_wp_error($url) ? '' : $url,
+			);
+		}
+	}
+
+	$crumbs[] = array(
+		'label' => get_the_title($post_id),
+		'url'   => '',
+	);
+
+	return $crumbs;
 }
 
 /**
@@ -308,7 +320,7 @@ function ntronica_get_nav_tree()
 
 	if (! empty($ntronica_acf_tree)) {
 		$ntronica_tree = $ntronica_acf_tree;
-		return ntronica_product_groups_nav($ntronica_tree);
+		return ntronica_catalog_nav($ntronica_tree);
 	}
 
 	$ntronica_tree = array(
@@ -459,7 +471,7 @@ function ntronica_get_nav_tree()
 		),
 	);
 
-	return ntronica_product_groups_nav($ntronica_tree);
+	return ntronica_catalog_nav($ntronica_tree);
 }
 
 /**

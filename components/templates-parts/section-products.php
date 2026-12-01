@@ -16,7 +16,7 @@ $ntronica_lead      = is_string($ntronica_lead) ? $ntronica_lead : '';
 $ntronica_link_url  = is_string($ntronica_link_url) && '' !== $ntronica_link_url ? $ntronica_link_url : '';
 $ntronica_link_text = is_string($ntronica_link_text) && '' !== $ntronica_link_text ? $ntronica_link_text : '';
 
-$ntronica_products = ntronica_get_product_groups();
+$ntronica_products = ntronica_get_catalog_groups();
 ?>
 <section class="products" id="products">
 	<div class="container">
@@ -37,6 +37,7 @@ $ntronica_products = ntronica_get_product_groups();
 							'title'  => $ntronica_product['title'],
 							'url'    => $ntronica_product['url'],
 							'image'  => $ntronica_product['image'],
+							'disabled' => $ntronica_product['disabled'],
 							'width'  => 622,
 							'height' => 414,
 						)

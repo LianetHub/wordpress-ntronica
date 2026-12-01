@@ -30,9 +30,7 @@
 :root:has(.sticky-navbar[data-variant="nav"]) {
 	.main {
 
-		section[id],
-		.products-lines__col[id],
-		.products-developments__col[id] {
+		section[id] {
 			scroll-margin-top: var(--sticky-navbar-offset);
 		}
 	}

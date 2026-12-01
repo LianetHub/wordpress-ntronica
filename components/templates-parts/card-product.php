@@ -16,6 +16,7 @@
  *     @type int    $height    Image height. Default 412.
  *     @type string $modifier  Optional BEM modifier (e.g. small).
  *     @type string $description Optional text below the title.
+ *     @type bool   $disabled    Render a non-link card. Default false.
  * }
  */
 
@@ -34,14 +35,18 @@ $ntronica_card = wp_parse_args(
 		'height'    => 412,
 		'modifier'  => '',
 		'description' => '',
+		'disabled' => false,
 	)
 );
 
-if ('' === $ntronica_card['url']) {
+if ('' === $ntronica_card['url'] && ! $ntronica_card['disabled']) {
 	return;
 }
 
 $ntronica_class = 'product-card';
+if ($ntronica_card['disabled']) {
+	$ntronica_class .= ' product-card--disabled';
+}
 if ('' !== $ntronica_card['modifier']) {
 	$ntronica_class .= ' product-card--' . sanitize_html_class($ntronica_card['modifier']);
 }
@@ -53,7 +58,11 @@ if ('' === $ntronica_image_alt) {
 
 $ntronica_has_image = '' !== $ntronica_card['image'];
 ?>
+<?php if ($ntronica_card['disabled']) : ?>
+<div class="<?php echo esc_attr($ntronica_class); ?>" aria-disabled="true">
+<?php else : ?>
 <a class="<?php echo esc_attr($ntronica_class); ?>" href="<?php echo esc_url($ntronica_card['url']); ?>">
+<?php endif; ?>
 	<div class="product-card__media" <?php echo $ntronica_has_image ? '' : ' aria-hidden="true"'; ?>>
 		<?php if ($ntronica_has_image) : ?>
 			<img
@@ -69,4 +78,8 @@ $ntronica_has_image = '' !== $ntronica_card['image'];
 	<?php if ('' !== $ntronica_card['description']) : ?>
 		<p class="text-lead product-card__description"><?php echo esc_html($ntronica_card['description']); ?></p>
 	<?php endif; ?>
+<?php if ($ntronica_card['disabled']) : ?>
+</div>
+<?php else : ?>
 </a>
+<?php endif; ?>

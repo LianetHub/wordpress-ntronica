@@ -27,8 +27,8 @@ $ntronica_spec_columns[] = array(
 	'values' => $ntronica_product_values,
 );
 
-$ntronica_terms = wp_get_object_terms($ntronica_product_id, 'product_category', array('orderby' => 'term_id'));
-if (! is_wp_error($ntronica_terms) && ! empty($ntronica_terms)) {
+$ntronica_category = ntronica_get_primary_product_category($ntronica_product_id);
+if ($ntronica_category) {
 	$ntronica_sibling_query = new WP_Query(
 		array(
 			'post_type'      => 'product',
@@ -40,7 +40,8 @@ if (! is_wp_error($ntronica_terms) && ! empty($ntronica_terms)) {
 				array(
 					'taxonomy' => 'product_category',
 					'field'    => 'term_id',
-					'terms'    => $ntronica_terms[0]->term_id,
+					'terms'    => $ntronica_category->term_id,
+					'include_children' => false,
 				),
 			),
 		)

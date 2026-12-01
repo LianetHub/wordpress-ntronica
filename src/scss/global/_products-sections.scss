@@ -2,61 +2,67 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
-.products-developments {
-	padding: rem(30) 0 rem(50);
+.catalog {
+	padding: rem(30) 0 rem(70);
 
+	@media (min-width: $md5) {
+		padding-top: rem(36);
+	}
+
+	@media (min-width: $md3) {
+		padding-top: rem(40);
+		padding-bottom: rem(80);
+	}
+
+	@media (min-width: $md2) {
+		padding-top: rem(50);
+		padding-bottom: rem(90);
+	}
+
+	@media (min-width: $md1) {
+		padding-top: rem(90);
+		padding-bottom: rem(110);
+	}
+
+	// catalog__groups
+	&__groups {
+		--gutter-x: #{rem(24)};
+		--gutter-y: #{rem(70)};
+		align-items: start;
+
+		@media (min-width: $md3) {
+			--gutter-y: #{rem(80)};
+		}
+
+		@media (min-width: $md2) {
+			--gutter-y: #{rem(100)};
+		}
+
+		@media (min-width: $md1) {
+			--gutter-y: #{rem(110)};
+		}
+	}
+
+	// catalog__intro
 	&__intro {
 		--gutter-x: #{rem(24)};
 		--gutter-y: #{rem(18)};
 		margin-bottom: rem(30);
+
+		@media (min-width: $md3) {
+			margin-bottom: rem(40);
+		}
+
+		@media (min-width: $md2) {
+			margin-bottom: rem(50);
+		}
+
+		@media (min-width: $md1) {
+			margin-bottom: rem(70);
+		}
 	}
 
-	&__cards {
-		--gutter-x: #{rem(24)};
-		--gutter-y: #{rem(30)};
-	}
-
-	@media (min-width: $md5) {
-		padding-top: rem(36);
-		padding-bottom: rem(70);
-	}
-	@media (min-width: $md3) {
-		padding-top: rem(40);
-		padding-bottom: rem(80);
-		&__intro { margin-bottom: rem(40); }
-	}
-	@media (min-width: $md2) {
-		padding-top: rem(50);
-		padding-bottom: rem(90);
-		&__intro { margin-bottom: rem(50); }
-	}
-	@media (min-width: $md1) {
-		padding-top: rem(90);
-		padding-bottom: rem(110);
-		&__intro { margin-bottom: rem(70); }
-	}
-}
-
-.products-thin-films {
-	padding-top: rem(30);
-
-	@media (min-width:$md5) {
-		padding-top: rem(36);
-	}
-
-	@media (min-width:$md3) {
-		padding-top: rem(40);
-	}
-
-	@media (min-width: $md2) {
-		padding-top: rem(50);
-	}
-
-	@media (min-width: $md1) {
-		padding-top: rem(90);
-	}
-
-	// products-thin-films__title
+	// catalog__title
 	&__title {
 		margin-bottom: rem(16);
 
@@ -73,142 +79,33 @@
 		}
 	}
 
-	// products-thin-films__intro
-	&__intro {
-		--gutter-x: #{rem(14)};
-		--gutter-y: #{rem(16)};
-
-		margin-bottom: rem(28);
-
-		@media (min-width:$md6) {
-			margin-bottom: rem(32);
-		}
-
-		@media (min-width: $md5) {
-			--gutter-x: #{rem(24)};
-			--gutter-y: #{rem(0)};
-			align-items: start;
-		}
-
-		@media (min-width:$md3) {
-			margin-bottom: rem(40);
-		}
-
-		@media (min-width:$md2) {
-			margin-bottom: rem(44);
-		}
-
-		@media (min-width:$md1) {
-			margin-bottom: rem(64);
-		}
-	}
-
-	// products-thin-films__text
-	&__text {
-		&.text-block-alternate {
-			line-height: 1.25;
-		}
-
-		p+p {
-			margin-top: rem(16);
-		}
-	}
-
-	// products-thin-films__grid
-	&__grid {
-		--gutter-x: #{rem(14)};
-		--gutter-y: #{rem(26)};
-
-
-		@media (min-width: $md6) {
-			--gutter-x: #{rem(24)};
-			--gutter-y: #{rem(12)};
-
-		}
-
-
-
-
-		@media (min-width: $md1) {
-			--gutter-y: #{rem(20)};
-
-		}
-	}
-
-}
-
-.products-lines {
-	padding-top: rem(70);
-	padding-bottom: rem(70);
-
-	@media (min-width: $md3) {
-		padding-top: rem(80);
-		padding-bottom: rem(80);
-	}
-
-	@media (min-width:$md2) {
-		padding-top: rem(100);
-		padding-bottom: rem(90);
-
-	}
-
-	@media (min-width: $md1) {
-		padding-top: rem(110);
-		padding-bottom: rem(110);
-	}
-
-	// products-lines__layout
-	&__layout {
+	// catalog__description
+	&__description {
 		--gutter-x: #{rem(24)};
-		--gutter-y: #{rem(70)};
-		align-items: start;
-	}
-
-	// products-lines__title
-	&__title {
-		margin-bottom: rem(16);
-
-		@media (min-width:$md4) {
-			margin-bottom: rem(16);
-		}
-
-		@media (min-width:$md3) {
-			margin-bottom: rem(24);
-		}
-
-		@media (min-width:$md2) {
-			margin-bottom: rem(32);
-		}
-
-		@media (min-width: $md1) {
-			margin-bottom: rem(36);
-		}
-	}
-
-	// products-lines__text
-	&__text {
+		--gutter-y: #{rem(16)};
 		margin-bottom: rem(30);
-
-		@media (min-width: $md6) {
-			margin-bottom: rem(32);
-		}
 
 		@media (min-width: $md3) {
 			margin-bottom: rem(40);
 		}
 
+		@media (min-width: $md2) {
+			margin-bottom: rem(44);
+		}
+
 		@media (min-width: $md1) {
-			margin-bottom: rem(94);
+			margin-bottom: rem(64);
 		}
 	}
 
-	// products-lines__cards
+	// catalog__cards
 	&__cards {
 		--gutter-x: #{rem(14)};
-		--gutter-y: #{rem(12)};
+		--gutter-y: #{rem(26)};
 
 		@media (min-width: $md6) {
 			--gutter-x: #{rem(24)};
+			--gutter-y: #{rem(12)};
 		}
 
 		@media (min-width: $md1) {
@@ -218,19 +115,34 @@
 }
 
 .product {
+
 	// Sections without micrographs need the same separation before specifications/footer.
 	&:not(:has(.product__micrographs)) {
 		padding-bottom: rem(36);
-		@media (min-width: $md5) { padding-bottom: rem(44); }
-		@media (min-width: $md3) { padding-bottom: rem(56); }
-		@media (min-width: $md2) { padding-bottom: rem(90); }
-		@media (min-width: $md1) { padding-bottom: rem(130); }
+
+		@media (min-width: $md5) {
+			padding-bottom: rem(44);
+		}
+
+		@media (min-width: $md3) {
+			padding-bottom: rem(56);
+		}
+
+		@media (min-width: $md2) {
+			padding-bottom: rem(90);
+		}
+
+		@media (min-width: $md1) {
+			padding-bottom: rem(130);
+		}
 	}
+
 	&__intro,
 	&__process-text,
 	&__section-text {
 		white-space: pre-line;
 	}
+
 	--rule-width: 1px;
 
 
@@ -611,21 +523,55 @@
 .product-modules {
 	background: $color-muted;
 	padding: rem(36) 0;
-	&__title { margin-bottom: rem(28); }
-	&__grid { --gutter-y: #{rem(28)}; }
-	&__heading { margin-bottom: rem(20); }
-	&__text { color: $color-white; white-space: pre-line; padding-left: rem(24); }
+
+	&__title {
+		margin-bottom: rem(28);
+	}
+
+	&__grid {
+		--gutter-y: #{rem(28)};
+	}
+
+	&__heading {
+		margin-bottom: rem(20);
+	}
+
+	&__text {
+		color: $color-white;
+		white-space: pre-line;
+		padding-left: rem(24);
+	}
+
 	@media (min-width: $md5) {
 		padding: rem(44) 0;
-		&__title { margin-bottom: rem(40); }
-		&__grid { --gutter-y: #{rem(36)}; }
+
+		&__title {
+			margin-bottom: rem(40);
+		}
+
+		&__grid {
+			--gutter-y: #{rem(36)};
+		}
 	}
+
 	@media (min-width: $md2) {
 		padding: rem(50) 0 rem(72);
-		&__title { margin-bottom: rem(66); }
-		&__grid { --gutter-y: #{rem(52)}; }
-		&__heading { margin-bottom: rem(30); }
-		&__text { padding-left: rem(88); }
+
+		&__title {
+			margin-bottom: rem(66);
+		}
+
+		&__grid {
+			--gutter-y: #{rem(52)};
+		}
+
+		&__heading {
+			margin-bottom: rem(30);
+		}
+
+		&__text {
+			padding-left: rem(88);
+		}
 	}
 }
 
@@ -788,16 +734,33 @@
 	&__col-title,
 	&__cell {
 		box-sizing: border-box;
-		> span { display: block; width: 100%; overflow-wrap: anywhere; }
+
+		>span {
+			display: block;
+			width: 100%;
+			overflow-wrap: anywhere;
+		}
 	}
 
 	&__column {
 		width: 100%;
 		color: $color-white;
-		.product-specs__col-title { color: inherit; }
-		&.swiper-slide-active { color: $color-black; }
-		@media (min-width: 767.98px) { width: calc((100% - 24px) / 2); }
-		@media (min-width: 1439.98px) { width: calc((100% - 48px) / 3); }
+
+		.product-specs__col-title {
+			color: inherit;
+		}
+
+		&.swiper-slide-active {
+			color: $color-black;
+		}
+
+		@media (min-width: 767.98px) {
+			width: calc((100% - 24px) / 2);
+		}
+
+		@media (min-width: 1439.98px) {
+			width: calc((100% - 48px) / 3);
+		}
 	}
 
 	// product-specs__column
@@ -824,7 +787,11 @@
 	}
 }
 
-.product__image-link { display: block; cursor: zoom-in; }
+.product__image-link {
+	display: block;
+	cursor: zoom-in;
+}
+
 .product-gallery__caption {
 	color: inherit;
 	text-decoration: none;

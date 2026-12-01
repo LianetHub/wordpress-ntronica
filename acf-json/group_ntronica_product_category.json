@@ -1,8 +1,67 @@
 {
-    "_wpml_note": "Product category taxonomy fields. After importing, configure WPML > Settings > Custom Fields Translation per field.",
+    "_wpml_note": "Regional category settings are edited independently in each language.",
     "key": "group_ntronica_product_category",
     "title": "Product Category",
     "fields": [
+        {
+            "key": "field_category_image",
+            "label": "Category image",
+            "name": "category_image",
+            "type": "image",
+            "required": 0,
+            "wpml_cf_preferences": 3,
+            "return_format": "url",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Used wherever this category is displayed. No default image is substituted."
+        },
+        {
+            "key": "field_ntronica_catalog_order",
+            "label": "Catalogue order",
+            "name": "catalog_order",
+            "type": "number",
+            "required": 0,
+            "wpml_cf_preferences": 3,
+            "default_value": 0,
+            "min": 0,
+            "step": 1,
+            "instructions": "Smaller numbers appear first among sibling categories."
+        },
+        {
+            "key": "field_ntronica_catalog_visibility",
+            "label": "Availability",
+            "name": "catalog_visibility",
+            "type": "select",
+            "required": 0,
+            "wpml_cf_preferences": 3,
+            "default_value": "active",
+            "choices": {
+                "active": "Active",
+                "disabled": "Visible, without a link",
+                "hidden": "Hidden"
+            },
+            "instructions": "Inactive categories and their descendants cannot be opened through direct URLs."
+        },
+        {
+            "key": "field_ntronica_catalog_anchor",
+            "label": "Catalogue anchor",
+            "name": "catalog_anchor",
+            "type": "text",
+            "required": 0,
+            "wpml_cf_preferences": 3,
+            "instructions": "Optional stable anchor on the Products page. Defaults to the category slug."
+        },
+        {
+            "key": "field_ntronica_category_summary",
+            "label": "Short description",
+            "name": "category_summary",
+            "type": "textarea",
+            "required": 0,
+            "wpml_cf_preferences": 2,
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "Shown below the card for a top-level category with no child categories."
+        },
         {
             "key": "field_ntronica_product_category_intro",
             "label": "Intro Paragraphs",
@@ -43,9 +102,11 @@
                     "maxlength": "",
                     "rows": 3,
                     "placeholder": "",
-                    "new_lines": ""
+                    "new_lines": "",
+                    "wpml_cf_preferences": 2
                 }
-            ]
+            ],
+            "wpml_cf_preferences": 3
         }
     ],
     "location": [
@@ -65,5 +126,7 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "acfml_field_group_mode": "localization",
+    "modified": 1796145449
 }

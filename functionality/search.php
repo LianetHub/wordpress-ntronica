@@ -16,8 +16,7 @@ function ntronica_search_field_names()
 		'tech_hero_title', 'tech_hero_tagline', 'tech_microchips_title', 'tech_microchips_intro_1',
 		'tech_microchips_intro_2', 'tech_microchips_intro_3', 'tech_microchips_extra', 'tech_microchips_topics',
 		'news_hero_title', 'news_hero_tagline', 'news_events_lead', 'news_press_lead', 'news_media_lead',
-		'products_hero_title', 'products_hero_tagline', 'products_thin_films_title',
-		'products_thin_films_intro_col1', 'products_thin_films_intro_col2', 'products_thin_films_items', 'products_lines',
+		'products_hero_title', 'products_hero_tagline', 'products_intro',
 		'product_tagline', 'product_intro', 'product_quick_specs', 'product_key_features', 'product_sections',
 		'product_process_text', 'product_process_stages', 'product_micrographs', 'product_spec_rows',
 		'vacancy_team', 'vacancy_experience', 'vacancy_education', 'vacancy_excerpt',
@@ -64,6 +63,7 @@ function ntronica_update_search_index($post_id)
 			$text = array_merge($text, ntronica_search_field_text($field, $field['value']));
 		}
 	}
+	$text = array_merge($text, ntronica_search_catalog_text($post_id));
 	if (ntronica_search_has_company_info($post_id)) {
 		$original_language = apply_filters('wpml_current_language', null);
 		$language = apply_filters('wpml_element_language_code', null, array('element_id' => $post_id, 'element_type' => 'post_' . get_post_type($post_id)));
@@ -88,6 +88,141 @@ function ntronica_search_has_company_info($post_id)
 }
 add_action('acf/save_post', 'ntronica_update_search_index', 20);
 add_action('save_post', 'ntronica_update_search_index', 30);
+
+/**
+ * Pages whose public text includes the catalogue: Products, About, and the front page.
+ *
+ * @param int $post_id Page id.
+ * @return bool
+ */
+function ntronica_page_indexes_catalog($post_id)
+{
+	if ('page' !== get_post_type($post_id)) {
+		return false;
+	}
+
+	$template = get_page_template_slug($post_id);
+	if (in_array($template, array('page-products.php', 'page-about.php'), true)) {
+		return true;
+	}
+
+	$language = apply_filters(
+		'wpml_element_language_code',
+		null,
+		array(
+			'element_id'   => $post_id,
+			'element_type' => 'post_page',
+		)
+	);
+	$front_id = apply_filters('wpml_object_id', (int) get_option('page_on_front'), 'page', true, $language);
+
+	return (int) $post_id === (int) $front_id;
+}
+
+/**
+ * Catalogue text in the language of this page.
+ * Products indexes group copy. About and the front page index group titles only.
+ *
+ * @param int $post_id Page id.
+ * @return array<int, string>
+ */
+function ntronica_search_catalog_text($post_id)
+{
+	if (! ntronica_page_indexes_catalog($post_id)) {
+		return array();
+	}
+
+	$template = get_page_template_slug($post_id);
+	$language = apply_filters(
+		'wpml_element_language_code',
+		null,
+		array(
+			'element_id'   => $post_id,
+			'element_type' => 'post_page',
+		)
+	);
+	$original_language = apply_filters('wpml_current_language', null);
+	if ($language) {
+		do_action('wpml_switch_language', $language);
+	}
+	$groups = ntronica_get_catalog_tree();
+	if ($language) {
+		do_action('wpml_switch_language', $original_language);
+	}
+
+	$text = array();
+	foreach ($groups as $group) {
+		$text[] = $group['title'];
+		if ('page-products.php' !== $template) {
+			continue;
+		}
+		if (! empty($group['children'])) {
+			foreach ($group['intro'] as $paragraph) {
+				$text[] = is_array($paragraph) ? ($paragraph['paragraph'] ?? '') : '';
+			}
+			foreach ($group['children'] as $child) {
+				$text[] = $child['title'];
+			}
+			continue;
+		}
+		$text[] = $group['summary'];
+	}
+
+	return $text;
+}
+
+/**
+ * Rebuild the search index of pages that display the catalogue.
+ */
+function ntronica_reindex_catalog_pages()
+{
+	$pages = get_posts(
+		array(
+			'post_type'        => 'page',
+			'post_status'      => 'publish',
+			'numberposts'      => -1,
+			'suppress_filters' => true,
+		)
+	);
+	foreach ($pages as $page) {
+		if (! ntronica_page_indexes_catalog($page->ID)) {
+			continue;
+		}
+		ntronica_update_search_index($page->ID);
+	}
+}
+add_action('created_product_category', 'ntronica_reindex_catalog_pages', 30);
+add_action('edited_product_category', 'ntronica_reindex_catalog_pages', 30);
+add_action('delete_product_category', 'ntronica_reindex_catalog_pages', 30);
+
+/**
+ * ACF saves a term as "product_category_{id}" or "term_{id}".
+ *
+ * @param mixed $context ACF save context.
+ */
+function ntronica_reindex_catalog_on_term_field_save($context)
+{
+	if (! is_string($context)) {
+		return;
+	}
+
+	$term_id = 0;
+	if (0 === strpos($context, 'product_category_')) {
+		$term_id = (int) substr($context, strlen('product_category_'));
+	} elseif (0 === strpos($context, 'term_')) {
+		$term_id = (int) substr($context, strlen('term_'));
+		$term    = get_term($term_id);
+		if (! $term || is_wp_error($term) || 'product_category' !== $term->taxonomy) {
+			return;
+		}
+	}
+	if (! $term_id) {
+		return;
+	}
+
+	ntronica_reindex_catalog_pages();
+}
+add_action('acf/save_post', 'ntronica_reindex_catalog_on_term_field_save', 30);
 
 add_action('pre_get_posts', function ($query) {
 	if (! is_admin() && $query->is_search()) {

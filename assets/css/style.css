@@ -3692,8 +3692,8 @@ body.lang-ru .page-hero--home .page-hero__tagline {
   font-family: "CoFo_Robert", Georgia, "Times New Roman", serif;
   font-weight: 500;
   font-size: 0.9375rem;
-  line-height: 0.8666666667;
   color: #ffffff;
+  line-height: 1.4;
 }
 
 .sticky-navbar__breadcrumbs .breadcrumbs__list {
@@ -9726,18 +9726,16 @@ body.has-cookie-notice .site-body {
   .sticky-navbar[data-variant=breadcrumbs] .sticky-navbar__lang {
     display: none;
   }
+
+  .news-card--feed .news-card__media {
+    height: auto;
+    aspect-ratio: 322/214;
+  }
 }
 
 @media (max-width: 767.98px) and (hover: hover) and (pointer: fine) {
   .sidebar__lang {
     right: 1rem;
-  }
-}
-
-@media (max-width: 767.97px) {
-  .news-card--feed .news-card__media {
-    height: auto;
-    aspect-ratio: 322/214;
   }
 }
 

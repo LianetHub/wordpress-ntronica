@@ -23,11 +23,13 @@ export class SiteMenu {
 
 		this.swipe = null;
 		this.suppressClick = false;
-		this.isClosingSwipe = false;
 
 		this.mqWide.addEventListener("change", () => this.onBreakpointChange());
 		this.mqHover.addEventListener("change", () => this.onHoverChange());
-		this.mqSwipe.addEventListener("change", () => this.syncLock());
+		this.mqSwipe.addEventListener("change", () => {
+			this.resetSwipe();
+			this.syncLock();
+		});
 		this.sidebar.addEventListener("click", (e) => this.onClick(e));
 		this.sidebar.addEventListener("pointerenter", this.onPointerEnter);
 		this.sidebar.addEventListener("pointerleave", this.onPointerLeave);
@@ -62,35 +64,11 @@ export class SiteMenu {
 		this.sidebar.addEventListener("pointercancel", this.onSwipePointerUp);
 	}
 
-	clearSwipeStyles() {
-		this.sidebar.classList.remove("is-swiping", "is-closing-swipe");
-		this.sidebar.style.width = "";
-		this.sidebar.style.transition = "";
-		this.sidebar.style.removeProperty("--sidebar-close-progress");
-	}
-
-	getCollapsedWidth() {
-		const probe = document.createElement("div");
-		probe.style.cssText =
-			"position:absolute;visibility:hidden;pointer-events:none;width:var(--sidebar-width);";
-		document.body.appendChild(probe);
-		const width = probe.getBoundingClientRect().width;
-		probe.remove();
-		return width;
-	}
-
-	getSwipeProgress(widthPx, openWidth, closedWidth) {
-		const range = openWidth - closedWidth;
-		if (range <= 0) return 0;
-		return Math.min(1, Math.max(0, (openWidth - widthPx) / range));
-	}
-
-	updateSwipeVisuals(widthPx, openWidth, closedWidth) {
-		this.sidebar.style.width = `${widthPx}px`;
-		this.sidebar.style.setProperty(
-			"--sidebar-close-progress",
-			this.getSwipeProgress(widthPx, openWidth, closedWidth).toFixed(4),
-		);
+	resetSwipe() {
+		if (this.swipe && this.sidebar.hasPointerCapture(this.swipe.pointerId)) {
+			this.sidebar.releasePointerCapture(this.swipe.pointerId);
+		}
+		this.swipe = null;
 	}
 
 	suppressClickBriefly(ms = 400) {
@@ -101,85 +79,8 @@ export class SiteMenu {
 		}, ms);
 	}
 
-	finishSwipeClose() {
-		if (!this.isClosingSwipe) return;
-
-		this.suppressClickBriefly();
-		this.sidebar.style.transition = "none";
-
-		if (this.logoBtn) {
-			this.logoBtn.style.transition = "none";
-		}
-
-		this.sidebar.classList.remove(
-			"is-open",
-			"is-swiping",
-			"is-closing-swipe",
-		);
-		this.sidebar.classList.add("is-collapsed");
-		this.sidebar.style.width = "";
-		this.sidebar.style.removeProperty("--sidebar-close-progress");
-
-		this.syncAria();
-		this.syncLock();
-		this.swipe = null;
-		this.isClosingSwipe = false;
-
-		requestAnimationFrame(() => {
-			this.sidebar.style.transition = "";
-			if (this.logoBtn) {
-				this.logoBtn.style.transition = "";
-			}
-		});
-	}
-
-	resetSwipeWidth(openWidth, closedWidth) {
-		this.sidebar.classList.remove("is-swiping");
-		this.sidebar.classList.add("is-closing-swipe");
-		this.sidebar.style.transition = "width 0.2s ease";
-
-		requestAnimationFrame(() => {
-			this.updateSwipeVisuals(openWidth, openWidth, closedWidth);
-		});
-
-		const onTransitionEnd = (event) => {
-			if (event.propertyName !== "width") return;
-			this.sidebar.removeEventListener("transitionend", onTransitionEnd);
-			this.clearSwipeStyles();
-		};
-
-		this.sidebar.addEventListener("transitionend", onTransitionEnd);
-	}
-
-	completeSwipeClose(closedWidth, openWidth) {
-		if (this.isClosingSwipe) return;
-
-		this.isClosingSwipe = true;
-		this.sidebar.classList.remove("is-swiping");
-		this.sidebar.classList.add("is-closing-swipe");
-		this.sidebar.style.transition = "width 0.25s ease";
-
-		requestAnimationFrame(() => {
-			this.updateSwipeVisuals(closedWidth, openWidth, closedWidth);
-		});
-
-		const onTransitionEnd = (event) => {
-			if (event.propertyName !== "width") return;
-			this.sidebar.removeEventListener("transitionend", onTransitionEnd);
-			window.clearTimeout(fallbackTimer);
-			this.finishSwipeClose();
-		};
-
-		const fallbackTimer = window.setTimeout(() => {
-			this.sidebar.removeEventListener("transitionend", onTransitionEnd);
-			this.finishSwipeClose();
-		}, 350);
-
-		this.sidebar.addEventListener("transitionend", onTransitionEnd);
-	}
-
 	onSwipePointerDown(event) {
-		if (!this.canSwipeClose() || this.isClosingSwipe) return;
+		if (!this.canSwipeClose()) return;
 		if (event.pointerType === "mouse") return;
 
 		this.swipe = {
@@ -206,47 +107,26 @@ export class SiteMenu {
 
 			this.swipe.dragging = true;
 			this.swipe.openWidth = this.sidebar.offsetWidth;
-			this.swipe.closedWidth = this.getCollapsedWidth();
-			this.sidebar.classList.add("is-swiping");
 			this.sidebar.setPointerCapture(event.pointerId);
 		}
 
 		event.preventDefault();
-		const nextWidth = Math.max(
-			this.swipe.closedWidth,
-			this.swipe.openWidth + deltaX,
-		);
-		this.updateSwipeVisuals(
-			nextWidth,
-			this.swipe.openWidth,
-			this.swipe.closedWidth,
-		);
 	}
 
 	onSwipePointerUp(event) {
 		if (!this.swipe || event.pointerId !== this.swipe.pointerId) return;
 
-		if (this.sidebar.hasPointerCapture(event.pointerId)) {
-			this.sidebar.releasePointerCapture(event.pointerId);
-		}
+		const swipe = this.swipe;
+		this.resetSwipe();
+		if (!swipe.dragging) return;
 
-		if (!this.swipe.dragging) {
-			this.swipe = null;
-			return;
-		}
-
-		const deltaX = event.clientX - this.swipe.startX;
-		const threshold = Math.min(80, this.swipe.openWidth * 0.25);
-		const openWidth = this.swipe.openWidth;
-		const closedWidth = this.swipe.closedWidth;
-
-		this.swipe = null;
 		this.suppressClickBriefly();
+		if (event.type === "pointercancel") return;
 
+		const deltaX = event.clientX - swipe.startX;
+		const threshold = Math.min(80, swipe.openWidth * 0.25);
 		if (deltaX <= -threshold) {
-			this.completeSwipeClose(closedWidth, openWidth);
-		} else {
-			this.resetSwipeWidth(openWidth, closedWidth);
+			this.closeOverlay();
 		}
 	}
 
@@ -386,9 +266,7 @@ export class SiteMenu {
 	}
 
 	closeOverlay() {
-		this.isClosingSwipe = false;
-		this.swipe = null;
-		this.clearSwipeStyles();
+		this.resetSwipe();
 		this.sidebar.classList.remove("is-open");
 		this.syncAria();
 		this.syncLock();
@@ -415,7 +293,7 @@ export class SiteMenu {
 	}
 
 	onClick(event) {
-		if (this.suppressClick || this.isClosingSwipe) {
+		if (this.suppressClick) {
 			event.preventDefault();
 			return;
 		}
@@ -481,6 +359,7 @@ export class SiteMenu {
 	}
 
 	onHoverChange() {
+		this.resetSwipe();
 		if (!this.mqWide.matches) {
 			this.sidebar.classList.remove("is-open");
 		}
@@ -489,15 +368,7 @@ export class SiteMenu {
 	}
 
 	onBreakpointChange() {
-		this.isClosingSwipe = false;
-		this.swipe = null;
-		this.clearSwipeStyles();
-		this.sidebar.style.transition = "none";
-
-		if (this.logoBtn) {
-			this.logoBtn.style.transition = "none";
-		}
-
+		this.resetSwipe();
 		this.sidebar.classList.remove("is-open");
 		if (this.mqWide.matches) {
 			this.sidebar.classList.add("is-collapsed");
@@ -506,13 +377,5 @@ export class SiteMenu {
 		}
 		this.syncAria();
 		this.syncLock();
-		void this.sidebar.offsetWidth;
-
-		requestAnimationFrame(() => {
-			this.sidebar.style.transition = "";
-			if (this.logoBtn) {
-				this.logoBtn.style.transition = "";
-			}
-		});
 	}
 }

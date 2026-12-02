@@ -3,7 +3,6 @@
 @use "mixins" as *;
 
 .sidebar {
-	--sidebar-open-duration: 0.35s;
 	position: fixed;
 	left: 0;
 	top: 0;
@@ -22,11 +21,6 @@
 	color: $color-white;
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
-	transition: width var(--sidebar-open-duration) ease;
-
-	@media (prefers-reduced-motion: reduce) {
-		--sidebar-open-duration: 0s;
-	}
 
 	@media (hover: hover) and (pointer: fine) {
 		cursor: default;
@@ -89,14 +83,6 @@
 			}
 		}
 
-		// Reveal mobile controls only when the panel has finished expanding.
-		.sidebar__close,
-		.sidebar__lang {
-			@media (max-width: $md6) {
-				animation: sidebar-controls-reveal var(--sidebar-open-duration) step-end both;
-			}
-		}
-
 		@media (min-width: $md6) {
 			width: rem($sidebar-width-open-768);
 			padding-top: rem(12);
@@ -115,45 +101,6 @@
 		@media (min-width: $md1) {
 			width: rem($sidebar-width-2560);
 			padding-top: rem(16);
-		}
-	}
-
-	&.is-swiping,
-	&.is-closing-swipe {
-		min-width: var(--sidebar-width);
-		cursor: default;
-
-		.sidebar__nav {
-			opacity: calc(1 - min(1, max(0, (var(--sidebar-close-progress, 0) - 0.749) * 10000)));
-			pointer-events: none;
-		}
-
-		.sidebar__close,
-		.sidebar__lang {
-			opacity: calc(1 - min(1, var(--sidebar-close-progress, 0) * 2));
-			pointer-events: none;
-		}
-	}
-
-	&.is-swiping {
-		transition: none;
-
-		.sidebar__nav,
-		.sidebar__close,
-		.sidebar__lang {
-			transition: none;
-		}
-	}
-
-	&.is-closing-swipe {
-
-		.sidebar__close,
-		.sidebar__lang {
-			transition: opacity 0.25s ease;
-		}
-
-		.sidebar__nav {
-			transition: none;
 		}
 	}
 
@@ -240,7 +187,6 @@
 				}
 			}
 		}
-
 	}
 
 	// sidebar__lang
@@ -437,15 +383,5 @@
 			height: auto;
 
 		}
-	}
-}
-
-@keyframes sidebar-controls-reveal {
-	from {
-		visibility: hidden;
-	}
-
-	to {
-		visibility: visible;
 	}
 }

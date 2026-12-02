@@ -70,6 +70,16 @@ function ntronica_enqueue_styles()
             ntronica_asset_ver($main_css)
         );
     }
+
+    $admin_css = STYLES_DIR . '/admin.min.css';
+    if (is_admin_bar_showing() && file_exists($admin_css)) {
+        wp_enqueue_style(
+            'ntronica-admin',
+            STYLES_PATH . '/admin.min.css',
+            array('ntronica-style'),
+            ntronica_asset_ver($admin_css)
+        );
+    }
 }
 add_action('wp_enqueue_scripts', 'ntronica_enqueue_styles');
 

@@ -1,0 +1,21 @@
+.admin-bar {
+	--ntronica-admin-bar-height: var(--wp-admin--admin-bar--height, 32px);
+
+	@media screen and (max-width: 782px) {
+		--ntronica-admin-bar-height: var(--wp-admin--admin-bar--height, 46px);
+	}
+
+	.sidebar {
+		top: var(--ntronica-admin-bar-height);
+		height: calc(100vh - var(--ntronica-admin-bar-height));
+		height: calc(100dvh - var(--ntronica-admin-bar-height));
+	}
+
+	.sticky-navbar[data-variant="nav"] {
+		top: var(--ntronica-admin-bar-height);
+
+		+ .main section[id] {
+			scroll-margin-top: calc(var(--sticky-navbar-offset) + var(--ntronica-admin-bar-height));
+		}
+	}
+}

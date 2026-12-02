@@ -237,12 +237,6 @@
 			padding-bottom: 0;
 		}
 
-		.page-hero__inner {
-			.row {
-				width: 100%;
-			}
-		}
-
 		.page-hero__tagline-column {
 			body.lang-ru & {
 				@media (min-width: $md6) {
@@ -311,8 +305,8 @@
 			}
 
 			body.lang-en & {
-				@media (max-width: $md6) {
-					font-size: clamp(#{rem(20)}, calc((100vw - #{rem(132)}) / 7.7), #{rem(42)});
+				@media (max-width: 429.98px) {
+					font-size: clamp(#{rem(20)}, calc((100vw - #{rem(108)}) * #{math.div(42, 322)}), #{rem(42)});
 				}
 			}
 		}

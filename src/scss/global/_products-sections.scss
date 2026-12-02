@@ -111,6 +111,10 @@
 		@media (min-width: $md1) {
 			--gutter-y: #{rem(20)};
 		}
+
+		.product-card__media {
+			aspect-ratio: 3 / 2;
+		}
 	}
 }
 
@@ -182,8 +186,7 @@
 	}
 
 	// product__title
-	// The macket's 69/96 leading is cap-height tight, so it only holds while the
-	// name stays on one line; narrower columns wrap it and need room per line.
+
 	&__title {
 		font-family: $font-title;
 		font-weight: 700;

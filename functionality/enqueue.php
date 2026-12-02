@@ -82,8 +82,9 @@ function ntronica_favicon()
         return;
     }
 
-    $ver = ntronica_asset_ver(FAV_DIR . '/favicon.ico');
-    $uri = static function ($file) use ($ver) {
+    $uri = static function ($file) {
+        $path = FAV_DIR . '/' . $file;
+        $ver = is_file($path) ? substr(hash_file('sha256', $path), 0, 12) : '1';
         return esc_url(add_query_arg('ver', $ver, FAV_PATH . '/' . $file));
     };
 ?>

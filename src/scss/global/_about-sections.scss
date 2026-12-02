@@ -3,26 +3,127 @@
 @use "../mixins" as *;
 
 .overview--about {
-	padding-bottom: rem(14);
+	padding-bottom: rem(16);
+
+	.overview__subtitle,
+	.overview__features {
+		// Match the CoFo Robert spacing in the Figma text layers.
+		font-kerning: none;
+	}
 
 	@media (min-width: $md6) {
-		padding-bottom: rem(24);
+		padding-top: rem(30);
+		padding-bottom: rem(22);
 	}
 
-	@media (min-width: $md4) {
-		padding-bottom: rem(36);
-	}
-
-	@media (min-width: $md3) {
+	@media (min-width: $md5) {
+		padding-top: rem(36);
 		padding-bottom: rem(40);
 	}
 
+	@media (min-width: $md3) {
+		padding-top: rem(40);
+		padding-bottom: rem(50);
+	}
+
 	@media (min-width: $md2) {
-		padding-bottom: rem(52);
+		padding-top: rem(50);
+		padding-bottom: rem(56);
 	}
 
 	@media (min-width: $md1) {
+		padding-top: rem(90);
 		padding-bottom: rem(70);
+	}
+
+	.overview__title {
+		@media (min-width: $md6) {
+			min-height: rem(19);
+			margin-bottom: rem(-1);
+		}
+
+		@media (min-width: $md3) {
+			min-height: rem(25);
+			margin-bottom: 0;
+			position: relative;
+			top: rem(1);
+		}
+
+		@media (min-width: $md2) {
+			top: 0;
+		}
+
+		@media (min-width: $md1) {
+			min-height: rem(33);
+		}
+	}
+
+	.overview__subtitle {
+		font-size: rem(16);
+		line-height: math.div(18, 16);
+
+		@media (min-width: $md6) {
+			min-height: rem(19);
+			padding-top: rem(3);
+			font-size: rem(18);
+			line-height: math.div(16, 18);
+		}
+
+		@media (min-width: $md3) {
+			min-height: rem(25);
+			padding-top: rem(9);
+			font-size: rem(24);
+			line-height: math.div(16, 24);
+		}
+
+		@media (min-width: $md2) {
+			padding-top: 0;
+			margin-bottom: rem(-6);
+			font-size: rem(28);
+			line-height: math.div(31, 28);
+		}
+
+		@media (min-width: $md1) {
+			padding-top: rem(4);
+			margin-bottom: rem(-5);
+			font-size: rem(36);
+			line-height: math.div(34, 36);
+		}
+	}
+
+	.overview__features {
+		--marker-col: #{rem(48)};
+		--marker-size: #{rem(10)};
+		gap: rem(8);
+
+		@media (min-width: $md5) {
+			--marker-offset: #{rem(4)};
+			line-height: math.div(18, 14);
+		}
+
+		@media (min-width: $md3) {
+			--marker-col: #{rem(68)};
+			--marker-size: #{rem(12)};
+			font-kerning: normal;
+			margin-top: rem(25);
+			line-height: math.div(21, 17);
+		}
+
+		@media (min-width: $md2) {
+			--marker-col: #{rem(73)};
+			--marker-size: #{rem(14)};
+			margin-top: rem(32);
+			line-height: math.div(24, 20);
+		}
+
+		@media (min-width: $md1) {
+			--marker-col: #{rem(94)};
+			--marker-size: #{rem(19)};
+			--marker-offset: #{rem(6)};
+			margin-top: rem(36);
+			gap: rem(12);
+			line-height: math.div(32, 27);
+		}
 	}
 }
 

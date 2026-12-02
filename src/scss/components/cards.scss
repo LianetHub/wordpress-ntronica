@@ -115,6 +115,7 @@
 
 	&--development &__title {
 		font-weight: 700;
+
 		@media (min-width: $md5) and (max-width: $md3) {
 			line-height: math.div(20, 18);
 		}
@@ -122,14 +123,17 @@
 
 	&__description {
 		margin-top: rem(10);
+
 		@media (min-width: $md3) {
 			margin-top: rem(14);
 			line-height: math.div(21, 17);
 		}
+
 		@media (min-width: $md2) {
 			margin-top: rem(16);
 			line-height: math.div(24, 20);
 		}
+
 		@media (min-width: $md1) {
 			margin-top: rem(24);
 			line-height: math.div(29, 27);
@@ -138,35 +142,58 @@
 
 	// product-card--category
 	&--category {
-		.product-card__media { aspect-ratio: 1; }
-		.product-card__img { object-position: center; }
+		.product-card__media {
+			aspect-ratio: 1;
+		}
+
+		.product-card__img {
+			object-position: center;
+		}
+
 		.product-card__title {
 			font-family: $font-title;
 			font-weight: 700;
 			font-size: rem(20);
 			line-height: math.div(22, 20);
+
 			@media (min-width: $md3) {
 				font-size: rem(24);
 				line-height: math.div(26, 24);
 			}
+
 			@media (min-width: $md2) {
 				margin-top: rem(20);
 				font-size: rem(27);
 				line-height: math.div(24, 27);
 			}
+
 			@media (min-width: $md1) {
 				font-size: rem(36);
 				line-height: math.div(38, 36);
 			}
 		}
+
 		.product-card__description {
 			font-family: $font-robert;
 			font-weight: 400;
 			font-size: rem(16);
 			line-height: math.div(19, 16);
-			@media (min-width: $md3) { font-size: rem(18); line-height: math.div(21, 18); }
-			@media (min-width: $md2) { margin-top: rem(20); font-size: rem(20); line-height: math.div(23, 20); }
-			@media (min-width: $md1) { font-size: rem(27); line-height: math.div(29, 27); }
+
+			@media (min-width: $md3) {
+				font-size: rem(18);
+				line-height: math.div(21, 18);
+			}
+
+			@media (min-width: $md2) {
+				margin-top: rem(20);
+				font-size: rem(20);
+				line-height: math.div(23, 20);
+			}
+
+			@media (min-width: $md1) {
+				font-size: rem(27);
+				line-height: math.div(29, 27);
+			}
 		}
 	}
 
@@ -346,6 +373,13 @@
 	// news-card--feed
 	&--feed {
 		min-height: 0;
+
+		@media (max-width: $md6) {
+			.news-card__media {
+				height: auto;
+				aspect-ratio: 322 / 214;
+			}
+		}
 
 		.news-card__title {
 			margin-top: rem(3);

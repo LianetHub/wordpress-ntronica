@@ -33,11 +33,12 @@
 }
 
 .news-feed-slider {
-	--slider-column-gap: #{rem(24)};
+	--slider-column-gap: #{rem(14)};
 	--slider-row-gap: #{rem(15)};
 	overflow: hidden;
 
 	@media (min-width: $md6) {
+		--slider-column-gap: #{rem(24)};
 		--slider-row-gap: #{rem(18)};
 	}
 
@@ -187,10 +188,11 @@
 
 	// news-feed__grid
 	&__grid {
-		--gutter-x: #{rem(24)};
+		--gutter-x: #{rem(14)};
 		--gutter-y: #{rem(15)};
 
 		@media (min-width: $md6) {
+			--gutter-x: #{rem(24)};
 			--gutter-y: #{rem(18)};
 		}
 

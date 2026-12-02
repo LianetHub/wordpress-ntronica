@@ -59,7 +59,7 @@ export class Slider {
 				watchOverflow: true,
 				slidesPerView: 2,
 				slidesPerGroup: 6,
-				spaceBetween: 24,
+				spaceBetween: 14,
 				speed: 0,
 				allowTouchMove: true,
 				grid: {

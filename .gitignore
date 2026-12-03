@@ -15,7 +15,8 @@
 .cursorrules
 /.cursor
 
-/acf-json/
+/acf-json/*
+!/acf-json/group_ntronica_process_slider.json
 /acf-export.json
 /split_acf.py
 

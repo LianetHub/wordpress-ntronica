@@ -84,6 +84,8 @@ add_filter(
                         'type' => 'repeater',
                         'children' => array(
                             array('name' => 'title', 'type' => 'text'),
+                            array('name' => 'text_1', 'type' => 'text'),
+                            array('name' => 'text_2', 'type' => 'text'),
                         ),
                     ),
                 ),

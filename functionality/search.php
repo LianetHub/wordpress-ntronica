@@ -5,7 +5,7 @@ function ntronica_search_field_names()
 {
 	return array(
 		'hero_tagline', 'overview_title', 'overview_intro', 'overview_subtitle', 'overview_features',
-		'products_title', 'products_lead', 'slider_title', 'slider_items',
+		'products_title', 'products_lead',
 		'about_hero_title', 'about_hero_tagline', 'about_overview_title', 'about_overview_intro',
 		'about_overview_subtitle', 'about_overview_features', 'about_goal_title', 'about_goal_text',
 		'about_stats_title', 'about_stats_text_left', 'about_stats_text_right', 'about_stats_items',
@@ -44,9 +44,9 @@ function ntronica_search_field_text($field, $value)
 function ntronica_update_search_index($post_id)
 {
 	if (is_string($post_id) && 0 === strpos($post_id, 'options')) {
-		// Shared company details are displayed on the home and Contacts pages.
+		// Reindex pages displaying shared settings in the current language.
 		foreach (get_posts(array('post_type' => 'page', 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => false)) as $page) {
-			if (ntronica_search_has_company_info($page->ID)) {
+			if (ntronica_search_has_company_info($page->ID) || ntronica_search_has_process_slider($page->ID)) {
 				ntronica_update_search_index($page->ID);
 			}
 		}
@@ -64,19 +64,42 @@ function ntronica_update_search_index($post_id)
 		}
 	}
 	$text = array_merge($text, ntronica_search_catalog_text($post_id));
-	if (ntronica_search_has_company_info($post_id)) {
+	$has_company_info = ntronica_search_has_company_info($post_id);
+	$has_process_slider = ntronica_search_has_process_slider($post_id);
+	if ($has_company_info || $has_process_slider) {
 		$original_language = apply_filters('wpml_current_language', null);
 		$language = apply_filters('wpml_element_language_code', null, array('element_id' => $post_id, 'element_type' => 'post_' . get_post_type($post_id)));
 		if ($language) { do_action('wpml_switch_language', $language); }
-		foreach (array('title', 'text', 'email_1', 'email_2', 'phone', 'address', 'cin') as $name) {
-			$value = get_field('ntronica_info_' . $name, 'option');
-			if (is_string($value)) { $text[] = $value; }
+		if ($has_company_info) {
+			foreach (array('title', 'text', 'email_1', 'email_2', 'phone', 'address', 'cin') as $name) {
+				$value = get_field('ntronica_info_' . $name, 'option');
+				if (is_string($value)) { $text[] = $value; }
+			}
+		}
+		if ($has_process_slider) {
+			$items = get_field('ntronica_slider_items', 'option');
+			$items = is_array($items) ? array_filter($items, static function ($item) {
+				return is_array($item) && ! empty($item['title']);
+			}) : array();
+			if ($items) {
+				$title = get_field('ntronica_slider_title', 'option');
+				if (is_string($title)) { $text[] = $title; }
+				$text = array_merge($text, ntronica_search_field_text(acf_get_field('field_ntronica_slider_items'), $items));
+			}
 		}
 		if ($language) { do_action('wpml_switch_language', $original_language); }
 	}
 	$text = html_entity_decode(wp_strip_all_tags(implode(' ', $text)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 	$text = trim(preg_replace('/\s+/u', ' ', $text));
 	update_post_meta($post_id, '_ntronica_public_search', $text);
+}
+
+function ntronica_search_has_process_slider($post_id)
+{
+	if ('page' !== get_post_type($post_id)) { return false; }
+	$language = apply_filters('wpml_element_language_code', null, array('element_id' => $post_id, 'element_type' => 'post_page'));
+	$front_id = apply_filters('wpml_object_id', (int) get_option('page_on_front'), 'page', true, $language);
+	return (int) $post_id === (int) $front_id || 'page-technology.php' === get_page_template_slug($post_id);
 }
 
 function ntronica_search_has_company_info($post_id)

@@ -93,6 +93,7 @@ export class Slider {
 		}
 
 		if (el.classList.contains("news-article-slider") || el.classList.contains("product-gallery")) {
+			const singleProductImage = el.classList.contains("product-gallery") && slideCount === 1;
 			const caption = el.querySelector(".product-gallery__caption");
 
 			const updateCaption = (swiper) => {
@@ -112,7 +113,7 @@ export class Slider {
 					prevEl,
 					nextEl,
 				},
-				...(fractionPagination ? { pagination: fractionPagination } : {}),
+				...(!singleProductImage && fractionPagination ? { pagination: fractionPagination } : {}),
 				on: {
 					init: updateCaption,
 					slideChange: updateCaption,

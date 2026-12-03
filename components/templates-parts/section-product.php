@@ -27,6 +27,20 @@ if (! is_array($ntronica_quick_specs)) {
 if (! is_array($ntronica_gallery)) {
 	$ntronica_gallery = array();
 }
+$ntronica_gallery = array_values(array_filter(array_map(static function ($slide) {
+	if (! is_array($slide)) {
+		return null;
+	}
+	$url = wp_get_attachment_image_url((int) ($slide['image'] ?? 0), 'large');
+	if (! $url) {
+		return null;
+	}
+	return array(
+		'url'     => $url,
+		'caption' => (string) ($slide['caption'] ?? ''),
+	);
+}, $ntronica_gallery)));
+$ntronica_gallery_count = count($ntronica_gallery);
 if (! is_array($ntronica_key_features)) {
 	$ntronica_key_features = array();
 }
@@ -89,9 +103,8 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 						<div class="swiper-wrapper">
 							<?php foreach ($ntronica_gallery as $ntronica_slide) : ?>
 								<?php
-								$ntronica_slide_id   = is_array($ntronica_slide) ? $ntronica_slide['image'] : 0;
-								$ntronica_slide_url  = $ntronica_slide_id ? wp_get_attachment_image_url($ntronica_slide_id, 'large') : '';
-								$ntronica_slide_alt  = is_array($ntronica_slide) ? ($ntronica_slide['caption'] ?: '') : '';
+								$ntronica_slide_url  = $ntronica_slide['url'];
+								$ntronica_slide_alt  = $ntronica_slide['caption'];
 								?>
 								<?php if ($ntronica_slide_url) : ?>
 									<div class="swiper-slide" data-caption="<?php echo esc_attr($ntronica_slide_alt); ?>">
@@ -108,23 +121,16 @@ $ntronica_has_micrographs = ! empty($ntronica_micrographs);
 							<?php endforeach; ?>
 						</div>
 
-						<?php if (count($ntronica_gallery) > 1 || ! empty($ntronica_gallery[0]['caption'])) : ?>
 							<div class="product-gallery__footer">
 								<p class="text-block product-gallery__caption" aria-live="polite">
-									<?php
-									$ntronica_first = reset($ntronica_gallery);
-									echo esc_html(is_array($ntronica_first) ? ($ntronica_first['caption'] ?: '') : '');
-									?>
+									<?php echo esc_html($ntronica_gallery[0]['caption']); ?>
 								</p>
-								<?php if (count($ntronica_gallery) > 1) : ?>
 								<div class="slider-nav product-gallery__nav">
-									<?php ntronica_slider_nav_button('prev', 'Previous view'); ?>
-									<p class="text-block slider-nav__fraction" aria-live="polite"></p>
-									<?php ntronica_slider_nav_button('next', 'Next view'); ?>
+									<?php if ($ntronica_gallery_count > 1) { ntronica_slider_nav_button('prev', 'Previous view'); } ?>
+									<p class="text-block slider-nav__fraction" aria-live="polite">01/<?php echo esc_html(sprintf('%02d', $ntronica_gallery_count)); ?></p>
+									<?php if ($ntronica_gallery_count > 1) { ntronica_slider_nav_button('next', 'Next view'); } ?>
 								</div>
-								<?php endif; ?>
 							</div>
-						<?php endif; ?>
 					</div>
 				</div>
 			<?php endif; ?>

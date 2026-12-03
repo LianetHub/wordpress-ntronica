@@ -36,8 +36,6 @@ $ntronica_media_items = $ntronica_media_query && $ntronica_media_query->have_pos
 	? ntronica_query_to_items($ntronica_media_query, 'media')
 	: array();
 
-$ntronica_slider_items = get_field('slider_items');
-$ntronica_slider_items = is_array($ntronica_slider_items) ? $ntronica_slider_items : array();
 ?>
 
 <?php
@@ -54,9 +52,7 @@ get_template_part(
 ?>
 <?php get_template_part('components/templates-parts/section', 'tech-microchips'); ?>
 
-<?php if (! empty($ntronica_slider_items)) : ?>
 <?php get_template_part('components/templates-parts/section', 'progress-slider'); ?>
-<?php endif; ?>
 
 <?php if (! empty($ntronica_media_items)) : ?>
 <?php

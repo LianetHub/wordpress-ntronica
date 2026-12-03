@@ -181,7 +181,7 @@
 		@media (min-width: $md6) {
 			--gutter-y: #{rem(0)};
 
-			align-items: start;
+			align-items: last baseline;
 		}
 	}
 
@@ -222,39 +222,70 @@
 	// product__tagline
 	&__tagline {
 		--bar-width: #{rem(8)};
-		--bar-gap: #{rem(11)};
+		--bar-gap: #{rem(8)};
+		// CoFo Robert Bold Italic metrics: cap top to the final text baseline.
+		--font-ascent: 0.94em;
+		--font-descent: 0.292em;
+		--font-cap: 0.68em;
+		--bar-top: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
+		--bar-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
 
 		position: relative;
 		padding-left: calc(var(--bar-width) + var(--bar-gap));
 		color: $color-muted;
+		font-size: rem(20);
+		line-height: math.div(22, 20);
 
 		&::before {
 			content: "";
 			position: absolute;
-			top: 0.14em;
-			bottom: 0;
+			top: var(--bar-top);
+			bottom: var(--bar-bottom);
 			left: 0;
 			width: var(--bar-width);
 			background-color: currentColor;
 		}
 
 		@media (min-width: $md6) {
-			--bar-width: #{rem(10)};
+			--bar-width: #{rem(12)};
+			--bar-gap: #{rem(11)};
+			font-size: rem(24);
+			line-height: math.div(28, 24);
+		}
+
+		@media (min-width: $md5) {
+			--bar-width: #{rem(11)};
+			--bar-gap: #{rem(9)};
+			font-size: rem(16);
+			line-height: math.div(18, 16);
+		}
+
+		@media (min-width: $md4) {
+			--bar-width: #{rem(9)};
+			--bar-gap: #{rem(8)};
+			font-size: rem(18);
+			line-height: math.div(20, 18);
 		}
 
 		@media (min-width: $md3) {
 			--bar-width: #{rem(12)};
-			--bar-gap: #{rem(13)};
+			--bar-gap: #{rem(10)};
+			font-size: rem(23);
+			line-height: math.div(25, 23);
 		}
 
 		@media (min-width: $md2) {
-			--bar-width: #{rem(15)};
-			--bar-gap: #{rem(15)};
+			--bar-width: #{rem(14)};
+			--bar-gap: #{rem(14)};
+			font-size: rem(30);
+			line-height: math.div(32, 30);
 		}
 
 		@media (min-width: $md1) {
 			--bar-width: #{rem(19)};
 			--bar-gap: #{rem(20)};
+			font-size: rem(37);
+			line-height: math.div(39, 37);
 		}
 	}
 

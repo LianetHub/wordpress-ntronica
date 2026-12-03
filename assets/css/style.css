@@ -1715,17 +1715,24 @@ body.lang-ru .info .info__list {
 
 .product__tagline {
   --bar-width: 0.5rem;
-  --bar-gap: 0.6875rem;
+  --bar-gap: 0.5rem;
+  --font-ascent: 0.94em;
+  --font-descent: 0.292em;
+  --font-cap: 0.68em;
+  --bar-top: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-ascent) - var(--font-cap));
+  --bar-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
   position: relative;
   padding-left: calc(var(--bar-width) + var(--bar-gap));
   color: #acadaf;
+  font-size: 1.25rem;
+  line-height: 1.1;
 }
 
 .product__tagline::before {
   content: "";
   position: absolute;
-  top: 0.14em;
-  bottom: 0;
+  top: var(--bar-top);
+  bottom: var(--bar-bottom);
   left: 0;
   width: var(--bar-width);
   background-color: currentColor;
@@ -4993,9 +5000,9 @@ body.has-cookie-notice .site-body {
 
   .product__hero {
     --gutter-y: 0rem;
-    -webkit-box-align: start;
-        -ms-flex-align: start;
-            align-items: start;
+    -webkit-box-align: last baseline;
+        -ms-flex-align: last baseline;
+            align-items: last baseline;
   }
 
   .product__title {
@@ -5004,7 +5011,10 @@ body.has-cookie-notice .site-body {
   }
 
   .product__tagline {
-    --bar-width: 0.625rem;
+    --bar-width: 0.75rem;
+    --bar-gap: 0.6875rem;
+    font-size: 1.5rem;
+    line-height: 1.1666666667;
   }
 
   .product__overview {
@@ -5986,6 +5996,13 @@ body.has-cookie-notice .site-body {
     line-height: 0.9259259259;
   }
 
+  .product__tagline {
+    --bar-width: 0.6875rem;
+    --bar-gap: 0.5625rem;
+    font-size: 1rem;
+    line-height: 1.125;
+  }
+
   .product__specs {
     margin-bottom: 2.5rem;
   }
@@ -6578,6 +6595,13 @@ body.has-cookie-notice .site-body {
 
   .careers-team__title {
     margin-bottom: 1.25rem;
+  }
+
+  .product__tagline {
+    --bar-width: 0.5625rem;
+    --bar-gap: 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.1111111111;
   }
 
   .product-category {
@@ -7315,7 +7339,9 @@ body.has-cookie-notice .site-body {
 
   .product__tagline {
     --bar-width: 0.75rem;
-    --bar-gap: 0.8125rem;
+    --bar-gap: 0.625rem;
+    font-size: 1.4375rem;
+    line-height: 1.0869565217;
   }
 
   .product__overview {
@@ -8218,8 +8244,10 @@ body.has-cookie-notice .site-body {
   }
 
   .product__tagline {
-    --bar-width: 0.9375rem;
-    --bar-gap: 0.9375rem;
+    --bar-width: 0.875rem;
+    --bar-gap: 0.875rem;
+    font-size: 1.875rem;
+    line-height: 1.0666666667;
   }
 
   .product__specs {
@@ -9164,6 +9192,8 @@ body.has-cookie-notice .site-body {
   .product__tagline {
     --bar-width: 1.1875rem;
     --bar-gap: 1.25rem;
+    font-size: 2.3125rem;
+    line-height: 1.0540540541;
   }
 
   .product__overview {

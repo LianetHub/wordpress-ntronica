@@ -113,7 +113,7 @@
             "name": "product_gallery",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "Product images shown in the gallery slider.",
+            "instructions": "Product views shown in the gallery slider. Set the image, view caption and order for each slide. Captions are edited separately in each language.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -152,15 +152,16 @@
                     "max_width": "",
                     "max_height": "",
                     "max_size": "",
-                    "mime_types": "jpg,jpeg,png,webp"
+                    "mime_types": "jpg,jpeg,png,webp",
+                    "wpml_cf_preferences": 3
                 },
                 {
                     "key": "field_ntronica_product_gallery_caption",
-                    "label": "Caption",
+                    "label": "View caption / Подпись ракурса",
                     "name": "caption",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "EN: Front view, Side view, Back view. RU: Вид спереди, Вид сбоку, Вид сзади. Use the view label, not the product name.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -170,11 +171,13 @@
                     },
                     "default_value": "",
                     "maxlength": 256,
-                    "placeholder": "",
+                    "placeholder": "Front view",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2
                 }
-            ]
+            ],
+            "wpml_cf_preferences": 3
         },
         {
             "key": "field_ntronica_product_key_features",
@@ -522,5 +525,6 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1795976279
+    "acfml_field_group_mode": "advanced",
+    "modified": 1796294576
 }

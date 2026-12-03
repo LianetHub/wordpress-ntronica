@@ -73,11 +73,12 @@ $ntronica_categories = array(
 		<div class="cookie-notice__panel cookie-notice__panel--manage" id="cookie-notice-manage" hidden>
 			<button class="cookie-notice__close" type="button" data-cookie-close>
 				<span class="screen-reader-text"><?php echo esc_html__('Close cookie settings', 'ntronica'); ?></span>
-				<svg class="icon icon--close" aria-hidden="true" focusable="false" viewBox="0 0 19 19" fill="none">
-					<path
-						d="M2.5 2.5L16.5 16.5M2.5 16.5L16.5 2.5"
-						stroke="currentColor" />
-				</svg>
+				<picture class="cookie-notice__close-icon" aria-hidden="true">
+					<source media="(min-width: 2559.98px)" srcset="<?php echo esc_url(IMG_PATH . '/cookies/close-wide.svg'); ?>">
+					<source media="(min-width: 1664.98px)" srcset="<?php echo esc_url(IMG_PATH . '/cookies/close-large.svg'); ?>">
+					<source media="(min-width: 1439.98px)" srcset="<?php echo esc_url(IMG_PATH . '/cookies/close-medium.svg'); ?>">
+					<img src="<?php echo esc_url(IMG_PATH . '/cookies/close-small.svg'); ?>" alt="">
+				</picture>
 			</button>
 
 			<div class="row cookie-notice__manage-head">

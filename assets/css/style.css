@@ -3906,10 +3906,6 @@ body.lang-ru .page-hero--home .page-hero__tagline {
   padding-bottom: 1.625rem;
 }
 
-.cookie-notice__inner {
-  position: relative;
-}
-
 .cookie-notice__panel[hidden] {
   display: none;
 }
@@ -3933,37 +3929,35 @@ body.lang-ru .page-hero--home .page-hero__tagline {
 
 .cookie-notice__close {
   position: absolute;
-  top: 1.45rem;
-  right: 1.75rem;
+  top: 1.875rem;
+  right: 1.8125rem;
   z-index: 1;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  width: 1rem;
-  height: 1rem;
-  color: #ffffff;
+  width: 0.75rem;
+  height: 0.75rem;
   cursor: pointer;
 }
 
-.cookie-notice__close .icon {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.cookie-notice__close .icon path {
-  stroke-width: 0.078125rem;
+.cookie-notice__close::before {
+  content: "";
+  position: absolute;
+  inset: -1rem;
 }
 
 .cookie-notice__close:focus-visible {
   outline: 0.125rem solid #ffffff;
   outline-offset: 0.1875rem;
+}
+
+.cookie-notice__close-icon {
+  position: absolute;
+  top: -7.36%;
+  left: -7.36%;
+  pointer-events: none;
+}
+
+.cookie-notice__close-icon img {
+  display: block;
+  max-width: none;
 }
 
 .cookie-notice__manage-head {
@@ -5517,6 +5511,10 @@ body.has-cookie-notice .site-body {
     --gutter-y: 1.0625rem;
   }
 
+  .cookie-notice__close {
+    top: 1.625rem;
+  }
+
   .cookie-notice__manage-head {
     --gutter-y: 1.0625rem;
     padding-bottom: 2.5rem;
@@ -6168,8 +6166,8 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 1.75rem;
-    right: 1.875rem;
+    top: 2.375rem;
+    right: 1.9375rem;
   }
 
   .cookie-notice__lead {
@@ -6675,7 +6673,7 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    right: 2.4375rem;
+    right: 2.5rem;
   }
 }
 
@@ -7775,11 +7773,14 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 1rem;
+    top: 2.625rem;
+    width: 1rem;
+    height: 1rem;
   }
 
-  .cookie-notice__close .icon path {
-    stroke-width: 0.109375rem;
+  .cookie-notice__close-icon {
+    top: -7.74%;
+    left: -7.74%;
   }
 
   .cookie-notice__manage-head {
@@ -8656,9 +8657,14 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
+    right: 2.4375rem;
+    width: 1.3125rem;
+    height: 1.3125rem;
+  }
+
+  .cookie-notice__close-icon {
     top: 0;
-    width: 1.1875rem;
-    height: 1.1875rem;
+    left: 0;
   }
 
   .cookie-notice__manage-head {
@@ -9651,14 +9657,10 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 1rem;
+    top: 3rem;
     right: 17.4375rem;
     width: 1.75rem;
     height: 1.75rem;
-  }
-
-  .cookie-notice__close .icon path {
-    stroke-width: 0.140625rem;
   }
 
   .cookie-notice__manage-head {
@@ -9923,10 +9925,6 @@ body.has-cookie-notice .site-body {
 
   .vacancy-card:hover .vacancy-card__title {
     color: #ffffff;
-  }
-
-  .cookie-notice__close:hover {
-    opacity: 0.7;
   }
 }
 

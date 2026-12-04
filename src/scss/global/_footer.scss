@@ -383,7 +383,8 @@
 			display: block;
 			min-height: 0;
 			height: rem(24);
-			padding: rem(2) rem(22) rem(2) 0;
+			// Match the filled search line in Figma; keep the underline position fixed.
+			padding: rem(6) rem(22) rem(3) 0;
 			border-bottom: 0;
 			appearance: none;
 			font-family: inherit;
@@ -394,10 +395,13 @@
 
 			@media (min-width: $md2) {
 				height: rem(28);
+				padding-top: rem(7);
 			}
 
 			@media (min-width: $md1) {
 				height: rem(35);
+				padding-top: rem(8);
+				padding-bottom: rem(6);
 			}
 		}
 	}

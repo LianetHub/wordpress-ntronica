@@ -21,8 +21,8 @@ function ntronica_cf7_contact_messages()
 	if ($is_ru) {
 		return array(
 			'your-name' => 'Введите ваше имя',
-			'email' => 'Введите корректный адрес электронной почты',
-			'phone' => 'Введите корректный номер телефона',
+			'email' => 'Введите правильный e-mail',
+			'phone' => 'Введите правильный телефон',
 		);
 	}
 	return array(

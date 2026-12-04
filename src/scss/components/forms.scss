@@ -52,6 +52,7 @@
 
     // form__field
     &__field {
+        --form-line-height: #{rem(18)};
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -93,16 +94,19 @@
 
 
         @media (min-width: $md3) {
+            --form-line-height: #{rem(21)};
             min-height: rem(65);
             gap: rem(13);
         }
 
         @media (min-width: $md2) {
+            --form-line-height: #{rem(24)};
             min-height: rem(81);
             gap: rem(19);
         }
 
         @media (min-width: $md1) {
+            --form-line-height: #{rem(32)};
             min-height: rem(101);
         }
 
@@ -139,6 +143,7 @@
 
     &__label {
         font-weight: 700;
+        line-height: var(--form-line-height);
     }
 
     &__control-wrap {
@@ -157,33 +162,30 @@
 
     &__control {
         width: 100%;
-        padding-block: rem(3);
+        padding-block: rem(2) rem(3);
         border-bottom: rem(2) solid $color-black;
         border-radius: 0;
         background: transparent;
         font-family: $font-family;
         font-size: rem(15);
-        line-height: math.div(18, 15);
+        line-height: var(--form-line-height);
         color: $color-black;
         text-overflow: ellipsis;
         padding-right: rem(24);
 
         @media (min-width: $md3) {
-            padding-block: rem(4);
+            padding-block: rem(3) rem(5);
             font-size: rem(18);
-            line-height: math.div(21, 18);
         }
 
         @media (min-width: $md2) {
-            padding-block: rem(6);
+            padding-block: rem(3) rem(9);
             font-size: rem(21);
-            line-height: math.div(24, 21);
         }
 
         @media (min-width: $md1) {
-            padding-block: rem(8);
+            padding-block: rem(9) rem(7);
             font-size: rem(26);
-            line-height: math.div(32, 26);
         }
 
         &:focus {
@@ -222,19 +224,18 @@
         color: $color-black;
         transition: opacity 0.2s ease;
 
-        top: rem(3);
+        top: rem(4);
 
         @media (min-width:$md3) {
-            top: rem(2);
+            top: rem(6);
         }
 
         @media (min-width:$md2) {
-            top: rem(3);
+            top: rem(6);
         }
 
         @media (min-width:$md1) {
-            top: rem(4);
-
+            top: rem(15);
         }
 
         @media (any-hover: hover) {
@@ -752,13 +753,19 @@
             @media (any-hover: hover) {
                 &:hover {
                     background: $color-white;
-                    color: $color-black;
+                    color: $color-footer;
                 }
             }
         }
 
         &__submit {
             @extend %btn-white;
+
+            @media (any-hover: hover) {
+                &:hover {
+                    color: $color-footer;
+                }
+            }
 
             &:has(input:disabled) {
                 color: rgba($color-white, 0.5);

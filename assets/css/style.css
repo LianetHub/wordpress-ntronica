@@ -3218,6 +3218,7 @@ body.lang-ru .info .info__list {
 }
 
 .form__field {
+  --form-line-height: 1.125rem;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -3263,6 +3264,7 @@ body.lang-ru .info .info__list {
 
 .form__label {
   font-weight: 700;
+  line-height: var(--form-line-height);
 }
 
 .form__control-wrap {
@@ -3286,13 +3288,13 @@ body.lang-ru .info .info__list {
 
 .form__control {
   width: 100%;
-  padding-block: 0.1875rem;
+  padding-block: 0.125rem 0.1875rem;
   border-bottom: 0.125rem solid #000000;
   border-radius: 0;
   background: transparent;
   font-family: "Nanotronica_Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 0.9375rem;
-  line-height: 1.2;
+  line-height: var(--form-line-height);
   color: #000000;
   text-overflow: ellipsis;
   padding-right: 1.5rem;
@@ -3337,7 +3339,7 @@ body.lang-ru .info .info__list {
   color: #000000;
   -webkit-transition: opacity 0.2s ease;
   transition: opacity 0.2s ease;
-  top: 0.1875rem;
+  top: 0.25rem;
 }
 
 .form__clear:focus-visible {
@@ -4413,6 +4415,11 @@ body.lang-ru .page-hero--home .page-hero__tagline {
   padding-bottom: 1.625rem;
 }
 
+.cookie-notice__panel--manage {
+  position: relative;
+  display: flow-root;
+}
+
 .cookie-notice__panel[hidden] {
   display: none;
 }
@@ -4436,8 +4443,8 @@ body.lang-ru .page-hero--home .page-hero__tagline {
 
 .cookie-notice__close {
   position: absolute;
-  top: 1.875rem;
-  right: 1.8125rem;
+  top: 0.25rem;
+  right: 0.0625rem;
   z-index: 1;
   width: 0.75rem;
   height: 0.75rem;
@@ -6081,7 +6088,7 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 1.625rem;
+    top: 0;
   }
 
   .cookie-notice__manage-head {
@@ -6703,7 +6710,7 @@ body.has-cookie-notice .site-body {
   }
 
   .sticky-navbar[data-variant=nav] {
-    padding-block: 1.125rem;
+    padding-block: 0.875rem;
   }
 
   .sticky-navbar[data-variant=breadcrumbs] {
@@ -6745,8 +6752,7 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 2.375rem;
-    right: 1.9375rem;
+    top: 0.75rem;
   }
 
   .cookie-notice__lead {
@@ -7256,10 +7262,6 @@ body.has-cookie-notice .site-body {
 
   .cookie-notice__default {
     --gutter-y: 1.5rem;
-  }
-
-  .cookie-notice__close {
-    right: 2.5rem;
   }
 }
 
@@ -8032,7 +8034,7 @@ body.has-cookie-notice .site-body {
   }
 
   .contacts-representative {
-    padding-top: 2.1875rem;
+    padding-top: 5rem;
   }
 
   .contacts-representative__title {
@@ -8166,6 +8168,7 @@ body.has-cookie-notice .site-body {
   }
 
   .form__field {
+    --form-line-height: 1.3125rem;
     min-height: 4.0625rem;
     gap: 0.8125rem;
   }
@@ -8177,13 +8180,12 @@ body.has-cookie-notice .site-body {
   }
 
   .form__control {
-    padding-block: 0.25rem;
+    padding-block: 0.1875rem 0.3125rem;
     font-size: 1.125rem;
-    line-height: 1.1666666667;
   }
 
   .form__clear {
-    top: 0.125rem;
+    top: 0.375rem;
   }
 
   .form__clear-icon {
@@ -8371,7 +8373,7 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 2.625rem;
+    top: 0.25rem;
     width: 1rem;
     height: 1rem;
   }
@@ -9234,6 +9236,7 @@ body.has-cookie-notice .site-body {
   }
 
   .form__field {
+    --form-line-height: 1.5rem;
     min-height: 5.0625rem;
     gap: 1.1875rem;
   }
@@ -9244,9 +9247,8 @@ body.has-cookie-notice .site-body {
   }
 
   .form__control {
-    padding-block: 0.375rem;
+    padding-block: 0.1875rem 0.5625rem;
     font-size: 1.3125rem;
-    line-height: 1.1428571429;
   }
 
   .form__control:is(textarea) {
@@ -9254,7 +9256,7 @@ body.has-cookie-notice .site-body {
   }
 
   .form__clear {
-    top: 0.1875rem;
+    top: 0.375rem;
   }
 
   .form__clear-icon {
@@ -9436,7 +9438,7 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    right: 2.4375rem;
+    right: 0;
     width: 1.3125rem;
     height: 1.3125rem;
   }
@@ -9546,12 +9548,12 @@ body.has-cookie-notice .site-body {
 
   .sidebar {
     width: 17.125rem;
-    padding: 1rem 1rem var(--sidebar-logo-bottom) 1.25rem;
+    padding: 1.25rem 1rem var(--sidebar-logo-bottom) 1.25rem;
   }
 
   .sidebar.is-open {
     width: 17.125rem;
-    padding-top: 1rem;
+    padding-top: 1.25rem;
   }
 
   .sidebar.is-collapsed {
@@ -10255,6 +10257,7 @@ body.has-cookie-notice .site-body {
   }
 
   .form__field {
+    --form-line-height: 2rem;
     min-height: 6.3125rem;
   }
 
@@ -10265,13 +10268,12 @@ body.has-cookie-notice .site-body {
   }
 
   .form__control {
-    padding-block: 0.5rem;
+    padding-block: 0.5625rem 0.4375rem;
     font-size: 1.625rem;
-    line-height: 1.2307692308;
   }
 
   .form__clear {
-    top: 0.25rem;
+    top: 0.9375rem;
   }
 
   .form__clear-icon {
@@ -10379,7 +10381,7 @@ body.has-cookie-notice .site-body {
   }
 
   .sticky-navbar[data-variant=nav] {
-    padding-block: 1.75rem;
+    padding-block: 1.3125rem;
   }
 
   .sticky-navbar[data-variant=breadcrumbs] {
@@ -10474,8 +10476,7 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 3rem;
-    right: 17.4375rem;
+    top: 0.3125rem;
     width: 1.75rem;
     height: 1.75rem;
   }
@@ -10903,7 +10904,11 @@ body.has-cookie-notice .site-body {
 
   .page-template-page-contacts .form__file:hover {
     background: #ffffff;
-    color: #000000;
+    color: #58595b;
+  }
+
+  .page-template-page-contacts .form__submit:hover {
+    color: #58595b;
   }
 
   .search-form--page .search-form__submit:hover {

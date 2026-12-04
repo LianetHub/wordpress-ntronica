@@ -46,7 +46,7 @@
 	@media (min-width: $md1) {
 		width: rem($sidebar-width-2560);
 		// Collapsed bar is 88: 88 − 20 − 16 = 52
-		padding: rem(16) rem(16) var(--sidebar-logo-bottom) rem(20);
+		padding: rem(20) rem(16) var(--sidebar-logo-bottom) rem(20);
 	}
 
 	// sidebar.is-open
@@ -100,7 +100,7 @@
 
 		@media (min-width: $md1) {
 			width: rem($sidebar-width-2560);
-			padding-top: rem(16);
+			padding-top: rem(20);
 		}
 	}
 

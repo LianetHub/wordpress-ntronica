@@ -2,6 +2,21 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
+.page-template-page-technology {
+	@media (max-width: $md6) {
+		.page-hero__tagline {
+			font-size: rem(17);
+			line-height: rem(21);
+		}
+
+		.page-hero__title {
+			// Keep the 430 px design size; fit the available content width on smaller phones.
+			font-size: clamp(#{rem(34)}, calc((100vw - #{rem(108)}) * 52 / 322), #{rem(52)});
+			margin-left: 0;
+		}
+	}
+}
+
 .tech-microchips {
 	padding-top: rem(30);
 	padding-bottom: rem(26);

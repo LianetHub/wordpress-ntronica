@@ -10555,6 +10555,16 @@ body.has-cookie-notice .site-body {
     line-height: 1.1;
   }
 
+  .page-template-page-technology .page-hero__tagline {
+    font-size: 1.0625rem;
+    line-height: 1.3125rem;
+  }
+
+  .page-template-page-technology .page-hero__title {
+    font-size: clamp(2.125rem, (100vw - 6.75rem) * 52 / 322, 3.25rem);
+    margin-left: 0;
+  }
+
   .form__row .column--actions {
     -webkit-box-ordinal-group: 2;
         -ms-flex-order: 1;

@@ -76,7 +76,7 @@ export function initProductSpecs(el) {
 		watchOverflow: true,
 		slidesPerView: "auto",
 		spaceBetween: 14,
-		speed: 100,
+		speed: 0,
 		allowTouchMove: true,
 		// Trailing space so the last machine can reach the left edge.
 		slidesOffsetAfter() {
@@ -106,4 +106,27 @@ export function initProductSpecs(el) {
 
 	syncRows();
 	return swiper;
+}
+
+export function initProductSpecPairs(el) {
+	const groups = [...el.querySelectorAll("table")].map((table) => [...table.rows]);
+	if (groups.length < 2) return;
+	const wide = window.matchMedia("(min-width: 767.98px)");
+	let frame = 0;
+	const sync = () => {
+		frame = 0;
+		groups.flat().forEach((row) => { row.style.height = ""; });
+		if (!wide.matches) return;
+		for (let index = 0; index < Math.max(...groups.map((rows) => rows.length)); index++) {
+			const rows = groups.map((group) => group[index]).filter(Boolean);
+			const height = Math.ceil(Math.max(...rows.map((row) => row.getBoundingClientRect().height)));
+			rows.forEach((row) => { row.style.height = `${height}px`; });
+		}
+	};
+	const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
+	const observer = new ResizeObserver(schedule);
+	el.querySelectorAll("th > span, td > span").forEach((span) => observer.observe(span));
+	wide.addEventListener("change", schedule);
+	document.fonts?.ready.then(schedule);
+	sync();
 }

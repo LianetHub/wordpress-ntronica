@@ -17,8 +17,7 @@ function ntronica_search_field_names()
 		'tech_microchips_intro_2', 'tech_microchips_intro_3', 'tech_microchips_extra', 'tech_microchips_topics',
 		'news_hero_title', 'news_hero_tagline', 'news_events_lead', 'news_press_lead', 'news_media_lead',
 		'products_hero_title', 'products_hero_tagline', 'products_intro',
-		'product_tagline', 'product_intro', 'product_quick_specs', 'product_key_features', 'product_sections',
-		'product_process_text', 'product_process_stages', 'product_micrographs', 'product_spec_rows',
+		'product_tagline', 'product_intro', 'product_quick_specs', 'product_sections', 'product_spec_rows',
 		'vacancy_team', 'vacancy_experience', 'vacancy_education', 'vacancy_excerpt',
 		'vacancy_responsibilities', 'vacancy_requirements',
 	);

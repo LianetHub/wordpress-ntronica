@@ -83,7 +83,8 @@
                     "maxlength": 128,
                     "placeholder": "e.g. Wafer diameter",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2
                 },
                 {
                     "key": "field_ntronica_product_quick_spec_value",
@@ -103,9 +104,11 @@
                     "maxlength": 256,
                     "placeholder": "e.g. Up to 200 mm",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2
                 }
-            ]
+            ],
+            "wpml_cf_preferences": 3
         },
         {
             "key": "field_ntronica_product_gallery",
@@ -180,73 +183,43 @@
             "wpml_cf_preferences": 3
         },
         {
-            "key": "field_ntronica_product_key_features",
-            "label": "Key Features",
-            "name": "product_key_features",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "List of key features shown in columns.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "table",
-            "pagination": 0,
-            "min": 0,
-            "max": 0,
-            "collapsed": "",
-            "button_label": "Add Feature",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_ntronica_product_key_feature_text",
-                    "label": "Text",
-                    "name": "text",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": 512,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                }
-            ]
-        },
-        {
             "key": "field_ntronica_product_sections",
-            "label": "Additional product sections",
+            "label": "Product content sections",
             "name": "product_sections",
             "type": "repeater",
             "required": 0,
-            "wpml_cf_preferences": 1,
+            "wpml_cf_preferences": 3,
             "layout": "block",
             "button_label": "Add section",
             "sub_fields": [
-        {
-          "key": "field_ntronica_product_section_modules",
-          "label": "Installation modules (two-column section)",
-          "name": "modules",
-          "type": "repeater",
-          "required": 0,
-          "wpml_cf_preferences": 1,
-          "layout": "block",
-          "button_label": "Add module",
-          "sub_fields": [
-            {"key": "field_ntronica_product_module_title", "label": "Title", "name": "title", "type": "text", "wpml_cf_preferences": 2},
-            {"key": "field_ntronica_product_module_text", "label": "Description", "name": "text", "type": "textarea", "wpml_cf_preferences": 2, "rows": 3, "new_lines": ""}
-          ]
-        },
+                {
+                    "key": "field_ntronica_product_section_modules",
+                    "label": "Installation modules (two-column section)",
+                    "name": "modules",
+                    "type": "repeater",
+                    "required": 0,
+                    "wpml_cf_preferences": 3,
+                    "layout": "block",
+                    "button_label": "Add module",
+                    "sub_fields": [
+                        {
+                            "key": "field_ntronica_product_module_title",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_ntronica_product_module_text",
+                            "label": "Description",
+                            "name": "text",
+                            "type": "textarea",
+                            "wpml_cf_preferences": 2,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
                 {
                     "key": "field_ntronica_product_section_title",
                     "label": "Heading",
@@ -256,6 +229,16 @@
                     "wpml_cf_preferences": 2
                 },
                 {
+                    "key": "field_ntronica_product_section_subtitle",
+                    "name": "subtitle",
+                    "label": "Subheading",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "wpml_cf_preferences": 2,
+                    "instructions": "Optional inline formatting: <strong>, <em>, <sub>, <sup>, <br>."
+                },
+                {
                     "key": "field_ntronica_product_section_text",
                     "label": "Text",
                     "name": "text",
@@ -263,7 +246,8 @@
                     "required": 0,
                     "wpml_cf_preferences": 2,
                     "rows": 4,
-                    "new_lines": ""
+                    "new_lines": "",
+                    "instructions": "Optional inline formatting: <strong>, <em>, <sub>, <sup>, <br>."
                 },
                 {
                     "key": "field_ntronica_product_section_items",
@@ -271,7 +255,7 @@
                     "name": "items",
                     "type": "repeater",
                     "required": 0,
-                    "wpml_cf_preferences": 1,
+                    "wpml_cf_preferences": 3,
                     "layout": "table",
                     "button_label": "Add item",
                     "sub_fields": [
@@ -286,141 +270,346 @@
                             "new_lines": ""
                         }
                     ]
-                }
-            ]
-        },
-        {
-            "key": "field_ntronica_product_process_text",
-            "label": "Process Description",
-            "name": "product_process_text",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "Main process description paragraph.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "rows": 4,
-            "placeholder": "",
-            "new_lines": ""
-        },
-        {
-            "key": "field_ntronica_product_process_stages",
-            "label": "Process Stages",
-            "name": "product_process_stages",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "List of process stages (shown as bullet points).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "table",
-            "pagination": 0,
-            "min": 0,
-            "max": 0,
-            "collapsed": "",
-            "button_label": "Add Stage",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_ntronica_product_process_stage_text",
-                    "label": "Text",
-                    "name": "text",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": 512,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                }
-            ]
-        },
-        {
-            "key": "field_ntronica_product_micrographs",
-            "label": "Micrographs",
-            "name": "product_micrographs",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "Microscope images shown at the bottom of the product page.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "block",
-            "pagination": 0,
-            "min": 0,
-            "max": 0,
-            "collapsed": "",
-            "button_label": "Add Micrograph",
-            "rows_per_page": 20,
-            "sub_fields": [
-                {
-                    "key": "field_ntronica_product_micrograph_image",
-                    "label": "Image",
-                    "name": "image",
-                    "aria-label": "",
-                    "type": "image",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "70",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "id",
-                    "preview_size": "medium",
-                    "library": "all",
-                    "min_width": "",
-                    "min_height": "",
-                    "min_size": "",
-                    "max_width": "",
-                    "max_height": "",
-                    "max_size": "",
-                    "mime_types": "jpg,jpeg,png,webp"
                 },
                 {
-                    "key": "field_ntronica_product_micrograph_alt",
-                    "label": "Alt text",
-                    "name": "alt",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "30",
-                        "class": "",
-                        "id": ""
+                    "key": "field_ntronica_product_section_width",
+                    "name": "width",
+                    "label": "Width",
+                    "type": "select",
+                    "wpml_cf_preferences": 3,
+                    "choices": {
+                        "full": "Full width",
+                        "half": "Half width",
+                        "half_row": "Half width, separate row"
                     },
-                    "default_value": "",
-                    "maxlength": 256,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
+                    "default_value": "full",
+                    "return_format": "value"
+                },
+                {
+                    "key": "field_ntronica_product_section_tablet_position",
+                    "name": "tablet_position",
+                    "label": "Tablet row (768?1023 px)",
+                    "type": "select",
+                    "instructions": "For half-width blocks: use a separate left/right column or the full tablet width. Other screen widths keep the normal layout.",
+                    "choices": {
+                        "auto": "Automatic",
+                        "left": "Separate row, left column",
+                        "right": "Separate row, right column",
+                        "full": "Full width, single column"
+                    },
+                    "default_value": "auto",
+                    "return_format": "value",
+                    "wpml_cf_preferences": 3
+                },
+                {
+                    "key": "field_ntronica_product_section_heading_style",
+                    "name": "heading_style",
+                    "label": "Heading style",
+                    "type": "select",
+                    "wpml_cf_preferences": 3,
+                    "choices": {
+                        "main": "Section heading",
+                        "sub": "Italic subheading"
+                    },
+                    "default_value": "sub",
+                    "return_format": "value"
+                },
+                {
+                    "key": "field_ntronica_product_section_list_columns",
+                    "name": "list_columns",
+                    "label": "List columns",
+                    "type": "select",
+                    "wpml_cf_preferences": 3,
+                    "choices": {
+                        "one": "One",
+                        "two": "Two (full-width sections)"
+                    },
+                    "default_value": "one",
+                    "return_format": "value"
+                },
+                {
+                    "key": "field_ntronica_product_section_list_break",
+                    "name": "list_first_column_count",
+                    "label": "Items in the first column",
+                    "type": "number",
+                    "min": 0,
+                    "step": 1,
+                    "default_value": 0,
+                    "instructions": "0 divides the list equally. Used only for two-column lists.",
+                    "wpml_cf_preferences": 3
+                },
+                {
+                    "key": "field_ntronica_product_section_image_columns",
+                    "name": "image_columns",
+                    "label": "Images per row",
+                    "type": "select",
+                    "wpml_cf_preferences": 3,
+                    "choices": {
+                        "1": "One",
+                        "2": "Two",
+                        "3": "Three",
+                        "4": "Four"
+                    },
+                    "default_value": "1",
+                    "return_format": "value"
+                },
+                {
+                    "key": "field_ntronica_product_section_images",
+                    "name": "images",
+                    "label": "Illustrations",
+                    "type": "repeater",
+                    "wpml_cf_preferences": 3,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ntronica_product_section_image",
+                            "name": "image",
+                            "label": "Image",
+                            "type": "image",
+                            "wpml_cf_preferences": 3,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all",
+                            "required": 1
+                        },
+                        {
+                            "key": "field_ntronica_product_section_image_frame",
+                            "name": "frame",
+                            "label": "Image frame",
+                            "type": "select",
+                            "choices": {
+                                "natural": "Original proportions",
+                                "black": "Equal 3:2 frame with black padding",
+                                "gray": "Gray panel, vertically centered"
+                            },
+                            "default_value": "natural",
+                            "return_format": "value",
+                            "wpml_cf_preferences": 3
+                        },
+                        {
+                            "key": "field_ntronica_product_section_image_alt",
+                            "name": "alt",
+                            "label": "Alternative text",
+                            "type": "text",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_ntronica_product_section_image_caption",
+                            "name": "caption",
+                            "label": "Visible caption",
+                            "type": "textarea",
+                            "wpml_cf_preferences": 2,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ntronica_product_section_axis_x",
+                            "name": "axis_x",
+                            "label": "Horizontal axis label (charts)",
+                            "type": "text",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_ntronica_product_section_axis_y",
+                            "name": "axis_y",
+                            "label": "Vertical axis label (charts)",
+                            "type": "text",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_ntronica_product_section_image_statistics",
+                            "name": "statistics",
+                            "label": "Image statistics",
+                            "type": "repeater",
+                            "wpml_cf_preferences": 3,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ntronica_product_section_stat_label",
+                                    "name": "label",
+                                    "label": "Parameter",
+                                    "type": "text",
+                                    "wpml_cf_preferences": 2
+                                },
+                                {
+                                    "key": "field_ntronica_product_section_stat_value",
+                                    "name": "value",
+                                    "label": "Value",
+                                    "type": "text",
+                                    "wpml_cf_preferences": 2
+                                }
+                            ],
+                            "button_label": "Add row"
+                        },
+                        {
+                            "key": "field_ntronica_product_section_caption_style",
+                            "name": "caption_style",
+                            "label": "Caption style",
+                            "type": "select",
+                            "choices": {
+                                "text": "Body text",
+                                "heading": "Bold heading"
+                            },
+                            "default_value": "text",
+                            "return_format": "value",
+                            "wpml_cf_preferences": 3
+                        }
+                    ],
+                    "button_label": "Add row"
+                },
+                {
+                    "key": "field_ntronica_product_section_tables",
+                    "name": "tables",
+                    "label": "Content tables",
+                    "type": "repeater",
+                    "wpml_cf_preferences": 3,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ntronica_product_section_table_appearance",
+                            "name": "appearance",
+                            "label": "Table appearance",
+                            "type": "select",
+                            "choices": {
+                                "plain": "Plain table",
+                                "layers": "Layer diagram (grey background and arrow)"
+                            },
+                            "default_value": "plain",
+                            "return_format": "value",
+                            "wpml_cf_preferences": 3
+                        },
+                        {
+                            "key": "field_ntronica_product_section_table_caption",
+                            "name": "caption",
+                            "label": "Table heading",
+                            "type": "text",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_ntronica_product_section_table_columns",
+                            "name": "columns",
+                            "label": "Column headings",
+                            "type": "textarea",
+                            "wpml_cf_preferences": 2,
+                            "rows": 3,
+                            "new_lines": "",
+                            "instructions": "One heading per line, including the first parameter column."
+                        },
+                        {
+                            "key": "field_ntronica_product_section_table_rows",
+                            "name": "rows",
+                            "label": "Rows",
+                            "type": "repeater",
+                            "wpml_cf_preferences": 3,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ntronica_product_section_table_row_label",
+                                    "name": "label",
+                                    "label": "Parameter",
+                                    "type": "text",
+                                    "wpml_cf_preferences": 2
+                                },
+                                {
+                                    "key": "field_ntronica_product_section_table_row_values",
+                                    "name": "values",
+                                    "label": "Values",
+                                    "type": "textarea",
+                                    "wpml_cf_preferences": 2,
+                                    "rows": 3,
+                                    "new_lines": "",
+                                    "instructions": "One value per line, in the same order as the headings after the first column."
+                                }
+                            ],
+                            "button_label": "Add row"
+                        },
+                        {
+                            "key": "field_ntronica_product_section_hide_table_header",
+                            "name": "hide_header",
+                            "label": "Hide column headings",
+                            "type": "true_false",
+                            "default_value": 0,
+                            "ui": 1,
+                            "wpml_cf_preferences": 3
+                        }
+                    ],
+                    "button_label": "Add row"
+                },
+                {
+                    "key": "field_ntronica_product_section_text_right",
+                    "name": "text_right",
+                    "label": "Text in the right column",
+                    "type": "textarea",
+                    "rows": 5,
+                    "new_lines": "",
+                    "wpml_cf_preferences": 2
+                },
+                {
+                    "key": "field_ntronica_product_section_list_indent",
+                    "name": "list_indent",
+                    "label": "List inset",
+                    "type": "select",
+                    "choices": {
+                        "normal": "Standard",
+                        "wide": "Wide"
+                    },
+                    "default_value": "normal",
+                    "return_format": "value",
+                    "wpml_cf_preferences": 3
+                },
+                {
+                    "key": "field_ntronica_product_section_spacing_before",
+                    "name": "spacing_before",
+                    "label": "Spacing before this block",
+                    "type": "select",
+                    "choices": {
+                        "normal": "Between sections",
+                        "compact": "Within the same section",
+                        "related": "Between related blocks",
+                        "illustration": "Before related illustrations"
+                    },
+                    "default_value": "normal",
+                    "return_format": "value",
+                    "wpml_cf_preferences": 3
+                },
+                {
+                    "key": "field_ntronica_product_section_image_alignment",
+                    "name": "image_alignment",
+                    "label": "Illustration alignment",
+                    "type": "select",
+                    "choices": {
+                        "top": "Top of the row",
+                        "heading": "Below the adjacent heading"
+                    },
+                    "default_value": "top",
+                    "return_format": "value",
+                    "wpml_cf_preferences": 3
+                },
+                {
+                    "key": "field_ntronica_product_section_appearance",
+                    "name": "appearance",
+                    "label": "Section background",
+                    "type": "select",
+                    "choices": {
+                        "plain": "White",
+                        "muted": "Gray application section (after main content)"
+                    },
+                    "default_value": "plain",
+                    "return_format": "value",
+                    "wpml_cf_preferences": 3
+                },
+                {
+                    "key": "field_ntronica_product_section_two_line_heading",
+                    "name": "two_line_heading",
+                    "label": "Reserve two heading lines (paired columns)",
+                    "type": "true_false",
+                    "default_value": 0,
+                    "ui": 1,
+                    "wpml_cf_preferences": 3
                 }
-            ]
+            ],
+            "instructions": "Ordered content below the main photo. Half-width sections share a row on desktop and stack on mobile. Text, lists, images and result tables are edited here. Installation modules retain their separate shaded section.",
+            "collapsed": "field_ntronica_product_section_title"
         },
         {
             "key": "field_ntronica_product_spec_rows",
@@ -462,7 +651,8 @@
                     "maxlength": 128,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2
                 },
                 {
                     "key": "field_ntronica_product_spec_row_value",
@@ -482,7 +672,8 @@
                     "maxlength": 512,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "wpml_cf_preferences": 2
                 },
                 {
                     "key": "field_ntronica_product_spec_row_tall",
@@ -502,9 +693,11 @@
                     "default_value": 0,
                     "ui_on_text": "",
                     "ui_off_text": "",
-                    "ui": 0
+                    "ui": 0,
+                    "wpml_cf_preferences": 3
                 }
-            ]
+            ],
+            "wpml_cf_preferences": 3
         }
     ],
     "location": [
@@ -526,5 +719,5 @@
     "description": "",
     "show_in_rest": 0,
     "acfml_field_group_mode": "advanced",
-    "modified": 1796294576
+    "modified": 1796328000
 }

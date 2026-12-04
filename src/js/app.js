@@ -9,6 +9,7 @@ import { SearchForm } from "./modules/searchForm.js";
 import { ShareArticle } from "./modules/shareArticle.js";
 import { SiteMenu } from "./modules/siteMenu.js";
 import { Slider } from "./modules/sliders.js";
+import { initProductSpecPairs } from "./modules/productSpecs.js";
 
 const components = {
 	".tech-microchips": Microchips,
@@ -28,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	}
 
 	Slider.init();
+	document.querySelectorAll(".product-specs__pairs").forEach(initProductSpecPairs);
 
 	for (const [selector, Component] of Object.entries(components)) {
 		document.querySelectorAll(selector).forEach((el) => new Component(el));

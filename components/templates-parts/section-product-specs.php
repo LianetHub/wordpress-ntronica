@@ -23,6 +23,8 @@ foreach ($ntronica_spec_rows as $ntronica_row) {
 	$ntronica_product_values[] = isset($ntronica_row['value']) ? $ntronica_row['value'] : '';
 }
 $ntronica_spec_columns[] = array(
+	'id'     => $ntronica_product_id,
+	'url'    => get_permalink($ntronica_product_id),
 	'title'  => $ntronica_product_title,
 	'values' => $ntronica_product_values,
 );
@@ -53,13 +55,14 @@ if ($ntronica_category) {
 			$ntronica_sibling_id   = get_the_ID();
 			$ntronica_sibling_rows = get_field('product_spec_rows', $ntronica_sibling_id);
 
-			// Only compare equipment with the same parameter schema, never unrelated row positions.
 			if (is_array($ntronica_sibling_rows) && array_column($ntronica_sibling_rows, 'label') === array_column($ntronica_spec_rows, 'label')) {
 				$ntronica_sibling_values = array();
 				foreach ($ntronica_sibling_rows as $ntronica_sibling_row) {
 					$ntronica_sibling_values[] = isset($ntronica_sibling_row['value']) ? $ntronica_sibling_row['value'] : '';
 				}
 				$ntronica_spec_columns[] = array(
+					'id'     => $ntronica_sibling_id,
+					'url'    => get_permalink($ntronica_sibling_id),
 					'title'  => get_the_title(),
 					'values' => $ntronica_sibling_values,
 				);
@@ -74,43 +77,64 @@ if ($ntronica_category) {
 		<div class="container">
 			<h2 class="title product-specs__title"><?php echo esc_html(ntronica_ui_text('Machine Characteristics')); ?></h2>
 
-			<div class="row product-specs__layout">
-				<div class="col-5 col-md-4 col-xxl-3 product-specs__labels">
-					<p class="product-specs__col-title"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></p>
-
-					<?php foreach ($ntronica_spec_rows as $ntronica_row) : ?>
-						<p class="text-block product-specs__cell product-specs__label<?php echo ! empty($ntronica_row['tall']) ? ' product-specs__cell--tall' : ''; ?>">
-							<span><?php echo esc_html($ntronica_row['label']); ?></span>
-						</p>
+			<?php if (1 === count($ntronica_spec_columns)) : ?>
+				<div class="row product-specs__pairs">
+					<?php foreach (array_chunk($ntronica_spec_rows, (int) ceil(count($ntronica_spec_rows) / 2)) as $ntronica_spec_chunk) : ?>
+						<div class="col-12 col-md-6">
+							<table class="product-content__table text-block">
+								<thead>
+									<tr>
+										<th scope="col"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></th>
+										<th scope="col"><span><?php echo esc_html(ntronica_ui_text('Value')); ?></span></th>
+									</tr>
+								</thead>
+								<tbody><?php foreach ($ntronica_spec_chunk as $ntronica_row) : ?><tr>
+											<th scope="row"><span><?php echo esc_html($ntronica_row['label']); ?></span></th>
+											<td><span><?php echo esc_html($ntronica_row['value']); ?></span></td>
+										</tr><?php endforeach; ?></tbody>
+							</table>
+						</div>
 					<?php endforeach; ?>
 				</div>
+			<?php else : ?>
+				<div class="row product-specs__layout">
+					<div class="col-5 col-md-4 col-xxl-3 product-specs__labels">
+						<p class="product-specs__col-title"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></p>
 
-				<div class="col-7 col-md-8 col-xxl-9 product-specs__columns">
-					<div class="swiper product-specs__slider">
-						<div class="swiper-wrapper">
-							<?php foreach ($ntronica_spec_columns as $ntronica_index => $ntronica_column) : ?>
-								<div class="swiper-slide product-specs__column">
-									<p class="product-specs__col-title"><span><?php echo esc_html($ntronica_column['title']); ?></span></p>
+						<?php foreach ($ntronica_spec_rows as $ntronica_row) : ?>
+							<p class="text-block product-specs__cell product-specs__label<?php echo ! empty($ntronica_row['tall']) ? ' product-specs__cell--tall' : ''; ?>">
+								<span><?php echo esc_html($ntronica_row['label']); ?></span>
+							</p>
+						<?php endforeach; ?>
+					</div>
 
-									<?php foreach ($ntronica_column['values'] as $ntronica_row_index => $ntronica_value) : ?>
-										<?php $ntronica_tall = ! empty($ntronica_spec_rows[$ntronica_row_index]['tall']); ?>
-										<p class="text-block product-specs__cell product-specs__value<?php echo $ntronica_tall ? ' product-specs__cell--tall' : ''; ?>">
-											<span><?php echo esc_html($ntronica_value); ?></span>
-										</p>
-									<?php endforeach; ?>
-								</div>
-							<?php endforeach; ?>
-						</div>
+					<div class="col-7 col-md-8 col-xxl-9 product-specs__columns">
+						<div class="swiper product-specs__slider">
+							<div class="swiper-wrapper">
+								<?php foreach ($ntronica_spec_columns as $ntronica_index => $ntronica_column) : ?>
+									<div class="swiper-slide product-specs__column<?php echo $ntronica_column['id'] === $ntronica_product_id ? ' product-specs__column--current' : ''; ?>" data-product-id="<?php echo esc_attr($ntronica_column['id']); ?>">
+										<p class="product-specs__col-title"><span><?php if ($ntronica_column['id'] === $ntronica_product_id) : ?><?php echo esc_html($ntronica_column['title']); ?><?php else : ?><a href="<?php echo esc_url($ntronica_column['url']); ?>"><?php echo esc_html($ntronica_column['title']); ?></a><?php endif; ?></span></p>
 
-						<?php if (count($ntronica_spec_columns) > 1) : ?>
-							<div class="product-specs__nav">
-								<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous machine')); ?>
-								<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next machine')); ?>
+										<?php foreach ($ntronica_column['values'] as $ntronica_row_index => $ntronica_value) : ?>
+											<?php $ntronica_tall = ! empty($ntronica_spec_rows[$ntronica_row_index]['tall']); ?>
+											<p class="text-block product-specs__cell product-specs__value<?php echo $ntronica_tall ? ' product-specs__cell--tall' : ''; ?>">
+												<span><?php echo esc_html($ntronica_value); ?></span>
+											</p>
+										<?php endforeach; ?>
+									</div>
+								<?php endforeach; ?>
 							</div>
-						<?php endif; ?>
+
+							<?php if (count($ntronica_spec_columns) > 1) : ?>
+								<div class="product-specs__nav">
+									<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous machine')); ?>
+									<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next machine')); ?>
+								</div>
+							<?php endif; ?>
+						</div>
 					</div>
 				</div>
-			</div>
+			<?php endif; ?>
 		</div>
 	</section>
 <?php endif; ?>

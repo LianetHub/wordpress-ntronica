@@ -260,7 +260,7 @@ function ntronica_get_product_crumbs($post_id = null)
 	}
 
 	$crumbs[] = array(
-		'label' => get_the_title($post_id),
+		'label' => mb_strtoupper(mb_substr(get_the_title($post_id), 0, 1, 'UTF-8'), 'UTF-8') . mb_substr(get_the_title($post_id), 1, null, 'UTF-8'),
 		'url'   => '',
 	);
 
@@ -629,12 +629,13 @@ function ntronica_get_category_lead_by_id($term_id, $fallback = '')
 }
 
 /**
- * Print a Swiper prev/next button with sprite arrows (default + hover).
+ * Print a Swiper prev/next button with sprite or typographic arrows.
  *
  * @param string $direction  `prev` or `next`.
  * @param string $aria_label Accessible label.
+ * @param bool   $font_arrow Use the gallery's Nanotronica arrow glyph.
  */
-function ntronica_slider_nav_button($direction, $aria_label)
+function ntronica_slider_nav_button($direction, $aria_label, $font_arrow = false)
 {
 	$direction = 'prev' === $direction ? 'prev' : 'next';
 ?>
@@ -642,8 +643,12 @@ function ntronica_slider_nav_button($direction, $aria_label)
 		type="button"
 		class="swiper-button-<?php echo esc_attr($direction); ?>"
 		aria-label="<?php echo esc_attr(ntronica_ui_text($aria_label)); ?>">
-		<?php ntronica_icon('arrow-' . $direction, '', '0 0 29 19'); ?>
-		<?php ntronica_icon('arrow-' . $direction . '-hover', '', '0 0 29 19'); ?>
+		<?php if ($font_arrow) : ?>
+			<span class="slider-nav__arrow" aria-hidden="true"><?php echo 'prev' === $direction ? '←' : '→'; ?></span>
+		<?php else : ?>
+			<?php ntronica_icon('arrow-' . $direction, '', '0 0 29 19'); ?>
+			<?php ntronica_icon('arrow-' . $direction . '-hover', '', '0 0 29 19'); ?>
+		<?php endif; ?>
 	</button>
 <?php
 }

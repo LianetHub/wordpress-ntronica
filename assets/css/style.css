@@ -3081,6 +3081,10 @@ body.lang-ru .info .info__list {
   margin-bottom: 0;
 }
 
+.error404 .utility__title {
+  margin-bottom: 1rem;
+}
+
 .utility__text {
   margin-bottom: 1.5rem;
 }
@@ -4009,7 +4013,7 @@ body.lang-ru .form__consent > span:last-child {
   padding-top: 5rem;
   font-family: "Nanotronica_Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 400;
-  font-size: 3.25rem;
+  font-size: clamp(2.125rem, (100vw - 6.75rem) * 0.1614906832, 3.25rem);
   line-height: 1;
   color: #ffffff;
   margin-left: -0.0402684564em;
@@ -8238,6 +8242,10 @@ body.has-cookie-notice .site-body {
     --utility-section-gap: 3.5rem;
   }
 
+  .error404 .utility__title {
+    margin-bottom: 1.5rem;
+  }
+
   .utility__text {
     margin-bottom: 2.25rem;
   }
@@ -9317,6 +9325,10 @@ body.has-cookie-notice .site-body {
     padding-bottom: 4.375rem;
   }
 
+  .error404 .utility__title {
+    margin-bottom: 1.875rem;
+  }
+
   .utility__text {
     margin-bottom: 2.75rem;
   }
@@ -10350,6 +10362,10 @@ body.has-cookie-notice .site-body {
     padding-bottom: 4.375rem;
   }
 
+  .error404 .utility__title {
+    margin-bottom: 2.25rem;
+  }
+
   .utility__text {
     margin-bottom: 4rem;
   }
@@ -10717,7 +10733,6 @@ body.has-cookie-notice .site-body {
   }
 
   .page-template-page-technology .page-hero__title {
-    font-size: clamp(2.125rem, (100vw - 6.75rem) * 52 / 322, 3.25rem);
     margin-left: 0;
   }
 

@@ -10,8 +10,6 @@
 		}
 
 		.page-hero__title {
-			// Keep the 430 px design size; fit the available content width on smaller phones.
-			font-size: clamp(#{rem(34)}, calc((100vw - #{rem(108)}) * 52 / 322), #{rem(52)});
 			margin-left: 0;
 		}
 	}

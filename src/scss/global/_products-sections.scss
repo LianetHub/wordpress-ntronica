@@ -922,12 +922,6 @@
 		font-weight: 700;
 	}
 
-	@media (min-width: $md2) {
-		&__value>span {
-			max-width: calc((100% - 12px) * 2 / 3);
-		}
-	}
-
 	&__slider {
 		overflow: hidden;
 	}
@@ -984,6 +978,90 @@
 
 		@media (min-width: $md1) {
 			padding-top: rem(20);
+		}
+	}
+
+	// Comparison frames have their own spacing; keep the two-column pairs unchanged.
+	&:has(.product-specs__layout) {
+		--spec-row-pad: #{rem(10)};
+		--spec-title-height: #{rem(40)};
+		--spec-title-gap: #{rem(10)};
+		--spec-title-line: #{rem(18)};
+		padding-top: rem(30);
+		padding-bottom: rem(30);
+
+		.product-specs__title {
+			min-height: var(--spec-title-height);
+			margin-bottom: var(--spec-title-gap);
+			line-height: var(--spec-title-line);
+		}
+
+		.product-specs__layout { --gutter-x: #{rem(24)}; }
+		.product-specs__labels,
+		.product-specs__columns { width: 50%; }
+		.product-specs__cell::after { transform: translateY(50%); }
+
+		@media (min-width: $md6) {
+			--spec-row-pad: #{rem(8)};
+			--spec-row-height: #{rem(34)};
+			--spec-row-height-tall: #{rem(34)};
+			--spec-title-height: #{rem(53)};
+			--spec-title-gap: #{rem(8)};
+			--spec-title-line: #{rem(19)};
+			.product-specs__labels { width: 25%; }
+			.product-specs__columns { width: 75%; }
+			.product-specs__column { width: calc((100% - 48px) / 3); }
+		}
+
+		@media (min-width: $md5) {
+			--spec-title-height: #{rem(50)};
+			--spec-title-line: #{rem(18)};
+			padding-top: rem(36);
+			padding-bottom: rem(50);
+		}
+
+		@media (min-width: $md3) {
+			--spec-row-pad: #{rem(15)};
+			--spec-row-height: #{rem(51)};
+			--spec-row-height-tall: #{rem(51)};
+			--spec-title-height: #{rem(61)};
+			--spec-title-gap: #{rem(15)};
+			padding-top: rem(40);
+			padding-bottom: rem(64);
+		}
+
+		@media (min-width: $md2) {
+			--spec-row-height: #{rem(48)};
+			--spec-row-height-tall: #{rem(48)};
+			--spec-body-line: #{rem(18)};
+			--spec-description-line: #{rem(24)};
+			padding-top: rem(50);
+			padding-bottom: rem(70);
+
+			.product-specs__cell { line-height: var(--spec-body-line); }
+			.product-specs__cell[data-spec-key="material"],
+			.product-specs__value:is([data-spec-key="technology"], [data-spec-key="loading-system"], [data-spec-key="footprint"], [data-spec-key="pumping-system"]) {
+				line-height: var(--spec-description-line);
+			}
+
+			// Only these descriptions use a narrower text measure in the 1728 frame.
+			.product-specs__value:is([data-spec-key="material"], [data-spec-key="footprint"]) > span {
+				max-width: calc((100% - 12px) * 2 / 3);
+			}
+		}
+
+		@media (min-width: $md1) {
+			--rule-width: 2.5px;
+			--spec-row-pad: #{rem(20)};
+			--spec-row-height: #{rem(72)};
+			--spec-row-height-tall: #{rem(104)};
+			--spec-title-height: #{rem(86)};
+			--spec-title-gap: #{rem(20)};
+			--spec-title-line: #{rem(36)};
+			--spec-body-line: #{rem(32)};
+			--spec-description-line: #{rem(32)};
+			padding-top: rem(90);
+			padding-bottom: rem(90);
 		}
 	}
 }

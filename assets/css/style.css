@@ -2095,6 +2095,36 @@ body.lang-ru .info .info__list {
   height: auto;
 }
 
+.product-specs:has(.product-specs__layout) {
+  --spec-row-pad: 0.625rem;
+  --spec-title-height: 2.5rem;
+  --spec-title-gap: 0.625rem;
+  --spec-title-line: 1.125rem;
+  padding-top: 1.875rem;
+  padding-bottom: 1.875rem;
+}
+
+.product-specs:has(.product-specs__layout) .product-specs__title {
+  min-height: var(--spec-title-height);
+  margin-bottom: var(--spec-title-gap);
+  line-height: var(--spec-title-line);
+}
+
+.product-specs:has(.product-specs__layout) .product-specs__layout {
+  --gutter-x: 1.5rem;
+}
+
+.product-specs:has(.product-specs__layout) .product-specs__labels,
+.product-specs:has(.product-specs__layout) .product-specs__columns {
+  width: 50%;
+}
+
+.product-specs:has(.product-specs__layout) .product-specs__cell::after {
+  -webkit-transform: translateY(50%);
+      -ms-transform: translateY(50%);
+          transform: translateY(50%);
+}
+
 .product__image-link {
   display: block;
   cursor: -webkit-zoom-in;
@@ -5582,6 +5612,27 @@ body.has-cookie-notice .site-body {
     width: calc((100% - 24px) / 2);
   }
 
+  .product-specs:has(.product-specs__layout) {
+    --spec-row-pad: 0.5rem;
+    --spec-row-height: 2.125rem;
+    --spec-row-height-tall: 2.125rem;
+    --spec-title-height: 3.3125rem;
+    --spec-title-gap: 0.5rem;
+    --spec-title-line: 1.1875rem;
+  }
+
+  .product-specs:has(.product-specs__layout) .product-specs__labels {
+    width: 25%;
+  }
+
+  .product-specs:has(.product-specs__layout) .product-specs__columns {
+    width: 75%;
+  }
+
+  .product-specs:has(.product-specs__layout) .product-specs__column {
+    width: calc((100% - 48px) / 3);
+  }
+
   .product-content {
     --gutter-y: 2.75rem;
     padding-top: 2.75rem;
@@ -6614,6 +6665,13 @@ body.has-cookie-notice .site-body {
     --spec-row-pad: 0.625rem;
     padding-top: 2.75rem;
     padding-bottom: 2.75rem;
+  }
+
+  .product-specs:has(.product-specs__layout) {
+    --spec-title-height: 3.125rem;
+    --spec-title-line: 1.125rem;
+    padding-top: 2.25rem;
+    padding-bottom: 3.125rem;
   }
 
   .product__overview .product__media {
@@ -8003,6 +8061,16 @@ body.has-cookie-notice .site-body {
     width: calc((100% - 48px) / 3);
   }
 
+  .product-specs:has(.product-specs__layout) {
+    --spec-row-pad: 0.9375rem;
+    --spec-row-height: 3.1875rem;
+    --spec-row-height-tall: 3.1875rem;
+    --spec-title-height: 3.8125rem;
+    --spec-title-gap: 0.9375rem;
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
   .product-category {
     padding-block: 7.125rem 5rem;
   }
@@ -8943,7 +9011,25 @@ body.has-cookie-notice .site-body {
     margin-bottom: 2.75rem;
   }
 
-  .product-specs__value > span {
+  .product-specs:has(.product-specs__layout) {
+    --spec-row-height: 3rem;
+    --spec-row-height-tall: 3rem;
+    --spec-body-line: 1.125rem;
+    --spec-description-line: 1.5rem;
+    padding-top: 3.125rem;
+    padding-bottom: 4.375rem;
+  }
+
+  .product-specs:has(.product-specs__layout) .product-specs__cell {
+    line-height: var(--spec-body-line);
+  }
+
+  .product-specs:has(.product-specs__layout) .product-specs__cell[data-spec-key=material],
+  .product-specs:has(.product-specs__layout) .product-specs__value:is([data-spec-key=technology], [data-spec-key=loading-system], [data-spec-key=footprint], [data-spec-key=pumping-system]) {
+    line-height: var(--spec-description-line);
+  }
+
+  .product-specs:has(.product-specs__layout) .product-specs__value:is([data-spec-key=material], [data-spec-key=footprint]) > span {
     max-width: calc((100% - 12px) * 2 / 3);
   }
 
@@ -10055,6 +10141,20 @@ body.has-cookie-notice .site-body {
 
   .product-specs__nav {
     padding-top: 1.25rem;
+  }
+
+  .product-specs:has(.product-specs__layout) {
+    --rule-width: 2.5px;
+    --spec-row-pad: 1.25rem;
+    --spec-row-height: 4.5rem;
+    --spec-row-height-tall: 6.5rem;
+    --spec-title-height: 5.375rem;
+    --spec-title-gap: 1.25rem;
+    --spec-title-line: 2.25rem;
+    --spec-body-line: 2rem;
+    --spec-description-line: 2rem;
+    padding-top: 5.625rem;
+    padding-bottom: 5.625rem;
   }
 
   .product-content .product__subtitle {

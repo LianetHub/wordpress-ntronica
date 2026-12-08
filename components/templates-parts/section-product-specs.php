@@ -102,7 +102,7 @@ if ($ntronica_category) {
 						<p class="product-specs__col-title"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></p>
 
 						<?php foreach ($ntronica_spec_rows as $ntronica_row) : ?>
-							<p class="text-block product-specs__cell product-specs__label<?php echo ! empty($ntronica_row['tall']) ? ' product-specs__cell--tall' : ''; ?>">
+							<p data-spec-key="<?php echo esc_attr(sanitize_title($ntronica_row['label'])); ?>" class="text-block product-specs__cell product-specs__label<?php echo ! empty($ntronica_row['tall']) ? ' product-specs__cell--tall' : ''; ?>">
 								<span><?php echo esc_html($ntronica_row['label']); ?></span>
 							</p>
 						<?php endforeach; ?>
@@ -117,7 +117,7 @@ if ($ntronica_category) {
 
 										<?php foreach ($ntronica_column['values'] as $ntronica_row_index => $ntronica_value) : ?>
 											<?php $ntronica_tall = ! empty($ntronica_spec_rows[$ntronica_row_index]['tall']); ?>
-											<p class="text-block product-specs__cell product-specs__value<?php echo $ntronica_tall ? ' product-specs__cell--tall' : ''; ?>">
+											<p data-spec-key="<?php echo esc_attr(sanitize_title($ntronica_spec_rows[$ntronica_row_index]['label'])); ?>" class="text-block product-specs__cell product-specs__value<?php echo $ntronica_tall ? ' product-specs__cell--tall' : ''; ?>">
 												<span><?php echo esc_html($ntronica_value); ?></span>
 											</p>
 										<?php endforeach; ?>

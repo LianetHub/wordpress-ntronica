@@ -350,22 +350,48 @@
 	// footer__search
 	&__search {
 		--search-line-width: #{rem(1.5)};
+		--search-clear-size: #{rem(10.06)};
+		--search-clear-top: #{rem(8.47)};
+		--search-clear-right: #{rem(0.47)};
 
 		@media (min-width: $md2) {
 			--search-line-width: #{rem(2)};
+			--search-clear-size: #{rem(12.414)};
+			--search-clear-top: #{rem(9.293)};
+			--search-clear-right: #{rem(0.293)};
+		}
+
+		@media (min-width: $md1) {
+			--search-clear-size: #{rem(13.414)};
+			--search-clear-top: #{rem(12.418)};
 		}
 
 		.search-form--footer {
 			font-family: $font-family;
 			font-weight: 700;
 			font-size: inherit;
-			line-height: inherit;
+			// An explicit line height avoids WebKit rounding the 21px label to 20px.
+			line-height: var(--footer-line-height);
 			color: inherit;
 		}
 
 		.search-form__label {
 			font-size: inherit;
 			line-height: inherit;
+		}
+
+		// Figma's visible stroked bounds, positioned against the text rather than
+		// vertically centred in the whole input. Keep the full-height hit area.
+		.search-form__clear {
+			align-items: flex-start;
+			justify-content: flex-end;
+			padding-top: var(--search-clear-top);
+			padding-right: var(--search-clear-right);
+		}
+
+		.search-form__clear-icon {
+			width: var(--search-clear-size);
+			height: var(--search-clear-size);
 		}
 
 		.search-form__field::after {

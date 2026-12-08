@@ -1057,19 +1057,38 @@ body:has(.sidebar--language-ru) .cookie-notice {
 
 .footer__search {
   --search-line-width: 0.09375rem;
+  --search-clear-size: 0.62875rem;
+  --search-clear-top: 0.529375rem;
+  --search-clear-right: 0.029375rem;
 }
 
 .footer__search .search-form--footer {
   font-family: "Nanotronica_Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 700;
   font-size: inherit;
-  line-height: inherit;
+  line-height: var(--footer-line-height);
   color: inherit;
 }
 
 .footer__search .search-form__label {
   font-size: inherit;
   line-height: inherit;
+}
+
+.footer__search .search-form__clear {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  padding-top: var(--search-clear-top);
+  padding-right: var(--search-clear-right);
+}
+
+.footer__search .search-form__clear-icon {
+  width: var(--search-clear-size);
+  height: var(--search-clear-size);
 }
 
 .footer__search .search-form__field::after {
@@ -8618,6 +8637,9 @@ body.has-cookie-notice .site-body {
 
   .footer__search {
     --search-line-width: 0.125rem;
+    --search-clear-size: 0.775875rem;
+    --search-clear-top: 0.5808125rem;
+    --search-clear-right: 0.0183125rem;
   }
 
   .footer__search .search-form__input {
@@ -9732,6 +9754,11 @@ body.has-cookie-notice .site-body {
   .footer__links {
     font-size: 1.125rem;
     line-height: 1.1666666667;
+  }
+
+  .footer__search {
+    --search-clear-size: 0.838375rem;
+    --search-clear-top: 0.776125rem;
   }
 
   .footer__search .search-form__input {

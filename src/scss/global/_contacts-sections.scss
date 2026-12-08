@@ -4,18 +4,26 @@
 .contacts-representative {
 
 	padding-bottom: rem(0);
-	padding-top: rem(25);
+	padding-top: rem(24);
+
+	@media (min-width: $md6) {
+		padding-top: rem(50);
+	}
+
+	@media (min-width: $md4) {
+		padding-top: rem(70);
+	}
 
 	@media (min-width: $md3) {
 		padding-top: rem(80);
 	}
 
 	@media (min-width: $md2) {
-		padding-top: rem(45);
+		padding-top: rem(96);
 	}
 
 	@media (min-width: $md1) {
-		padding-top: rem(50);
+		padding-top: rem(110);
 	}
 
 	// contacts-representative__title

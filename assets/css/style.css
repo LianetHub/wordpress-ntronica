@@ -2585,7 +2585,7 @@ body.lang-ru .info .info__list {
 
 .contacts-representative {
   padding-bottom: 0rem;
-  padding-top: 1.5625rem;
+  padding-top: 1.5rem;
 }
 
 .contacts-representative__title {
@@ -5699,6 +5699,10 @@ body.has-cookie-notice .site-body {
     display: block;
   }
 
+  .contacts-representative {
+    padding-top: 3.125rem;
+  }
+
   .news-feed-slider {
     --slider-column-gap: 1.5rem;
     --slider-row-gap: 1.125rem;
@@ -7213,6 +7217,10 @@ body.has-cookie-notice .site-body {
 
   .tech-microchips__heading {
     line-height: 0.6666666667;
+  }
+
+  .contacts-representative {
+    padding-top: 4.375rem;
   }
 
   .contacts-representative__map {
@@ -9130,7 +9138,7 @@ body.has-cookie-notice .site-body {
   }
 
   .contacts-representative {
-    padding-top: 2.8125rem;
+    padding-top: 6rem;
   }
 
   .contacts-representative__title {
@@ -10111,7 +10119,7 @@ body.has-cookie-notice .site-body {
   }
 
   .contacts-representative {
-    padding-top: 3.125rem;
+    padding-top: 6.875rem;
   }
 
   .contacts-representative__title {

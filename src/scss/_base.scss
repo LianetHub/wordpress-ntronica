@@ -67,17 +67,14 @@ body {
 	overflow: hidden;
 }
 
-.wrapper {
+.wrapper,
+.cookie-notice {
 	--sidebar-width: #{rem($sidebar-width)};
 	--sidebar-logo-width: #{rem(133)};
 	--sidebar-logo-bottom: #{rem(12)};
-	// Distance from the SVG bottom to the top of its central square (viewBox 234 × 34).
+	--sidebar-logo-n-ratio: #{math.div(34 - 9.06604, 234)};
 	--sidebar-short-logo-ratio: #{math.div(34 - 15.1039, 234)};
 	--sidebar-short-logo-inset: calc(var(--sidebar-logo-bottom) + var(--sidebar-logo-width) * var(--sidebar-short-logo-ratio));
-	display: flex;
-	flex-direction: column;
-	min-height: 100%;
-	overflow-x: clip;
 
 	@media (min-width: $md5) {
 		--sidebar-width: #{rem($sidebar-width-1024)};
@@ -96,8 +93,9 @@ body {
 		--sidebar-logo-width: #{rem(234)};
 	}
 
-	&:has(.sidebar--language-ru) {
+	body:has(.sidebar--language-ru) & {
 		--sidebar-logo-width: #{rem(167)};
+		--sidebar-logo-n-ratio: #{math.div(34 - 9.06641, 293)};
 		--sidebar-short-logo-ratio: #{math.div(34 - 15.0371, 293)};
 
 		@media (min-width: $md5) {
@@ -114,6 +112,13 @@ body {
 			--sidebar-logo-width: #{rem(293)};
 		}
 	}
+}
+
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	overflow-x: clip;
 }
 
 .site-body {

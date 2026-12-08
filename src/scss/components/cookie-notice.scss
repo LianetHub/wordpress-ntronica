@@ -2,10 +2,6 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
-// Distance from the bottom of the logo viewBox (234×34) to the top of "n" (y = 9).
-$logo-n-from-bottom: 24;
-$logo-viewbox-width: 234;
-
 .cookie-notice {
 	--sidebar-width: #{rem($sidebar-width)};
 	position: fixed;
@@ -19,11 +15,10 @@ $logo-viewbox-width: 234;
 	background-color: $color-muted;
 	color: $color-white;
 	padding-top: rem(20);
-	padding-bottom: rem(26);
+	padding-bottom: calc(var(--sidebar-logo-bottom) + var(--sidebar-logo-width) * var(--sidebar-logo-n-ratio));
 
 	@media (min-width: $md5) {
 		--sidebar-width: #{rem($sidebar-width-1024)};
-		padding-bottom: rem(40);
 	}
 
 	@media (min-width: $md4) {
@@ -87,7 +82,7 @@ $logo-viewbox-width: 234;
 	&__default {
 		--gutter-x: #{rem(24)};
 		--gutter-y: #{rem(10)};
-		align-items: center;
+		align-items: flex-end;
 
 		@media (min-width: $md6) {
 			--gutter-y: #{rem(17)};
@@ -102,13 +97,17 @@ $logo-viewbox-width: 234;
 	&__text {
 		color: $color-white;
 
+		@media (min-width: $md4) {
+			text-box-trim: trim-end;
+			text-box-edge: cap alphabetic;
+		}
+
 		strong {
 			display: block;
 			font-weight: 700;
 		}
 	}
 
-	// Figma frame sizes; exported SVGs include the outline outside the small frames.
 	&__close {
 		position: absolute;
 		top: rem(4);
@@ -118,7 +117,6 @@ $logo-viewbox-width: 234;
 		height: rem(12);
 		cursor: pointer;
 
-		// Enlarge the hit area without changing the visible cross.
 		&::before {
 			content: "";
 			position: absolute;
@@ -159,7 +157,6 @@ $logo-viewbox-width: 234;
 
 	&__close-icon {
 		position: absolute;
-		// Outline bounds from the original Figma vectors, not image scaling.
 		top: -7.36%;
 		left: -7.36%;
 		pointer-events: none;

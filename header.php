@@ -144,10 +144,7 @@
 					array(
 						'variant' => 'breadcrumbs',
 						'theme' => 'light',
-						'crumbs' => array(
-							array('label' => ntronica_ui_text('Products'), 'url' => ntronica_page_url('products')),
-							array('label' => get_queried_object()->name, 'url' => ''),
-						),
+						'crumbs' => ntronica_get_product_category_crumbs(get_queried_object()),
 					)
 				);
 			} elseif (is_singular('product')) {

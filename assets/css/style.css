@@ -5678,6 +5678,10 @@ body.has-cookie-notice .site-body {
     border-bottom: 0;
   }
 
+  .product-specs__pairs .product-content__table.product-specs__table--short tbody tr:last-child > * {
+    border-bottom: var(--rule-width) solid #ffffff;
+  }
+
   .product-content__section.col-12:not(.col-md-6) > .product-content__subtitle {
     max-width: calc((100% - 24px) / 2);
   }

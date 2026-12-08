@@ -21,6 +21,39 @@ function ntronica_term_name($term)
 	return html_entity_decode($term->name, ENT_QUOTES, 'UTF-8');
 }
 
+/** Top-level groups with subcategories are sections of Products, not archives. */
+function ntronica_catalog_term_is_group($term)
+{
+	if (! $term || is_wp_error($term) || 'product_category' !== $term->taxonomy || 0 !== (int) $term->parent) {
+		return false;
+	}
+
+	$children = get_terms(array(
+		'taxonomy' => 'product_category',
+		'parent' => (int) $term->term_id,
+		'hide_empty' => false,
+		'fields' => 'ids',
+		'number' => 1,
+	));
+	return ! is_wp_error($children) && ! empty($children);
+}
+
+/** Use the same ACF anchor in catalogue sections, menus and breadcrumbs. */
+function ntronica_catalog_anchor_id($term)
+{
+	$anchor = get_field('catalog_anchor', 'product_category_' . $term->term_id);
+	return sanitize_title($anchor ?: $term->slug);
+}
+
+function ntronica_catalog_term_link($url, $term, $taxonomy)
+{
+	if ('product_category' === $taxonomy && ntronica_catalog_term_is_group($term)) {
+		return ntronica_page_url('products') . '#' . ntronica_catalog_anchor_id($term);
+	}
+	return $url;
+}
+add_filter('term_link', 'ntronica_catalog_term_link', 20, 3);
+
 /**
  * Flat category nodes for the current language, loaded once per request.
  *
@@ -71,11 +104,7 @@ function ntronica_catalog_node($term, $catalog_url)
 		$status = 'active';
 	}
 
-	$anchor = get_field('catalog_anchor', $context);
-	if (! $anchor) {
-		$anchor = $term->slug;
-	}
-	$anchor_id = sanitize_title($anchor);
+	$anchor_id = ntronica_catalog_anchor_id($term);
 
 	$image   = get_field('category_image', $context);
 	$intro   = get_field('product_category_intro', $context);
@@ -246,13 +275,15 @@ function ntronica_catalog_term_is_active($term_id)
 }
 
 /**
- * Send inactive category and product URLs to 404.
+ * Group archives do not exist. Inactive branches are also unavailable.
+ * Keep group terms for the catalogue hierarchy and the product URL structure.
  */
 function ntronica_catalog_guard()
 {
 	$active = true;
 	if (is_tax('product_category')) {
-		$active = ntronica_catalog_term_is_active(get_queried_object_id());
+		$active = ! ntronica_catalog_term_is_group(get_queried_object())
+			&& ntronica_catalog_term_is_active(get_queried_object_id());
 	} elseif (is_singular('product')) {
 		$term   = ntronica_get_primary_product_category(get_queried_object_id());
 		$active = $term && ntronica_catalog_term_is_active($term->term_id);
@@ -267,6 +298,35 @@ function ntronica_catalog_guard()
 	nocache_headers();
 }
 add_action('template_redirect', 'ntronica_catalog_guard', 2);
+
+/** Do not advertise unavailable category archives in Rank Math's XML sitemap. */
+function ntronica_catalog_sitemap_entry($entry, $type, $object)
+{
+	if ('term' === $type && isset($object->taxonomy) && 'product_category' === $object->taxonomy) {
+		if (ntronica_catalog_term_is_group($object) || ! ntronica_catalog_term_is_active($object->term_id)) {
+			return false;
+		}
+	}
+	return $entry;
+}
+add_filter('rank_math/sitemap/entry', 'ntronica_catalog_sitemap_entry', 10, 3);
+
+/** The same archive policy applies if WordPress's native sitemap is enabled. */
+function ntronica_catalog_sitemap_query_args($args, $taxonomy)
+{
+	if ('product_category' !== $taxonomy) {
+		return $args;
+	}
+	$excluded = isset($args['exclude']) ? (array) $args['exclude'] : array();
+	foreach (ntronica_catalog_nodes() as $term_id => $node) {
+		if (ntronica_catalog_term_is_group(get_term($term_id, 'product_category')) || ! ntronica_catalog_term_is_active($term_id)) {
+			$excluded[] = (int) $term_id;
+		}
+	}
+	$args['exclude'] = array_values(array_unique($excluded));
+	return $args;
+}
+add_filter('wp_sitemaps_taxonomies_query_args', 'ntronica_catalog_sitemap_query_args', 10, 2);
 
 /**
  * Term ids whose own visibility is not active.

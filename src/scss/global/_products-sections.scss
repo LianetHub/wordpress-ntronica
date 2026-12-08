@@ -1558,6 +1558,11 @@
 		.product-content__table tbody tr:last-child>* {
 			border-bottom: 0;
 		}
+
+		// Keep the separator aligned with the longer group's penultimate row.
+		.product-content__table.product-specs__table--short tbody tr:last-child>* {
+			border-bottom: var(--rule-width) solid $color-white;
+		}
 	}
 
 	@media (min-width: $md2) {

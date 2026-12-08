@@ -79,9 +79,10 @@ if ($ntronica_category) {
 
 			<?php if (1 === count($ntronica_spec_columns)) : ?>
 				<div class="row product-specs__pairs">
-					<?php foreach (array_chunk($ntronica_spec_rows, (int) ceil(count($ntronica_spec_rows) / 2)) as $ntronica_spec_chunk) : ?>
+					<?php $ntronica_spec_group_size = (int) ceil(count($ntronica_spec_rows) / 2); ?>
+					<?php foreach (array_chunk($ntronica_spec_rows, $ntronica_spec_group_size) as $ntronica_spec_chunk) : ?>
 						<div class="col-12 col-md-6">
-							<table class="product-content__table text-block">
+							<table class="product-content__table text-block<?php echo count($ntronica_spec_chunk) < $ntronica_spec_group_size ? ' product-specs__table--short' : ''; ?>">
 								<thead>
 									<tr>
 										<th scope="col"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></th>

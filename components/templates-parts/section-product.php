@@ -27,11 +27,13 @@ $ntronica_gallery = array_values(array_filter(array_map(static function ($slide)
 	if (! is_array($slide)) {
 		return null;
 	}
-	$url = wp_get_attachment_image_url((int) ($slide['image'] ?? 0), 'large');
+	$image_id = (int) ($slide['image'] ?? 0);
+	$url = wp_get_attachment_image_url($image_id, 'full');
 	if (! $url) {
 		return null;
 	}
 	return array(
+		'image_id' => $image_id,
 		'url'     => $url,
 		'caption' => (string) ($slide['caption'] ?? ''),
 	);
@@ -57,7 +59,7 @@ $ntronica_gallery_count = count($ntronica_gallery);
 				<div class="col-12 col-md-6 product__media">
 					<div class="swiper product-gallery">
 						<div class="swiper-wrapper">
-							<?php foreach ($ntronica_gallery as $ntronica_slide) : ?>
+							<?php foreach ($ntronica_gallery as $ntronica_slide_index => $ntronica_slide) : ?>
 								<?php
 								$ntronica_slide_url  = $ntronica_slide['url'];
 								$ntronica_slide_alt  = $ntronica_slide['caption'];
@@ -65,12 +67,12 @@ $ntronica_gallery_count = count($ntronica_gallery);
 								<?php if ($ntronica_slide_url) : ?>
 									<div class="swiper-slide" data-caption="<?php echo esc_attr($ntronica_slide_alt); ?>">
 										<a class="product__image-link" href="<?php echo esc_url($ntronica_slide_url); ?>" data-fancybox="product-images" data-caption="<?php echo esc_attr($ntronica_slide_alt); ?>">
-											<img
-												class="product-gallery__img"
-												src="<?php echo esc_url($ntronica_slide_url); ?>"
-												alt="<?php echo esc_attr($ntronica_slide_alt); ?>"
-												width="945"
-												height="945">
+											<?php echo wp_get_attachment_image($ntronica_slide['image_id'], 'full', false, array(
+												'class' => 'product-gallery__img',
+												'alt' => $ntronica_slide_alt,
+												'loading' => 0 === $ntronica_slide_index ? 'eager' : 'lazy',
+												'sizes' => '(min-width: 2560px) 945px, (min-width: 1200px) calc((100vw - 384px) / 2), (min-width: 1024px) calc((100vw - 268px) / 2), (min-width: 768px) calc((100vw - 132px) / 2), calc(100vw - 108px)',
+											)); ?>
 										</a>
 									</div>
 								<?php endif; ?>

@@ -224,18 +224,15 @@ function ntronica_get_vacancy_crumbs($post_id = null)
 }
 
 /**
- * Breadcrumb crumbs for a product: Products, category ancestors, title.
+ * Shared category breadcrumb hierarchy for archives and individual products.
  *
- * Category crumbs follow the term that determines the product permalink.
- *
- * @param int|null $post_id Post ID.
+ * @param WP_Term|null $category Category, or null for an uncategorized product.
+ * @param bool $link_current Whether the category itself is a breadcrumb link.
  * @return array<int, array{label: string, url: string}>
  */
-function ntronica_get_product_crumbs($post_id = null)
+function ntronica_get_product_category_crumbs($category, $link_current = false)
 {
-	$post_id  = $post_id ? (int) $post_id : get_the_ID();
-	$category = ntronica_get_primary_product_category($post_id);
-	$crumbs   = array(
+	$crumbs = array(
 		array(
 			'label' => ntronica_ui_text('Products'),
 			'url'   => ntronica_page_url('products'),
@@ -254,10 +251,19 @@ function ntronica_get_product_crumbs($post_id = null)
 			$url = get_term_link($term);
 			$crumbs[] = array(
 				'label' => ntronica_term_name($term),
-				'url'   => is_wp_error($url) ? '' : $url,
+				'url'   => is_wp_error($url) || (! $link_current && (int) $ancestor_id === (int) $category->term_id) ? '' : $url,
 			);
 		}
 	}
+	return $crumbs;
+}
+
+/** Product breadcrumbs follow the same category that determines its permalink. */
+function ntronica_get_product_crumbs($post_id = null)
+{
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$category = ntronica_get_primary_product_category($post_id);
+	$crumbs = ntronica_get_product_category_crumbs($category, true);
 
 	$crumbs[] = array(
 		'label' => mb_strtoupper(mb_substr(get_the_title($post_id), 0, 1, 'UTF-8'), 'UTF-8') . mb_substr(get_the_title($post_id), 1, null, 'UTF-8'),

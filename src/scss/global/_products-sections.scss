@@ -944,6 +944,10 @@
 
 		.product-specs__col-title {
 			color: $color-black;
+
+			> span::first-letter {
+				text-transform: uppercase;
+			}
 		}
 
 		&--current {
@@ -975,6 +979,11 @@
 		.swiper-button-next {
 			width: auto;
 			height: auto;
+		}
+
+		@media (min-width: $md2) {
+			// Figma: 15px spacing plus 4px above the arrow glyph's visible edge.
+			padding-top: rem(19);
 		}
 
 		@media (min-width: $md1) {

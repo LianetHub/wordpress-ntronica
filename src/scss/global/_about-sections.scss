@@ -321,6 +321,12 @@
 		--gutter-y: #{rem(16)};
 		--gutter-x: #{rem(16)};
 
+		@media (max-width: $md8) {
+			> li {
+				width: 100%;
+			}
+		}
+
 		@media (min-width:$md6) {
 			--gutter-x: #{rem(24)};
 			--gutter-y: #{rem(24)};

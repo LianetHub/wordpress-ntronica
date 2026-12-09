@@ -11,6 +11,7 @@
  *     @type string $title     Caption.
  *     @type string $url       Permalink.
  *     @type string $image     Image URL.
+ *     @type int    $image_id  Optional attachment ID for responsive product images.
  *     @type string $image_alt Optional alt; defaults to title.
  *     @type int    $width     Image width. Default 622.
  *     @type int    $height    Image height. Default 412.
@@ -30,6 +31,7 @@ $ntronica_card = wp_parse_args(
 		'title'     => '',
 		'url'       => '',
 		'image'     => '',
+		'image_id'  => 0,
 		'image_alt' => '',
 		'width'     => 622,
 		'height'    => 412,
@@ -64,7 +66,14 @@ $ntronica_has_image = '' !== $ntronica_card['image'];
 <a class="<?php echo esc_attr($ntronica_class); ?>" href="<?php echo esc_url($ntronica_card['url']); ?>">
 <?php endif; ?>
 	<div class="product-card__media" <?php echo $ntronica_has_image ? '' : ' aria-hidden="true"'; ?>>
-		<?php if ($ntronica_has_image) : ?>
+		<?php if ($ntronica_card['image_id']) : ?>
+			<?php echo wp_get_attachment_image((int) $ntronica_card['image_id'], 'full', false, array(
+				'class' => 'product-card__img',
+				'alt' => $ntronica_image_alt,
+				'loading' => 'lazy',
+				'sizes' => 'auto, (min-width: 1440px) 25vw, (min-width: 768px) 50vw, 100vw',
+			)); ?>
+		<?php elseif ($ntronica_has_image) : ?>
 			<img
 				class="product-card__img"
 				src="<?php echo esc_url($ntronica_card['image']); ?>"

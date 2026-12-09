@@ -87,6 +87,7 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 							'title'    => $ntronica_product_title,
 							'url'      => $ntronica_product_url,
 							'image'    => $ntronica_product_image,
+							'image_id' => get_post_thumbnail_id($ntronica_product_id),
 							'image_alt' => $ntronica_product_title,
 							'width'    => 1351,
 							'height'   => 1351,

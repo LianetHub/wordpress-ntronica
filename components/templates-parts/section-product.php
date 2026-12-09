@@ -83,11 +83,13 @@ $ntronica_gallery_count = count($ntronica_gallery);
 								<p class="text-block product-gallery__caption" aria-live="polite">
 									<?php echo esc_html($ntronica_gallery[0]['caption']); ?>
 								</p>
+								<?php if ($ntronica_gallery_count > 1) : ?>
 								<div class="slider-nav product-gallery__nav">
-									<?php if ($ntronica_gallery_count > 1) { ntronica_slider_nav_button('prev', 'Previous view', true); } ?>
+									<?php ntronica_slider_nav_button('prev', 'Previous view', true); ?>
 									<p class="text-block slider-nav__fraction" aria-live="polite">01/<?php echo esc_html(sprintf('%02d', $ntronica_gallery_count)); ?></p>
-									<?php if ($ntronica_gallery_count > 1) { ntronica_slider_nav_button('next', 'Next view', true); } ?>
+									<?php ntronica_slider_nav_button('next', 'Next view', true); ?>
 								</div>
+								<?php endif; ?>
 							</div>
 					</div>
 				</div>

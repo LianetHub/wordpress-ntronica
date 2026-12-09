@@ -658,3 +658,64 @@ function ntronica_slider_nav_button($direction, $aria_label, $font_arrow = false
 	</button>
 <?php
 }
+
+/**
+ * Product image `sizes` from design breakpoints (Main), not vw.
+ *
+ * Each value = CSS slot × 2 (quality margin). CSS slots come from
+ * `$content-width-*` in src/scss/_variables.scss minus row gutter 24px.
+ *
+ * Gallery col-md-6 slots: 322 / 318 / 378 / 408 / 528 / 672 / 945
+ * → sizes:                 644 / 636 / 756 / 816 / 1056 / 1344 / 1890
+ *
+ * @param string $context `gallery`|`figure` (col-6) or `card` (col-3).
+ * @return string
+ */
+function ntronica_product_image_sizes($context = 'gallery')
+{
+	if ('card' === $context) {
+		// col-md-3 CSS slots × 2.
+		return implode(', ', array(
+			'(min-width: 2560px) 922px', // CSS 461 × 2
+			'(min-width: 1665px) 648px', // CSS 324 × 2
+			'(min-width: 1440px) 504px', // CSS 252 × 2
+			'(min-width: 1200px) 384px', // CSS 192 × 2
+			'(min-width: 1024px) 354px', // CSS 177 × 2
+			'(min-width: 768px) 294px',  // CSS 147 × 2
+			'298px',                    // CSS 149 × 2
+		));
+	}
+
+	// gallery / figure col-md-6: CSS slot × 2.
+	return implode(', ', array(
+		'(min-width: 2560px) 1890px', // CSS 945 × 2
+		'(min-width: 1665px) 1344px', // CSS 672 × 2
+		'(min-width: 1440px) 1056px', // CSS 528 × 2
+		'(min-width: 1200px) 816px',  // CSS 408 × 2
+		'(min-width: 1024px) 756px',  // CSS 378 × 2
+		'(min-width: 768px) 636px',   // CSS 318 × 2
+		'644px',                     // CSS 322 × 2
+	));
+}
+
+/**
+ * Product media: ntronica-1890 + srcset, sizes = CSS slot × 2 per breakpoint.
+ *
+ * @param int    $attachment_id Attachment ID.
+ * @param array  $attr          Img attributes (class, alt, loading, …).
+ * @param string $context       `gallery`, `figure`, or `card`.
+ * @return string
+ */
+function ntronica_product_image($attachment_id, $attr = array(), $context = 'gallery')
+{
+	$attachment_id = (int) $attachment_id;
+	if ($attachment_id <= 0) {
+		return '';
+	}
+
+	if (! isset($attr['sizes'])) {
+		$attr['sizes'] = ntronica_product_image_sizes($context);
+	}
+
+	return wp_get_attachment_image($attachment_id, 'ntronica-1890', false, $attr);
+}

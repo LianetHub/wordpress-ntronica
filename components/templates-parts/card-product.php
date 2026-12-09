@@ -67,12 +67,11 @@ $ntronica_has_image = '' !== $ntronica_card['image'];
 <?php endif; ?>
 	<div class="product-card__media" <?php echo $ntronica_has_image ? '' : ' aria-hidden="true"'; ?>>
 		<?php if ($ntronica_card['image_id']) : ?>
-			<?php echo wp_get_attachment_image((int) $ntronica_card['image_id'], 'full', false, array(
+			<?php echo ntronica_product_image((int) $ntronica_card['image_id'], array(
 				'class' => 'product-card__img',
 				'alt' => $ntronica_image_alt,
 				'loading' => 'lazy',
-				'sizes' => 'auto, (min-width: 1440px) 25vw, (min-width: 768px) 50vw, 100vw',
-			)); ?>
+			), 'card'); ?>
 		<?php elseif ($ntronica_has_image) : ?>
 			<img
 				class="product-card__img"

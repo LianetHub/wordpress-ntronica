@@ -114,7 +114,7 @@ $ntronica_inline_tags = array('strong' => array(), 'em' => array(), 'sub' => arr
 							<div class="product-content__plot<?php echo $ntronica_image_frame ? ' product-content__plot--' . esc_attr($ntronica_image_frame) : ''; ?>">
 								<?php if (! empty($ntronica_figure['axis_y'])) : ?><span class="product-content__axis-y text-block"><?php echo esc_html($ntronica_figure['axis_y']); ?></span><?php endif; ?>
 								<a class="product__image-link" href="<?php echo esc_url($ntronica_image_url); ?>" data-fancybox="product-images">
-									<?php echo wp_get_attachment_image($ntronica_image_id, 'full', false, array('class' => 'product__micrograph', 'alt' => $ntronica_figure['alt'] ?? '', 'loading' => 'lazy', 'sizes' => 'auto, (min-width: 2560px) 945px, (min-width: 768px) 50vw, 100vw')); ?>
+									<?php echo ntronica_product_image($ntronica_image_id, array('class' => 'product__micrograph', 'alt' => $ntronica_figure['alt'] ?? '', 'loading' => 'lazy'), 'figure'); ?>
 								</a>
 								<?php if (! empty($ntronica_figure['axis_x'])) : ?><span class="product-content__axis-x text-block"><?php echo esc_html($ntronica_figure['axis_x']); ?></span><?php endif; ?>
 							</div>

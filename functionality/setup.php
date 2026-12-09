@@ -31,8 +31,44 @@ add_action(
 				'primary' => 'Primary',
 			)
 		);
+
+		// Product srcset candidates = CSS gallery slot × 2 (see ntronica_product_image_sizes).
+		// Main 430→322×2, 768→318×2, 1024→378×2, 1200→408×2, 1440→528×2, 1665→672×2, 2560→945×2.
+		add_image_size('ntronica-644', 644, 644, false);
+		add_image_size('ntronica-636', 636, 636, false);
+		add_image_size('ntronica-756', 756, 756, false);
+		add_image_size('ntronica-816', 816, 816, false);
+		add_image_size('ntronica-1056', 1056, 1056, false);
+		add_image_size('ntronica-1344', 1344, 1344, false);
+		add_image_size('ntronica-1890', 1890, 1890, false);
 	}
 );
+
+/**
+ * Cap srcset at ntronica-1890 (945 CSS × 2).
+ *
+ * sizes already encodes 2× slots. Without this cap, DPR=2 asks for ~3780px
+ * and the browser jumps to the full upload.
+ *
+ * @return int
+ */
+function ntronica_max_srcset_image_width()
+{
+	return 1890;
+}
+add_filter('max_srcset_image_width', 'ntronica_max_srcset_image_width');
+
+/**
+ * Target quality for JPEG / WebP derivatives (~≤300KB at 1890).
+ *
+ * @return int
+ */
+function ntronica_image_quality()
+{
+	return 78;
+}
+add_filter('jpeg_quality', 'ntronica_image_quality');
+add_filter('wp_editor_set_quality', 'ntronica_image_quality');
 
 /**
  * Default news categories for the posts page sections.

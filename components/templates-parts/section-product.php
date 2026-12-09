@@ -67,11 +67,10 @@ $ntronica_gallery_count = count($ntronica_gallery);
 								<?php if ($ntronica_slide_url) : ?>
 									<div class="swiper-slide" data-caption="<?php echo esc_attr($ntronica_slide_alt); ?>">
 										<a class="product__image-link" href="<?php echo esc_url($ntronica_slide_url); ?>" data-fancybox="product-images" data-caption="<?php echo esc_attr($ntronica_slide_alt); ?>">
-											<?php echo wp_get_attachment_image($ntronica_slide['image_id'], 'full', false, array(
+											<?php echo ntronica_product_image($ntronica_slide['image_id'], array(
 												'class' => 'product-gallery__img',
 												'alt' => $ntronica_slide_alt,
 												'loading' => 0 === $ntronica_slide_index ? 'eager' : 'lazy',
-												'sizes' => '(min-width: 2560px) 945px, (min-width: 1200px) calc((100vw - 384px) / 2), (min-width: 1024px) calc((100vw - 268px) / 2), (min-width: 768px) calc((100vw - 132px) / 2), calc(100vw - 108px)',
 											)); ?>
 										</a>
 									</div>

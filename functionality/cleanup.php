@@ -124,10 +124,10 @@ add_action( 'after_setup_theme', 'ntronica_remove_image_sizes', 999 );
 
 /**
  * Remove unused intermediate image sizes.
+ *
+ * Keep 1536x1536 / 2048x2048 — needed as srcset candidates for 2× product gallery slots.
  */
 function ntronica_remove_image_sizes() {
 	remove_image_size( 'medium_large' );
-	remove_image_size( '1536x1536' );
-	remove_image_size( '2048x2048' );
 }
 

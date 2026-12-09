@@ -925,6 +925,11 @@
 
 	&__slider {
 		overflow: hidden;
+
+		@media (min-width: $md2) {
+			padding-top: calc(var(--spec-heading-size) / 2);
+			margin-top: calc(var(--spec-heading-size) / -2);
+		}
 	}
 
 	&__col-title,

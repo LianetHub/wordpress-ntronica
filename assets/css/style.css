@@ -9050,6 +9050,11 @@ body.has-cookie-notice .site-body {
     margin-bottom: 2.75rem;
   }
 
+  .product-specs__slider {
+    padding-top: calc(var(--spec-heading-size) / 2);
+    margin-top: calc(var(--spec-heading-size) / -2);
+  }
+
   .product-specs__nav {
     padding-top: 1.1875rem;
   }

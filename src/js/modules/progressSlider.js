@@ -93,6 +93,7 @@ export function initProgressSlider(el) {
 	schedulePreload(el, backgrounds);
 
 	const updateBackground = (swiper) => {
+		indexEl?.classList.toggle("is-first", swiper.realIndex === 0);
 		const image = swiper.slides[swiper.activeIndex]?.dataset.background;
 		requestedBackground = image;
 

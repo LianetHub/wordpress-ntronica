@@ -1510,7 +1510,14 @@ body.lang-ru .info .info__list {
   width: 100%;
   -ms-flex-negative: 0;
       flex-shrink: 0;
+  font-family: "Nanotronica_Title", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.progress-slider__index.is-first {
   font-family: "Nanotronica_Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.progress-slider__index {
   font-weight: 400;
   color: #ffffff;
   font-size: 3.375rem;

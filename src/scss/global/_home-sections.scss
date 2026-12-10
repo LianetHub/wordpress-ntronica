@@ -916,7 +916,12 @@
 		text-align: center;
 		width: 100%;
 		flex-shrink: 0;
-		font-family: $font-text;
+		font-family: $font-title;
+
+		// progress-slider__index.is-first
+		&.is-first {
+			font-family: $font-text;
+		}
 		font-weight: 400;
 		color: $color-white;
 		font-size: rem(54);

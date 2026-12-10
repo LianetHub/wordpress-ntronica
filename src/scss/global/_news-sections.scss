@@ -65,7 +65,7 @@
 	overflow: hidden;
 
 	// Column-fill needs three natural-height rows for variable-length cards.
-	&.swiper-initialized > .swiper-wrapper {
+	&.swiper-initialized>.swiper-wrapper {
 		display: grid;
 		grid-template-rows: repeat(3, auto);
 		grid-auto-flow: column;
@@ -449,19 +449,27 @@
 	&__hero {
 		background-color: $color-muted;
 		color: $color-white;
-		padding-top: rem(16);
+		padding-top: rem(26);
 		padding-bottom: rem(30);
 
 		@media (min-width: $md6) {
 			padding-top: rem(66);
+			padding-bottom: rem(25);
 		}
 
 		@media (min-width: $md5) {
-			padding-top: rem(70);
+			padding-top: rem(84);
+			padding-bottom: rem(50);
 		}
 
 		@media (min-width: $md3) {
 			padding-top: rem(104);
+			padding-bottom: rem(64);
+		}
+
+		@media (min-width: $md2) {
+			padding-top: rem(105);
+			padding-bottom: rem(65);
 		}
 
 		@media (min-width: $md1) {
@@ -472,7 +480,7 @@
 
 	// news-article__crumbs
 	&__crumbs {
-		margin-bottom: rem(16);
+		margin-bottom: rem(28);
 		font-family: $font-robert;
 		font-weight: 500;
 		font-size: rem(15);
@@ -508,6 +516,23 @@
 	// news-article__title
 	&__title {
 		color: $color-black;
+		line-height: math.div(24, 20);
+
+		@media (min-width: $md6) {
+			line-height: math.div(30, 26);
+		}
+
+		@media (min-width: $md3) {
+			line-height: math.div(37, 32);
+		}
+
+		@media (min-width: $md2) {
+			line-height: math.div(42, 36);
+		}
+
+		@media (min-width: $md1) {
+			line-height: 1.2;
+		}
 	}
 
 	// news-article__date
@@ -515,9 +540,18 @@
 		display: block;
 		font-weight: 700;
 		margin-top: rem(30);
+		min-height: rem(20);
+
+		@media (min-width: $md6) {
+			min-height: 0;
+		}
 
 		@media (min-width: $md3) {
 			margin-top: rem(40);
+		}
+
+		@media (min-width: $md2) {
+			margin-top: rem(50);
 		}
 
 		@media (min-width: $md1) {
@@ -529,8 +563,23 @@
 	&__lead {
 		margin-top: rem(30);
 
+		@media (min-width: $md5) {
+			margin-top: rem(36);
+		}
+
+		@media (min-width: $md3) {
+			margin-top: rem(40);
+			line-height: math.div(21, 17);
+		}
+
+		@media (min-width: $md2) {
+			margin-top: rem(50);
+			line-height: math.div(24, 20);
+		}
+
 		@media (min-width: $md1) {
 			margin-top: rem(70);
+			line-height: math.div(29, 27);
 		}
 	}
 
@@ -543,8 +592,17 @@
 			padding-bottom: rem(70);
 		}
 
+		@media (min-width: $md5) {
+			padding-top: rem(36);
+		}
+
 		@media (min-width: $md3) {
+			padding-top: rem(40);
+		}
+
+		@media (min-width: $md2) {
 			padding-top: rem(50);
+			padding-bottom: rem(53);
 		}
 
 		@media (min-width: $md1) {
@@ -559,6 +617,19 @@
 		@media (min-width: $md6) {
 			--gutter-y: 0;
 			align-items: stretch;
+		}
+	}
+
+	// news-article__copy / news-article__share-col
+	// display:contents promotes these children to .row items on mobile.
+	&__copy,
+	&__share-col {
+		width: 100%;
+		margin-top: var(--gutter-y);
+		padding-inline: calc(var(--gutter-x) * 0.5);
+
+		@media (min-width: $md6) {
+			padding-inline: 0;
 		}
 	}
 
@@ -585,17 +656,23 @@
 	// news-article__share-col
 	&__share-col {
 		order: 3;
+		display: flex;
+		align-items: flex-start;
 
 		@media (min-width: $md6) {
 			margin-top: auto;
-			padding-top: rem(25);
+			padding-top: rem(50);
+		}
+
+		@media (min-width: $md3) {
+			padding-top: rem(75);
 		}
 	}
 
 	// news-article__content
 	&__content {
 		p+p {
-			margin-top: 1em;
+			margin-top: 0;
 		}
 	}
 
@@ -610,9 +687,13 @@
 
 	// news-article__figure
 	&__figure {
-		aspect-ratio: 466 / 287;
+		aspect-ratio: 672 / 407;
 		overflow: hidden;
 		background-color: $color-placeholder;
+
+		@media (min-width: $md6) {
+			aspect-ratio: 466 / 287;
+		}
 	}
 
 	// news-article__img
@@ -626,19 +707,50 @@
 
 	// news-article__nav
 	&__nav {
+		--article-nav-height: #{rem(13)};
 		margin-top: rem(15);
+		height: var(--article-nav-height);
 
 		@media (min-width: $md6) {
 			margin-left: auto;
+			margin-top: rem(10);
+		}
+
+		@media (min-width: $md3) {
+			margin-top: rem(15);
+		}
+
+		@media (min-width: $md2) {
+			--article-nav-height: #{rem(15)};
 		}
 
 		@media (min-width: $md1) {
+			--article-nav-height: #{rem(18)};
 			margin-top: rem(25);
+		}
+
+		.slider-nav__fraction {
+			line-height: var(--article-nav-height);
+		}
+
+		.swiper-button-prev,
+		.swiper-button-next {
+			width: auto;
+			height: var(--article-nav-height);
 		}
 	}
 
 	// news-article__share
 	&__share {
 		text-align: left;
+		line-height: rem(13);
+
+		@media (min-width: $md2) {
+			line-height: rem(15);
+		}
+
+		@media (min-width: $md1) {
+			line-height: rem(18);
+		}
 	}
 }

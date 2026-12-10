@@ -105,6 +105,15 @@
 		padding-top: rem(14);
 		padding-bottom: rem(30);
 
+		// News articles have in-flow breadcrumbs in the mobile hero.
+		.single-post & {
+			display: none;
+
+			@media (min-width: $md6) {
+				display: block;
+			}
+		}
+
 		@media (max-width:$md6) {
 			padding-top: rem(21);
 		}

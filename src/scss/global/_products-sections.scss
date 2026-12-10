@@ -702,7 +702,7 @@
 	}
 }
 
-@media (min-width: $md2) and (max-width: 2559.97px) {
+@media (min-width: $md2) and (max-width: $md1) {
 	.product__summary-footer {
 		margin-bottom: rem(42);
 	}
@@ -1554,7 +1554,7 @@
 		border-bottom: 0;
 	}
 
-	@media (max-width: 767.97px) {
+	@media (max-width: $md6) {
 		> :not(:first-child) thead {
 			display: none;
 		}
@@ -1698,7 +1698,7 @@
 	}
 }
 
-@media (max-width: 1023.97px) {
+@media (max-width: $md5) {
 
 	.product__hero>*,
 	.product__overview>* {
@@ -1714,7 +1714,7 @@
 	}
 }
 
-@media (min-width: $md6) and (max-width: 1023.97px) {
+@media (min-width: $md6) and (max-width: $md5) {
 	.product {
 		padding-top: rem(80);
 

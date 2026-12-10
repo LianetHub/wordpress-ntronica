@@ -53,6 +53,11 @@
 		padding-top: rem(26);
 		padding-bottom: rem(26);
 
+		@media (min-width: $md5) {
+			padding-top: rem(38);
+			padding-bottom: rem(38);
+		}
+
 
 
 		@media (min-width: $md3) {
@@ -125,11 +130,7 @@
 		}
 
 		@media (min-width: $md6) {
-			top: rem(4);
-		}
-
-		@media (min-width: $md4) {
-			top: rem(12);
+			top: 0;
 		}
 
 		@media (min-width: $md3) {
@@ -190,11 +191,8 @@
 			padding-bottom: rem(40);
 		}
 
-		@media (min-width: $md5) {
-			padding-right: rem(24);
-		}
-
 		@media (min-width: $md3) {
+			padding-right: rem(24);
 			padding-bottom: rem(54);
 		}
 
@@ -215,6 +213,10 @@
 		font-size: rem(18);
 		line-height: math.div(20, 18);
 		color: $color-white;
+
+		@media (min-width: $md6) {
+			line-height: math.div(12, 18);
+		}
 
 		@media (min-width: $md3) {
 			font-size: rem(24);

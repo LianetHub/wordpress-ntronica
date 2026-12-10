@@ -18,7 +18,7 @@ $ntronica_about_img = IMG_PATH . '/about/';
 				<a class="page-hero__nav-link" href="#goal"><?php echo esc_html(ntronica_ui_text('Our goal')); ?></a>
 				<a class="page-hero__nav-link" href="#about-us"><?php echo esc_html(ntronica_ui_text('About us')); ?></a>
 			</nav>
-			<a class="page-hero__lang" href="#">ru</a>
+			<?php get_template_part('components/templates-parts/lang-switcher'); ?>
 		</div>
 
 		<p class="page-hero__tagline"><?php echo esc_html(ntronica_ui_text('We develop innovative equipment to enable the full cycle of microelectronics production and complex r&d activities')); ?></p>

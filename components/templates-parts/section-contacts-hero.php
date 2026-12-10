@@ -25,7 +25,7 @@ $ntronica_contacts_img = IMG_PATH . '/contacts/';
 				<a class="section-contacts-hero__nav-link" href="#our-representative"><?php echo esc_html(ntronica_ui_text('Our representative')); ?></a>
 				<a class="section-contacts-hero__nav-link" href="#contacts"><?php echo esc_html(ntronica_ui_text('Contact us')); ?></a>
 			</nav>
-			<a class="section-contacts-hero__lang" href="#">ru</a>
+			<?php get_template_part('components/templates-parts/lang-switcher'); ?>
 		</div>
 
 		<p class="section-contacts-hero__tagline"><?php echo esc_html(ntronica_ui_text('We develop innovative equipment to enable the full cycle of microelectronics production and complex r&d activities')); ?></p>

@@ -108,6 +108,7 @@
 		}
 	}
 
+	// cookie-notice__close
 	&__close {
 		position: absolute;
 		top: rem(4);
@@ -124,10 +125,10 @@
 		}
 
 		@media (min-width: $md6) {
-			top: 0;
+			top: rem(4);
 		}
 
-		@media (min-width: $md5) {
+		@media (min-width: $md4) {
 			top: rem(12);
 		}
 
@@ -185,7 +186,12 @@
 
 		@media (min-width: $md6) {
 			--gutter-y: #{rem(17)};
+			padding-right: 0;
 			padding-bottom: rem(40);
+		}
+
+		@media (min-width: $md5) {
+			padding-right: rem(24);
 		}
 
 		@media (min-width: $md3) {

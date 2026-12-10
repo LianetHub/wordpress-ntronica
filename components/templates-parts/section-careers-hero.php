@@ -25,7 +25,7 @@ $ntronica_careers_img = IMG_PATH . '/careers/';
 				<a class="page-hero__nav-link" href="#careers"><?php echo esc_html(ntronica_ui_text('Immediate vacancies')); ?></a>
 				<a class="page-hero__nav-link" href="#contacts"><?php echo esc_html(ntronica_ui_text('Contact us')); ?></a>
 			</nav>
-			<a class="page-hero__lang" href="#">ru</a>
+			<?php get_template_part('components/templates-parts/lang-switcher'); ?>
 		</div>
 
 		<p class="page-hero__tagline page-hero__tagline--dark"><?php echo esc_html(ntronica_ui_text('We develop innovative equipment to enable the full cycle of microelectronics production and complex r&d activities')); ?></p>

@@ -82,7 +82,7 @@ $ntronica_categories = array(
 			</button>
 
 			<div class="row cookie-notice__manage-head">
-				<div class="col-12 col-md-8 col-lg-6 col-xxl-4">
+				<div class="col-12 col-md-6 col-xxl-4">
 					<h2 class="cookie-notice__title" id="cookie-notice-title"><?php echo esc_html__('Manage cookie preferences', 'ntronica'); ?></h2>
 					<p class="text-block-alternate cookie-notice__lead">
 						<?php echo esc_html__('Configure cookie settings and confirm to save your settings. You can change consent at any time on our cookie consent page', 'ntronica'); ?>

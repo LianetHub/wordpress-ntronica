@@ -6268,11 +6268,12 @@ body.has-cookie-notice .site-body {
   }
 
   .cookie-notice__close {
-    top: 0;
+    top: 0.25rem;
   }
 
   .cookie-notice__manage-head {
     --gutter-y: 1.0625rem;
+    padding-right: 0;
     padding-bottom: 2.5rem;
   }
 
@@ -6948,8 +6949,8 @@ body.has-cookie-notice .site-body {
     --sidebar-width: 3.25rem;
   }
 
-  .cookie-notice__close {
-    top: 0.75rem;
+  .cookie-notice__manage-head {
+    padding-right: 1.5rem;
   }
 
   .cookie-notice__lead {
@@ -7470,6 +7471,10 @@ body.has-cookie-notice .site-body {
   .cookie-notice__text {
     text-box-trim: trim-end;
     text-box-edge: cap alphabetic;
+  }
+
+  .cookie-notice__close {
+    top: 0.75rem;
   }
 }
 

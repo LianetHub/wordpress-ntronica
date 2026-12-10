@@ -6,6 +6,11 @@
  * @package ntronica
  */
 
+// Temporarily hide cross-language navigation; keep both language versions available.
+if (! apply_filters('ntronica_show_language_switcher', false)) {
+	return;
+}
+
 $ntronica_languages = apply_filters('wpml_active_languages', null, 'skip_missing=0');
 
 if (empty($ntronica_languages)) {

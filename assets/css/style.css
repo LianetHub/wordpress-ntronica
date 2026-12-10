@@ -228,6 +228,10 @@ body:has(.sidebar--language-ru) .cookie-notice {
   line-height: var(--text-block-line-height);
 }
 
+.text-block--vacancies-empty {
+  line-height: 1.1333333333;
+}
+
 .text-lead {
   font-family: "CoFo_Robert", Georgia, "Times New Roman", serif;
   font-weight: 500;
@@ -1267,6 +1271,18 @@ body:has(.sidebar--language-ru) .cookie-notice {
   color: #ffffff;
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
+}
+
+.vacancies.is-empty {
+  padding-bottom: 2.5rem;
+}
+
+.vacancies.is-empty .vacancies__title {
+  margin-bottom: 1.25rem;
+}
+
+.vacancies__empty {
+  --gutter-y: 1.25rem;
 }
 
 .vacancies__title {
@@ -4984,6 +5000,10 @@ body.has-cookie-notice .site-body {
     line-height: 0.9230769231;
   }
 
+  .title--vacancies-empty {
+    line-height: 0.7692307692;
+  }
+
   .title-md,
   .utility__content h2 {
     font-size: 1.625rem;
@@ -5399,6 +5419,10 @@ body.has-cookie-notice .site-body {
     font-size: 1.125rem;
     margin-top: 0.75rem;
     line-height: 1.1111111111;
+  }
+
+  .vacancies.is-empty .vacancies__title {
+    margin-bottom: 0.9375rem;
   }
 
   .vacancies__title {
@@ -7459,6 +7483,10 @@ body.has-cookie-notice .site-body {
     line-height: 0.78125;
   }
 
+  .title--vacancies-empty {
+    line-height: 0.78125;
+  }
+
   .title-md,
   .utility__content h2 {
     font-size: 2rem;
@@ -7475,6 +7503,10 @@ body.has-cookie-notice .site-body {
   .link-more {
     --text-block-line-height: 1.1666666667;
     font-size: 1.125rem;
+  }
+
+  .text-block--vacancies-empty {
+    line-height: var(--text-block-line-height);
   }
 
   .text-lead {
@@ -7865,6 +7897,10 @@ body.has-cookie-notice .site-body {
   .vacancies {
     padding-top: 3.125rem;
     padding-bottom: 3.125rem;
+  }
+
+  .vacancies.is-empty .vacancies__title {
+    margin-bottom: 1.5rem;
   }
 
   .vacancies__title {
@@ -8654,6 +8690,10 @@ body.has-cookie-notice .site-body {
     line-height: 0.6666666667;
   }
 
+  .title--vacancies-empty {
+    line-height: 0.6666666667;
+  }
+
   .title-md,
   .utility__content h2 {
     font-size: 2.25rem;
@@ -8821,6 +8861,15 @@ body.has-cookie-notice .site-body {
   .vacancies {
     padding-top: 3.125rem;
     padding-bottom: 3.125rem;
+  }
+
+  .vacancies.is-empty {
+    padding-bottom: 4.375rem;
+  }
+
+  .vacancies.is-empty .vacancies__title {
+    min-height: 1.5625rem;
+    margin-bottom: 1.875rem;
   }
 
   .vacancies__title {
@@ -9782,6 +9831,10 @@ body.has-cookie-notice .site-body {
     line-height: 0.6956521739;
   }
 
+  .title--vacancies-empty {
+    line-height: 0.6956521739;
+  }
+
   .title-md,
   .utility__content h2 {
     font-size: 2.875rem;
@@ -9987,6 +10040,14 @@ body.has-cookie-notice .site-body {
   .vacancies {
     padding-top: 5rem;
     padding-bottom: 4.875rem;
+  }
+
+  .vacancies.is-empty {
+    padding-bottom: 5rem;
+  }
+
+  .vacancies.is-empty .vacancies__title {
+    margin-bottom: 2.5rem;
   }
 
   .vacancies__title {

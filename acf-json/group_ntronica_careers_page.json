@@ -102,7 +102,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Our team brings together exceptional developers, engineers, technologists, and constructors \u2014 all inspired by the technological challenges we tackle. There is also a great deal of analytical and creative work in what we do, so we've gathered designers, marketers, and analysts who are genuinely excited by the chip making process.",
+            "default_value": "Our team brings together exceptional developers, engineers, technologists, and constructors — all inspired by the technological challenges we tackle. There is also a great deal of analytical and creative work in what we do, so we've gathered designers, marketers, and analysts who are genuinely excited by the chip making process.",
             "maxlength": "",
             "rows": 5,
             "placeholder": "",
@@ -122,31 +122,11 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "We welcome people from all backgrounds. What matters most is sharing our passion for progress and our aspirations for the future of the industry. And we believe the best ideas emerge when curious minds come together \u2014 so we support continuous learning, encourage bold thinking, and grow as one team.\n\nReady to make an impact? Check out our open roles and join the team.",
+            "default_value": "We welcome people from all backgrounds. What matters most is sharing our passion for progress and our aspirations for the future of the industry. And we believe the best ideas emerge when curious minds come together — so we support continuous learning, encourage bold thinking, and grow as one team.\n\nReady to make an impact? Check out our open roles and join the team.",
             "maxlength": "",
             "rows": 8,
             "placeholder": "",
             "new_lines": ""
-        },
-        {
-            "key": "field_ntronica_careers_vacancies_title",
-            "label": "Vacancies Section Title",
-            "name": "careers_vacancies_title",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Section #careers heading.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "Open positions",
-            "maxlength": 256,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
         }
     ],
     "location": [

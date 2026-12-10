@@ -6,19 +6,23 @@
  * @package ntronica
  */
 
-$ntronica_title = get_field('careers_vacancies_title');
+$ntronica_title = get_field('vacancies_title', 'option');
 $ntronica_title = is_string($ntronica_title) && '' !== $ntronica_title ? $ntronica_title : '';
 
 $ntronica_query = new WP_Query(array(
 	'post_type'      => 'vacancy',
+	'post_status'    => 'publish',
 	'posts_per_page' => -1,
+	'no_found_rows'  => true,
 	'orderby'        => 'date',
 	'order'          => 'DESC',
 ));
+$ntronica_empty = ! $ntronica_query->have_posts();
+
 ?>
-<section class="vacancies" id="careers">
+<section class="vacancies<?php echo $ntronica_empty ? ' is-empty' : ''; ?>" id="careers">
 	<div class="container">
-		<h2 class="title vacancies__title">
+		<h2 class="title<?php echo $ntronica_empty ? ' title--vacancies-empty' : ''; ?> vacancies__title">
 			<?php echo esc_html($ntronica_title); ?>
 		</h2>
 
@@ -33,6 +37,19 @@ $ntronica_query = new WP_Query(array(
 					</a>
 				</div>
 			<?php endwhile; ?>
+		</div>
+		<?php else : ?>
+		<div class="row vacancies__empty">
+			<?php foreach (array('vacancies_empty_text', 'vacancies_empty_invitation') as $ntronica_field) :
+				$ntronica_text = get_field($ntronica_field, 'option');
+				if (! is_string($ntronica_text) || '' === trim($ntronica_text)) {
+					continue;
+				}
+				?>
+				<div class="col-12 col-md-6">
+					<p class="text-block text-block--vacancies-empty"><?php echo nl2br(esc_html($ntronica_text)); ?></p>
+				</div>
+			<?php endforeach; ?>
 		</div>
 		<?php endif; ?>
 

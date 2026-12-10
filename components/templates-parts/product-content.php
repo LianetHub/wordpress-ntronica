@@ -114,7 +114,16 @@ $ntronica_inline_tags = array('strong' => array(), 'em' => array(), 'sub' => arr
 							<div class="product-content__plot<?php echo $ntronica_image_frame ? ' product-content__plot--' . esc_attr($ntronica_image_frame) : ''; ?>">
 								<?php if (! empty($ntronica_figure['axis_y'])) : ?><span class="product-content__axis-y text-block"><?php echo esc_html($ntronica_figure['axis_y']); ?></span><?php endif; ?>
 								<a class="product__image-link" href="<?php echo esc_url($ntronica_image_url); ?>" data-fancybox="product-images">
-									<?php echo ntronica_product_image($ntronica_image_id, array('class' => 'product__micrograph', 'alt' => $ntronica_figure['alt'] ?? '', 'loading' => 'lazy'), 'figure'); ?>
+									<?php echo ntronica_product_image($ntronica_image_id, array(
+										'class' => 'product__micrograph',
+										'alt' => $ntronica_figure['alt'] ?? '',
+										'loading' => 'lazy',
+										'sizes' => ntronica_product_image_sizes('figure', array(
+											'columns' => $ntronica_image_columns,
+											'half' => $ntronica_half,
+											'tablet_full' => $ntronica_half && 'full' === $ntronica_tablet_position,
+										)),
+									), 'figure'); ?>
 								</a>
 								<?php if (! empty($ntronica_figure['axis_x'])) : ?><span class="product-content__axis-x text-block"><?php echo esc_html($ntronica_figure['axis_x']); ?></span><?php endif; ?>
 							</div>

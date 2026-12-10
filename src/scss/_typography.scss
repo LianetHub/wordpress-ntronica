@@ -27,6 +27,25 @@
 		font-size: rem(46);
 		line-height: math.div(32, 46);
 	}
+
+	// title--vacancies-empty
+	&--vacancies-empty {
+		@media (min-width: $md6) {
+			line-height: math.div(20, 26);
+		}
+
+		@media (min-width: $md3) {
+			line-height: math.div(25, 32);
+		}
+
+		@media (min-width: $md2) {
+			line-height: math.div(24, 36);
+		}
+
+		@media (min-width: $md1) {
+			line-height: math.div(32, 46);
+		}
+	}
 }
 
 .title-md {
@@ -102,6 +121,15 @@
 	@media (min-width: $md1) {
 		--text-block-line-height: #{math.div(32, 26)};
 		font-size: rem(26);
+	}
+
+	// text-block--vacancies-empty
+	&--vacancies-empty {
+		line-height: math.div(17, 15);
+
+		@media (min-width: $md3) {
+			line-height: var(--text-block-line-height);
+		}
 	}
 }
 

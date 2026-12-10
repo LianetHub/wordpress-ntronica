@@ -17,6 +17,7 @@
 
 /acf-json/*
 !/acf-json/group_ntronica_process_slider.json
+!/acf-json/group_ntronica_careers_page.json
 /acf-export.json
 /split_acf.py
 
@@ -26,3 +27,5 @@ debug.log
 .cursor
 .cursorrules
 AGENTS.md
+
+!/acf-json/group_ntronica_vacancies_settings.json

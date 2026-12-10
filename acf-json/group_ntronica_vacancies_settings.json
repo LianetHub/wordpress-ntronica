@@ -1,0 +1,77 @@
+{
+    "key": "group_ntronica_vacancies_settings",
+    "title": "Vacancies",
+    "fields": [
+        {
+            "key": "field_ntronica_vacancies_title",
+            "label": "Section Title",
+            "name": "vacancies_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Section #careers heading.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 256,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_vacancies_empty_text",
+            "label": "No Vacancies — Message",
+            "name": "vacancies_empty_text",
+            "type": "textarea",
+            "instructions": "Shown in the left column only when this language has no published vacancies.",
+            "required": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 5,
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_ntronica_vacancies_empty_invitation",
+            "label": "No Vacancies — Invitation",
+            "name": "vacancies_empty_invitation",
+            "type": "textarea",
+            "instructions": "Shown in the right column only when this language has no published vacancies.",
+            "required": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 5,
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-site-settings"
+            }
+        ]
+    ],
+    "menu_order": 20,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "acfml_field_group_mode": "translation"
+}

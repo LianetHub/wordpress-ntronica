@@ -660,46 +660,60 @@ function ntronica_slider_nav_button($direction, $aria_label, $font_arrow = false
 }
 
 /**
- * Product image `sizes` from design breakpoints (Main), not vw.
+ * Fluid product image slots with the requested minimum 2× quality margin.
+ * Mirrors _base.scss containers and grid.scss gutters, including widths
+ * between design frames. Gallery stays full-width below $md5 (1023.98px).
+ * Browser DPR can request a larger candidate, up to the available original.
  *
- * Each value = CSS slot × 2 (quality margin). CSS slots come from
- * `$content-width-*` in src/scss/_variables.scss minus row gutter 24px.
- *
- * Gallery col-md-6 slots: 322 / 318 / 378 / 408 / 528 / 672 / 945
- * → sizes:                 644 / 636 / 756 / 816 / 1056 / 1344 / 1890
- *
- * @param string $context `gallery`|`figure` (col-6) or `card` (col-3).
+ * @param string $context `gallery`, `figure`, or `card`.
+ * @param array  $layout  Figure columns, half-width section, tablet_full flag.
  * @return string
  */
-function ntronica_product_image_sizes($context = 'gallery')
+function ntronica_product_image_sizes($context = 'gallery', $layout = array())
 {
 	if ('card' === $context) {
-		// col-md-3 CSS slots × 2.
+		// Category cards: col-12 / col-md-6 / col-xl-3, 24px gutter.
 		return implode(', ', array(
-			'(min-width: 2560px) 922px', // CSS 461 × 2
-			'(min-width: 1665px) 648px', // CSS 324 × 2
-			'(min-width: 1440px) 504px', // CSS 252 × 2
-			'(min-width: 1200px) 384px', // CSS 192 × 2
-			'(min-width: 1024px) 354px', // CSS 177 × 2
-			'(min-width: 768px) 294px',  // CSS 147 × 2
-			'298px',                    // CSS 149 × 2
+			'(min-width: 2559.98px) 921px',
+			'(min-width: 1199.98px) calc(50vw - 216px)',
+			'(min-width: 1023.98px) calc(100vw - 268px)',
+			'(min-width: 767.98px) calc(100vw - 132px)',
+			'calc(200vw - 216px)',
 		));
 	}
 
-	// gallery / figure col-md-6: CSS slot × 2.
+	if ('figure' === $context) {
+		$columns = (int) ($layout['columns'] ?? 1);
+		$columns = in_array($columns, array(1, 2, 3, 4), true) ? $columns : 1;
+		$desktop = $columns * (! empty($layout['half']) ? 2 : 1);
+		$tablet = ! empty($layout['tablet_full']) ? $columns : $desktop;
+		$mobile = 4 === $columns ? 2 : 1;
+
+		$number = static function ($value) {
+			return rtrim(rtrim(number_format($value, 6, '.', ''), '0'), '.');
+		};
+		$fluid = static function ($padding, $count) use ($number) {
+			return 'calc(' . $number(200 / $count) . 'vw - ' . $number((2 * $padding + 48 * ($count - 1)) / $count) . 'px)';
+		};
+		return implode(', ', array(
+			'(min-width: 2559.98px) ' . $number(2 * (1914 - 24 * ($desktop - 1)) / $desktop) . 'px',
+			'(min-width: 1199.98px) ' . $fluid(360, $desktop),
+			'(min-width: 1023.98px) ' . $fluid(244, $desktop),
+			'(min-width: 767.98px) ' . $fluid(108, $tablet),
+			$fluid(108, $mobile),
+		));
+	}
+
 	return implode(', ', array(
-		'(min-width: 2560px) 1890px', // CSS 945 × 2
-		'(min-width: 1665px) 1344px', // CSS 672 × 2
-		'(min-width: 1440px) 1056px', // CSS 528 × 2
-		'(min-width: 1200px) 816px',  // CSS 408 × 2
-		'(min-width: 1024px) 756px',  // CSS 378 × 2
-		'(min-width: 768px) 636px',   // CSS 318 × 2
-		'644px',                     // CSS 322 × 2
+		'(min-width: 2559.98px) 1890px',
+		'(min-width: 1199.98px) calc(100vw - 384px)',
+		'(min-width: 1023.98px) calc(100vw - 268px)',
+		'calc(200vw - 216px)',
 	));
 }
 
 /**
- * Product media: ntronica-1890 + srcset, sizes = CSS slot × 2 per breakpoint.
+ * Product media: original fallback and responsive candidates, sizes = slot × 2.
  *
  * @param int    $attachment_id Attachment ID.
  * @param array  $attr          Img attributes (class, alt, loading, …).
@@ -717,5 +731,7 @@ function ntronica_product_image($attachment_id, $attr = array(), $context = 'gal
 		$attr['sizes'] = ntronica_product_image_sizes($context);
 	}
 
-	return wp_get_attachment_image($attachment_id, 'ntronica-1890', false, $attr);
+	// Full keeps the original in srcset even when it exceeds WordPress's
+	// intermediate-size limit. Never upscale or recompress an existing upload.
+	return wp_get_attachment_image($attachment_id, 'full', false, $attr);
 }

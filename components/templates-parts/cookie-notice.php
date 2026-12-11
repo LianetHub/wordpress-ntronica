@@ -53,8 +53,13 @@ $ntronica_categories = array(
 			<div class="row cookie-notice__default">
 				<div class="col-12 col-xl-4 cookie-notice__intro">
 					<p class="text-block-alternate cookie-notice__text">
-						<strong><?php echo esc_html__('This site uses cookies to improve service.', 'ntronica'); ?></strong>
-						<?php echo esc_html__('Click to agree, personalize your experience and make your future visit even better', 'ntronica'); ?>
+						<strong><?php echo esc_html__('This site uses cookies to improve service', 'ntronica'); ?></strong>
+						<?php if ('en' === ntronica_current_language()) : ?>
+							<?php echo esc_html__('Click to agree, personalize your experience', 'ntronica'); ?><br>
+							<?php echo esc_html__('and make your future visit even better', 'ntronica'); ?>
+						<?php else : ?>
+							<?php echo esc_html__('Click to agree, personalize your experience and make your future visit even better', 'ntronica'); ?>
+						<?php endif; ?>
 					</p>
 				</div>
 				<div class="col-12 col-md-6 col-xl-4">
@@ -85,7 +90,7 @@ $ntronica_categories = array(
 				<div class="col-12 col-md-6 col-xxl-4">
 					<h2 class="cookie-notice__title" id="cookie-notice-title"><?php echo esc_html__('Manage cookie preferences', 'ntronica'); ?></h2>
 					<p class="text-block-alternate cookie-notice__lead">
-						<?php echo esc_html__('Configure cookie settings and confirm to save your settings. You can change consent at any time on our cookie consent page', 'ntronica'); ?>
+						<?php echo esc_html__('Configure cookie settings and confirm to save your settings. You can withdraw or change your consent at any time on our cookie consent page', 'ntronica'); ?>
 					</p>
 				</div>
 			</div>

@@ -10,8 +10,10 @@ import { ShareArticle } from "./modules/shareArticle.js";
 import { SiteMenu } from "./modules/siteMenu.js";
 import { Slider } from "./modules/sliders.js";
 import { initProductSpecPairs } from "./modules/productSpecs.js";
+import { ProductTagline } from "./modules/productTagline.js";
 
 const components = {
+	".product__tagline": ProductTagline,
 	".tech-microchips": Microchips,
 	".sidebar": SiteMenu,
 	".page-hero": PageHero,

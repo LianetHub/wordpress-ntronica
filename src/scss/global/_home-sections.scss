@@ -507,9 +507,6 @@
 		gap: 0;
 		overflow-wrap: anywhere;
 
-		body.lang-ru & {
-			--marker-col: calc(4em + var(--marker-size));
-		}
 		--font-ascent: 0.912em;
 		--font-descent: 0.192em;
 		--font-cap: 0.704em;

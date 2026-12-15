@@ -45,7 +45,7 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 					<?php $ntronica_paragraph = is_array($ntronica_row) ? ($ntronica_row['paragraph'] ?? '') : ''; ?>
 					<?php if ('' !== $ntronica_paragraph) : ?>
 						<div class="col-12 col-md-6">
-							<p class="text-block"><?php echo esc_html($ntronica_paragraph); ?></p>
+							<p class="text-block"><?php echo nl2br(esc_html($ntronica_paragraph)); ?></p>
 						</div>
 					<?php endif; ?>
 				<?php endforeach; ?>

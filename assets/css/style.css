@@ -1741,7 +1741,6 @@ body:has(.sidebar--language-ru) .cookie-notice {
 
 .product {
   --rule-width: 1px;
-  padding-top: 4.5rem;
 }
 
 .product__hero {
@@ -2579,7 +2578,7 @@ body:has(.sidebar--language-ru) .cookie-notice {
 }
 
 .product-category {
-  padding-block: 4.5rem 3.5rem;
+  padding-bottom: 3.5rem;
 }
 
 .product-category__title {
@@ -4182,6 +4181,14 @@ body.lang-ru .page-hero--home .page-hero__tagline {
   padding-bottom: 1.875rem;
 }
 
+:where(.single-product, .tax-product_category) .sticky-navbar[data-variant=breadcrumbs] {
+  position: relative;
+}
+
+:where(.single-product, .tax-product_category) .sticky-navbar[data-variant=breadcrumbs]:where(.is-wrapped) {
+  padding-bottom: 2.75rem;
+}
+
 .single-post .sticky-navbar[data-variant=breadcrumbs] {
   display: none;
 }
@@ -5628,6 +5635,10 @@ body.has-cookie-notice .site-body {
     --gutter-y: 0.75rem;
   }
 
+  .product {
+    padding-top: 4.5rem;
+  }
+
   .product__hero {
     --gutter-y: 0rem;
     -webkit-box-align: last baseline;
@@ -6230,6 +6241,11 @@ body.has-cookie-notice .site-body {
   .sticky-navbar[data-variant=nav] {
     display: block;
     padding-block: 0.9375rem;
+  }
+
+  :where(.single-product, .tax-product_category) .sticky-navbar[data-variant=breadcrumbs] {
+    position: absolute;
+    padding-bottom: 1.875rem;
   }
 
   .single-post .sticky-navbar[data-variant=breadcrumbs] {

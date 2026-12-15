@@ -150,7 +150,9 @@
 	--rule-width: 1px;
 
 
-	padding-top: rem(72);
+	@media (min-width: $md6) {
+		padding-top: rem(72);
+	}
 
 	@media (min-width: $md5) {
 		padding-top: rem(80);

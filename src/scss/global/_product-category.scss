@@ -2,7 +2,7 @@
 @use "../mixins" as *;
 
 .product-category {
-	padding-block: rem(72) rem(56);
+	padding-bottom: rem(56);
 
 	@media (min-width: $md6) {
 		padding-block: rem(72) rem(72);

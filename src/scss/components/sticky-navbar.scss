@@ -105,6 +105,20 @@
 		padding-top: rem(14);
 		padding-bottom: rem(30);
 
+		// Let each breadcrumb line push the product heading down on phones.
+		:where(.single-product, .tax-product_category) & {
+			position: relative;
+
+			&:where(.is-wrapped) {
+				padding-bottom: rem(44);
+			}
+
+			@media (min-width: $md6) {
+				position: absolute;
+				padding-bottom: rem(30);
+			}
+		}
+
 		// News articles have in-flow breadcrumbs in the mobile hero.
 		.single-post & {
 			display: none;

@@ -202,8 +202,18 @@ export class SiteMenu {
 		this.isBreadcrumbs =
 			this.navbar.getAttribute("data-variant") === "breadcrumbs";
 
-		// Utility pages: absolute header — CSS-only offset, no sticky / measure
-		if (this.isBreadcrumbs) return;
+		if (this.isBreadcrumbs) {
+			if (!document.body.matches(".single-product, .tax-product_category")) return;
+
+			const crumbs = this.navbar.querySelector(".sticky-navbar__breadcrumbs");
+			if (!crumbs) return;
+
+			new ResizeObserver(([entry]) => {
+				const lineHeight = parseFloat(getComputedStyle(crumbs).lineHeight);
+				this.navbar.classList.toggle("is-wrapped", entry.contentRect.height > lineHeight * 1.5);
+			}).observe(crumbs);
+			return;
+		}
 
 		this.syncScrollOffset = this.syncScrollOffset.bind(this);
 

@@ -25,21 +25,21 @@ get_template_part(
 	'components/templates-parts/section',
 	'page-hero',
 	array(
-		'title'   => ntronica_ui_text('News'),
+		'title'   => __('News', 'ntronica'),
 		'image'   => IMG_PATH . '/news/hero.webp',
-		'tagline' => ntronica_ui_text('We develop innovative equipment to enable the full cycle of microelectronics production and complex r&d activities'),
+		'tagline' => __('We develop innovative equipment to enable the full cycle of microelectronics production and complex r&d activities', 'ntronica'),
 		'nav'     => array(
 			array(
 				'href'  => '#events',
-				'label' => ntronica_ui_text('Events & news'),
+				'label' => __('Events & news', 'ntronica'),
 			),
 			array(
 				'href'  => '#press',
-				'label' => ntronica_ui_text('Press releases'),
+				'label' => __('Press releases', 'ntronica'),
 			),
 			array(
 				'href'  => '#media',
-				'label' => ntronica_ui_text('Media publications'),
+				'label' => __('Media publications', 'ntronica'),
 			),
 		),
 	)
@@ -51,7 +51,7 @@ get_template_part(
 	'news-feed',
 	array(
 		'id'    => 'events',
-		'title' => ntronica_ui_text('Events & news'),
+		'title' => __('Events & news', 'ntronica'),
 		'lead'  => $ntronica_news_lead,
 		'items' => $ntronica_news_items,
 	)
@@ -63,7 +63,7 @@ get_template_part(
 	'news-feed',
 	array(
 		'id'       => 'press',
-		'title'    => ntronica_ui_text('Press releases'),
+		'title'    => __('Press releases', 'ntronica'),
 		'lead'     => $ntronica_news_lead,
 		'modifier' => 'press',
 		'items'    => $ntronica_news_items,

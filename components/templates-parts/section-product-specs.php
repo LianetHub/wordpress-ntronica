@@ -75,7 +75,7 @@ if ($ntronica_category) {
 <?php if (! empty($ntronica_spec_rows)) : ?>
 	<section class="product-specs">
 		<div class="container">
-			<h2 class="title product-specs__title"><?php echo esc_html(ntronica_ui_text('Machine Characteristics')); ?></h2>
+			<h2 class="title product-specs__title"><?php echo esc_html__('Machine Characteristics', 'ntronica'); ?></h2>
 
 			<?php if (1 === count($ntronica_spec_columns)) : ?>
 				<div class="row product-specs__pairs">
@@ -85,8 +85,8 @@ if ($ntronica_category) {
 							<table class="product-content__table text-block<?php echo count($ntronica_spec_chunk) < $ntronica_spec_group_size ? ' product-specs__table--short' : ''; ?>">
 								<thead>
 									<tr>
-										<th scope="col"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></th>
-										<th scope="col"><span><?php echo esc_html(ntronica_ui_text('Value')); ?></span></th>
+										<th scope="col"><span><?php echo esc_html__('Parameter', 'ntronica'); ?></span></th>
+										<th scope="col"><span><?php echo esc_html__('Value', 'ntronica'); ?></span></th>
 									</tr>
 								</thead>
 								<tbody><?php foreach ($ntronica_spec_chunk as $ntronica_row) : ?><tr>
@@ -100,7 +100,7 @@ if ($ntronica_category) {
 			<?php else : ?>
 				<div class="row product-specs__layout">
 					<div class="col-5 col-md-4 col-xxl-3 product-specs__labels">
-						<p class="product-specs__col-title"><span><?php echo esc_html(ntronica_ui_text('Parameter')); ?></span></p>
+						<p class="product-specs__col-title"><span><?php echo esc_html__('Parameter', 'ntronica'); ?></span></p>
 
 						<?php foreach ($ntronica_spec_rows as $ntronica_row) : ?>
 							<p data-spec-key="<?php echo esc_attr(sanitize_title($ntronica_row['label'])); ?>" class="text-block product-specs__cell product-specs__label<?php echo ! empty($ntronica_row['tall']) ? ' product-specs__cell--tall' : ''; ?>">
@@ -128,8 +128,8 @@ if ($ntronica_category) {
 
 							<?php if (count($ntronica_spec_columns) > 1) : ?>
 								<div class="product-specs__nav">
-									<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous machine')); ?>
-									<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next machine')); ?>
+									<?php ntronica_slider_nav_button('prev', __('Previous machine', 'ntronica')); ?>
+									<?php ntronica_slider_nav_button('next', __('Next machine', 'ntronica')); ?>
 								</div>
 							<?php endif; ?>
 						</div>

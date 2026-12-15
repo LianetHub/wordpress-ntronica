@@ -84,9 +84,9 @@ $ntronica_gallery_count = count($ntronica_gallery);
 								</p>
 								<?php if ($ntronica_gallery_count > 1) : ?>
 								<div class="slider-nav product-gallery__nav">
-									<?php ntronica_slider_nav_button('prev', 'Previous view', true); ?>
+									<?php ntronica_slider_nav_button('prev', __('Previous view', 'ntronica'), true); ?>
 									<p class="text-block slider-nav__fraction" aria-live="polite">01/<?php echo esc_html(sprintf('%02d', $ntronica_gallery_count)); ?></p>
-									<?php ntronica_slider_nav_button('next', 'Next view', true); ?>
+									<?php ntronica_slider_nav_button('next', __('Next view', 'ntronica'), true); ?>
 								</div>
 								<?php endif; ?>
 							</div>
@@ -111,7 +111,7 @@ $ntronica_gallery_count = count($ntronica_gallery);
 							</dl>
 						<?php endif; ?>
 
-						<a class="btn-box product__contact" href="<?php echo esc_url(ntronica_page_url('contacts')); ?>"><?php echo esc_html(ntronica_ui_text('CONTACT US')); ?></a>
+						<a class="btn-box product__contact" href="<?php echo esc_url(ntronica_page_url('contacts')); ?>"><?php echo esc_html__('CONTACT US', 'ntronica'); ?></a>
 					</div>
 				</div>
 			</div>

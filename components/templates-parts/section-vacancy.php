@@ -8,26 +8,26 @@
 
 $ntronica_facts = array(
 	array(
-		'label' => ntronica_ui_text('TEAM'),
+		'label' => __('TEAM', 'ntronica'),
 		'value' => get_field('vacancy_team'),
 	),
 	array(
-		'label' => ntronica_ui_text('WORK EXPERIENCE'),
+		'label' => __('WORK EXPERIENCE', 'ntronica'),
 		'value' => get_field('vacancy_experience'),
 	),
 	array(
-		'label' => ntronica_ui_text('EDUCATION BACKGROUND'),
+		'label' => __('EDUCATION BACKGROUND', 'ntronica'),
 		'value' => get_field('vacancy_education'),
 	),
 );
 
 $ntronica_lists = array(
 	array(
-		'title' => ntronica_ui_text('Responsibilities'),
+		'title' => __('Responsibilities', 'ntronica'),
 		'items' => get_field('vacancy_responsibilities'),
 	),
 	array(
-		'title' => ntronica_ui_text('Requirements'),
+		'title' => __('Requirements', 'ntronica'),
 		'items' => get_field('vacancy_requirements'),
 	),
 );

@@ -13,18 +13,17 @@ if (! in_array($current_language, ['en', 'ru'], true)) {
 }
 
 $ntronica_sidebar_items = ntronica_acf_get_nav_tree();
-$ntronica_sidebar_is_ru = 'ru' === $current_language;
 
 if (empty($ntronica_sidebar_items)) {
 	$ntronica_sidebar_items = ntronica_get_nav_tree();
 }
 ?>
-<aside class="sidebar is-collapsed sidebar--language-<?php echo esc_attr($current_language); ?>" aria-label="<?php echo esc_attr($ntronica_sidebar_is_ru ? 'Основная навигация' : 'Primary'); ?>">
+<aside class="sidebar is-collapsed sidebar--language-<?php echo esc_attr($current_language); ?>" aria-label="<?php echo esc_attr__('Primary', 'ntronica'); ?>">
 	<div class="sidebar__lang">
 		<?php get_template_part('components/templates-parts/lang-switcher'); ?>
 	</div>
 	<button class="sidebar__close" type="button">
-		<span class="screen-reader-text"><?php echo esc_html($ntronica_sidebar_is_ru ? 'Закрыть меню' : 'Close menu'); ?></span>
+		<span class="screen-reader-text"><?php echo esc_html__('Close menu', 'ntronica'); ?></span>
 		<?php ntronica_icon('close', '', '0 0 19 19'); ?>
 	</button>
 	<nav class="sidebar__nav" id="sidebar-nav">
@@ -71,7 +70,7 @@ if (empty($ntronica_sidebar_items)) {
 		class="sidebar__logo"
 		aria-expanded="false"
 		aria-controls="sidebar-nav">
-		<span class="screen-reader-text"><?php echo esc_html($ntronica_sidebar_is_ru ? 'Меню' : 'Menu'); ?></span>
+		<span class="screen-reader-text"><?php echo esc_html__('Menu', 'ntronica'); ?></span>
 		<?php
 		$ntronica_logo_markup = ntronica_acf_get_logo($current_language);
 		if ('' !== $ntronica_logo_markup) {

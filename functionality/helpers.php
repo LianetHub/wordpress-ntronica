@@ -30,12 +30,16 @@ function ntronica_get_reading_time($post_id = null, $wpm = 200, $seconds_per_ima
 /**
  * Print reading time string.
  *
- * @param int|null $post_id Post ID.
- * @param string   $before  Prefix.
- * @param string   $after   Suffix.
+ * @param int|null    $post_id Post ID.
+ * @param string      $before  Prefix.
+ * @param string|null $after   Suffix; null uses the translated default.
  */
-function ntronica_the_reading_time($post_id = null, $before = '', $after = ' мин. читать')
+function ntronica_the_reading_time($post_id = null, $before = '', $after = null)
 {
+	if (null === $after) {
+		$after = __(' min. read', 'ntronica');
+	}
+
 	printf(
 		'%s%d%s',
 		$before,
@@ -152,7 +156,7 @@ function ntronica_get_news_article_url()
 function ntronica_get_mock_news_article()
 {
 	$ntronica_image = IMG_PATH . '/news/article.webp';
-	$ntronica_alt   = ntronica_ui_text('Technicians in cleanroom suits in a semiconductor facility');
+	$ntronica_alt   = __('Technicians in cleanroom suits in a semiconductor facility', 'ntronica');
 
 	return array(
 		'title'      => 'Lorem ipsum dolor sit',
@@ -160,8 +164,8 @@ function ntronica_get_mock_news_article()
 		'datetime'   => '2023-01-25',
 		'lead'       => 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.',
 		'paragraphs' => array(
-			ntronica_ui_text('It may require more than one hundred tools to produce a single modern chip. Our goal is to cover at least half of those tools — whether you are performing research & development or running mass production. We are currently present across multiple stages of chip production, such as etching and deposition, epitaxy, thermal operations, and Chemical Mechanical Planarization (CMP).'),
-			ntronica_ui_text('It may require more than one hundred tools to produce a single modern chip. Our goal is to cover at least half of those tools — whether you are performing research & development or running mass production.'),
+			__('It may require more than one hundred tools to produce a single modern chip. Our goal is to cover at least half of those tools — whether you are performing research & development or running mass production. We are currently present across multiple stages of chip production, such as etching and deposition, epitaxy, thermal operations, and Chemical Mechanical Planarization (CMP).', 'ntronica'),
+			__('It may require more than one hundred tools to produce a single modern chip. Our goal is to cover at least half of those tools — whether you are performing research & development or running mass production.', 'ntronica'),
 		),
 		'gallery'    => array(
 			array(
@@ -191,7 +195,7 @@ function ntronica_get_news_article_crumbs()
 
 	return array(
 		array(
-			'label' => ntronica_ui_text('News'),
+			'label' => __('News', 'ntronica'),
 			'url'   => ntronica_get_news_url(),
 		),
 		array(
@@ -213,7 +217,7 @@ function ntronica_get_vacancy_crumbs($post_id = null)
 
 	return array(
 		array(
-			'label' => ntronica_ui_text('Careers'),
+			'label' => __('Careers', 'ntronica'),
 			'url'   => ntronica_page_url('careers'),
 		),
 		array(
@@ -234,7 +238,7 @@ function ntronica_get_product_category_crumbs($category, $link_current = false)
 {
 	$crumbs = array(
 		array(
-			'label' => ntronica_ui_text('Products'),
+			'label' => __('Products', 'ntronica'),
 			'url'   => ntronica_page_url('products'),
 		),
 	);
@@ -332,146 +336,146 @@ function ntronica_get_nav_tree()
 	$ntronica_tree = array(
 		array(
 			'slug'     => 'front_page',
-			'label'    => ntronica_ui_text('Front Page'),
+			'label'    => __('Front Page', 'ntronica'),
 			'url'      => home_url('/'),
 			'children' => array(
 				array(
 					'href'  => '#hero',
-					'label' => ntronica_ui_text('Hero'),
+					'label' => __('Hero', 'ntronica'),
 				),
 				array(
 					'href'  => '#overview',
-					'label' => ntronica_ui_text('Company overview'),
+					'label' => __('Company overview', 'ntronica'),
 				),
 				array(
 					'href'  => '#products',
-					'label' => ntronica_ui_text('Products'),
+					'label' => __('Products', 'ntronica'),
 				),
 				array(
 					'href'  => '#processes',
-					'label' => ntronica_ui_text('Technological processes'),
+					'label' => __('Technological processes', 'ntronica'),
 				),
 				array(
 					'href'  => '#info',
-					'label' => ntronica_ui_text('Company information'),
+					'label' => __('Company information', 'ntronica'),
 				),
 				array(
 					'href'  => '#contacts',
-					'label' => ntronica_ui_text('Contact us'),
+					'label' => __('Contact us', 'ntronica'),
 				),
 			),
 		),
 		array(
 			'slug'     => 'about',
-			'label'    => ntronica_ui_text('About'),
+			'label'    => __('About', 'ntronica'),
 			'url'      => ntronica_page_url('about'),
 			'children' => array(
 				array(
 					'href'  => '#overview',
-					'label' => ntronica_ui_text('Company overview'),
+					'label' => __('Company overview', 'ntronica'),
 				),
 				array(
 					'href'  => '#goal',
-					'label' => ntronica_ui_text('Our goal'),
+					'label' => __('Our goal', 'ntronica'),
 				),
 				array(
 					'href'  => '#about-us',
-					'label' => ntronica_ui_text('About us'),
+					'label' => __('About us', 'ntronica'),
 				),
 			),
 		),
 		array(
 			'slug'     => 'technology',
-			'label'    => ntronica_ui_text('Technology'),
+			'label'    => __('Technology', 'ntronica'),
 			'url'      => ntronica_page_url('technology'),
 			'children' => array(
 				array(
 					'href'  => '#microchips',
-					'label' => ntronica_ui_text('All about microchips'),
+					'label' => __('All about microchips', 'ntronica'),
 				),
 				array(
 					'href'  => '#processes',
-					'label' => ntronica_ui_text('Chip making processes'),
+					'label' => __('Chip making processes', 'ntronica'),
 				),
 				array(
 					'href'  => '#media',
-					'label' => ntronica_ui_text('Media publications'),
+					'label' => __('Media publications', 'ntronica'),
 				),
 			),
 		),
 		array(
 			'slug'     => 'products',
-			'label'    => ntronica_ui_text('Products'),
+			'label'    => __('Products', 'ntronica'),
 			'url'      => ntronica_page_url('products'),
 			'children' => array(
 				array(
 					'href'  => '#thin-films',
-					'label' => ntronica_ui_text('Thin films equipment'),
+					'label' => __('Thin films equipment', 'ntronica'),
 				),
 				array(
 					'href'  => '#wet-process',
-					'label' => ntronica_ui_text('Wet process equipment'),
+					'label' => __('Wet process equipment', 'ntronica'),
 				),
 				array(
 					'href'  => '#process-control',
-					'label' => ntronica_ui_text('Process control'),
+					'label' => __('Process control', 'ntronica'),
 				),
 			),
 		),
 		array(
 			'slug'     => 'news',
-			'label'    => ntronica_ui_text('News'),
+			'label'    => __('News', 'ntronica'),
 			'url'      => ntronica_get_news_url(),
 			'children' => array(
 				array(
 					'href'  => '#events',
-					'label' => ntronica_ui_text('Events & news'),
+					'label' => __('Events & news', 'ntronica'),
 				),
 				array(
 					'href'  => '#press',
-					'label' => ntronica_ui_text('Press releases'),
+					'label' => __('Press releases', 'ntronica'),
 				),
 				array(
 					'href'  => '#media',
-					'label' => ntronica_ui_text('Mass media publications'),
+					'label' => __('Mass media publications', 'ntronica'),
 				),
 			),
 		),
 		array(
 			'slug'     => 'careers',
-			'label'    => ntronica_ui_text('Careers'),
+			'label'    => __('Careers', 'ntronica'),
 			'url'      => ntronica_page_url('careers'),
 			'children' => array(
 				array(
 					'href'  => '#team',
-					'label' => ntronica_ui_text('Our team'),
+					'label' => __('Our team', 'ntronica'),
 				),
 				array(
 					'href'  => '#careers',
-					'label' => ntronica_ui_text('Open positions'),
+					'label' => __('Open positions', 'ntronica'),
 				),
 				array(
 					'href'  => '#contacts',
-					'label' => ntronica_ui_text('Contact us'),
+					'label' => __('Contact us', 'ntronica'),
 				),
 			),
 		),
 		array(
 			'slug'     => 'contacts',
-			'label'    => ntronica_ui_text('Contacts'),
+			'label'    => __('Contacts', 'ntronica'),
 			'url'      => ntronica_page_url('contacts'),
 			'children' => array(
 				array(
 					'href'  => '#about',
-					'label' => ntronica_ui_text('Company information'),
+					'label' => __('Company information', 'ntronica'),
 				),
 				array(
 					'href'  => '#our-representative',
-					'label' => ntronica_ui_text('Our representative'),
+					'label' => __('Our representative', 'ntronica'),
 				),
 				array(
 					'href'  => '#contacts',
-					'label' => ntronica_ui_text('Contact us'),
+					'label' => __('Contact us', 'ntronica'),
 				),
 			),
 		),
@@ -638,7 +642,7 @@ function ntronica_get_category_lead_by_id($term_id, $fallback = '')
  * Print a Swiper prev/next button with sprite or typographic arrows.
  *
  * @param string $direction  `prev` or `next`.
- * @param string $aria_label Accessible label.
+ * @param string $aria_label Accessible label (already translated).
  * @param bool   $font_arrow Use the gallery's Nanotronica arrow glyph.
  */
 function ntronica_slider_nav_button($direction, $aria_label, $font_arrow = false)
@@ -648,7 +652,7 @@ function ntronica_slider_nav_button($direction, $aria_label, $font_arrow = false
 	<button
 		type="button"
 		class="swiper-button-<?php echo esc_attr($direction); ?>"
-		aria-label="<?php echo esc_attr(ntronica_ui_text($aria_label)); ?>">
+		aria-label="<?php echo esc_attr($aria_label); ?>">
 		<?php if ($font_arrow) : ?>
 			<span class="slider-nav__arrow" aria-hidden="true"><?php echo 'prev' === $direction ? '←' : '→'; ?></span>
 		<?php else : ?>

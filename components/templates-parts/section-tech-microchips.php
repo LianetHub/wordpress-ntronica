@@ -49,7 +49,7 @@ $ntronica_topics = is_array($ntronica_topics) ? $ntronica_topics : array();
 		</div>
 
 		<?php if ($ntronica_has_microchips_extra) : ?>
-			<button class="link-more tech-microchips__more" type="button" data-default-text="<?php echo esc_attr(ntronica_ui_text('Show more')); ?>" data-expanded-text="<?php echo esc_attr(ntronica_ui_text('Show less')); ?>" data-title="<?php echo esc_attr(ntronica_ui_text('Show more')); ?>" aria-expanded="false" aria-controls="microchips-extra" hidden><span><?php echo esc_html(ntronica_ui_text('Show more')); ?></span></button>
+			<button class="link-more tech-microchips__more" type="button" data-default-text="<?php echo esc_attr__('Show more', 'ntronica'); ?>" data-expanded-text="<?php echo esc_attr__('Show less', 'ntronica'); ?>" data-title="<?php echo esc_attr__('Show more', 'ntronica'); ?>" aria-expanded="false" aria-controls="microchips-extra" hidden><span><?php echo esc_html__('Show more', 'ntronica'); ?></span></button>
 		<?php endif; ?>
 
 		<div class="row tech-microchips__cards" id="microchip-topics">

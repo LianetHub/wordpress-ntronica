@@ -25,7 +25,7 @@ $ntronica_items = is_array($ntronica_media['items']) ? $ntronica_media['items'] 
 ?>
 <section class="media-publications" id="media">
 	<div class="container">
-		<h2 class="title media-publications__title"><?php echo esc_html(ntronica_ui_text('Media publications')); ?></h2>
+		<h2 class="title media-publications__title"><?php echo esc_html__('Media publications', 'ntronica'); ?></h2>
 
 		<?php if ($ntronica_items) : ?>
 			<div class="swiper media-publications-slider">
@@ -45,9 +45,9 @@ $ntronica_items = is_array($ntronica_media['items']) ? $ntronica_media['items'] 
 				</div>
 
 				<div class="slider-nav media-publications__nav">
-					<?php ntronica_slider_nav_button('prev', 'Previous media publications'); ?>
+					<?php ntronica_slider_nav_button('prev', __('Previous media publications', 'ntronica')); ?>
 					<p class="text-block slider-nav__fraction" aria-live="polite"></p>
-					<?php ntronica_slider_nav_button('next', 'Next media publications'); ?>
+					<?php ntronica_slider_nav_button('next', __('Next media publications', 'ntronica')); ?>
 				</div>
 			</div>
 		<?php endif; ?>

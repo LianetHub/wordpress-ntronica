@@ -15,11 +15,15 @@ add_filter('body_class', function ($classes) {
 	return $classes;
 });
 
-function ntronica_ui_text($english)
+/**
+ * Canonical English → Russian UI catalog shared by the WPML seed and the gettext fallback.
+ *
+ * Keys are source strings in English (WPML default language), values are Russian translations.
+ *
+ * @return array<string, string>
+ */
+function ntronica_ui_translations()
 {
-	if ('ru' !== ntronica_current_language()) {
-		return $english;
-	}
 	static $translations = array(
 		'Move up' => 'Переместить вверх',
 		'Move down' => 'Переместить вниз',
@@ -171,13 +175,55 @@ function ntronica_ui_text($english)
 		'Necessary Cookies' => 'Необходимые cookies',
 		'Cookie notice' => 'Уведомление о файлах cookie',
 		'These cookies are necessary for the website to function and cannot be switched off. They are set in response to your actions, like preferences or logging in. You can block or alert them in your browser, but parts of the site may not work. They do not store personal data.' => 'Эти файлы cookie необходимы для работы сайта и не отключаются в его настройках. Они устанавливаются в ответ на ваши действия, например выбор настроек или вход в систему. Вы можете заблокировать их в браузере, но тогда некоторые функции сайта могут не работать. Они не хранят персональные данные.',
+		'Mail' => 'Почта',
+		'Tel' => 'Тел.',
+		'Add' => 'Адрес',
+		'Web' => 'Сайт',
+		'Primary' => 'Основная навигация',
+		'Close menu' => 'Закрыть меню',
+		'Menu' => 'Меню',
+		'Joint Stock Company<br>«Nanotronica»' => 'Акционерное Общество<br>«Нанотроника»',
+		'JSC «Nanotronica»' => 'АО «Нанотроника»',
+		'Joint Stock Company «Nanotronica»' => 'Акционерное Общество «Нанотроника»',
+		'Private<br>Limited Company' => 'Private<br>Limited Company',
+		'Pvt Ltd' => 'Pvt Ltd',
+		'Private Limited' => 'Private Limited',
+		'Click to agree, personalize your experience' => 'Примите или настройте работу с cookies',
+		'and make your future visit even better' => 'и сделайте следующий визит ещё лучше',
+		' min. read' => ' мин. читать',
 	);
+	return $translations;
+}
+
+/**
+ * Fallback translation helper for UI strings outside WPML's gettext pipeline.
+ *
+ * Prefer esc_html__()/esc_html_e()/esc_attr__()/esc_attr_e() with the 'ntronica'
+ * text domain. This helper is kept for dynamic labels and shared catalogs.
+ *
+ * @param string $english Source text in English.
+ * @return string Translated text for the current language.
+ */
+function ntronica_ui_text($english)
+{
+	if ('ru' !== ntronica_current_language()) {
+		return $english;
+	}
+
+	$translations = ntronica_ui_translations();
+
 	return $translations[$english] ?? $english;
 }
 
 // Keep WPML translations when present; supply Russian UI copy otherwise.
 add_filter('gettext_ntronica', function ($translation, $text) {
-	return $translation === $text ? ntronica_ui_text($text) : $translation;
+	if ($translation !== $text || 'ru' !== ntronica_current_language()) {
+		return $translation;
+	}
+
+	$translations = ntronica_ui_translations();
+
+	return $translations[$text] ?? $translation;
 }, 10, 2);
 
 /** Labels used by JS components, from the same catalog as the PHP templates. */
@@ -185,34 +231,58 @@ function ntronica_frontend_translations()
 {
 	$labels = array(
 		'form' => array(
-			'nameError' => 'Enter your name', 'emailError' => 'Enter a valid e-mail',
-			'phoneError' => 'Enter a valid phone number', 'addFile' => 'ADD FILE',
-			'replaceFile' => 'REPLACE FILE', 'removeFile' => 'Remove item', 'sending' => 'SENDING...',
+			'nameError' => __('Enter your name', 'ntronica'),
+			'emailError' => __('Enter a valid e-mail', 'ntronica'),
+			'phoneError' => __('Enter a valid phone number', 'ntronica'),
+			'addFile' => __('ADD FILE', 'ntronica'),
+			'replaceFile' => __('REPLACE FILE', 'ntronica'),
+			'removeFile' => __('Remove item', 'ntronica'),
+			'sending' => __('SENDING...', 'ntronica'),
 		),
 		'swiper' => array(
-			'prevSlideMessage' => 'Previous slide', 'nextSlideMessage' => 'Next slide',
-			'firstSlideMessage' => 'This is the first slide', 'lastSlideMessage' => 'This is the last slide',
-			'paginationBulletMessage' => 'Go to slide {{index}}',
+			'prevSlideMessage' => __('Previous slide', 'ntronica'),
+			'nextSlideMessage' => __('Next slide', 'ntronica'),
+			'firstSlideMessage' => __('This is the first slide', 'ntronica'),
+			'lastSlideMessage' => __('This is the last slide', 'ntronica'),
+			'paginationBulletMessage' => __('Go to slide {{index}}', 'ntronica'),
 		),
 		'fancybox' => array(
-			'PANUP' => 'Move up', 'PANDOWN' => 'Move down', 'PANLEFT' => 'Move left', 'PANRIGHT' => 'Move right',
-			'ZOOMIN' => 'Zoom in', 'ZOOMOUT' => 'Zoom out', 'TOGGLEZOOM' => 'Toggle zoom level',
-			'TOGGLE1TO1' => 'Toggle zoom level', 'ITERATEZOOM' => 'Toggle zoom level',
-			'ROTATECCW' => 'Rotate counterclockwise', 'ROTATECW' => 'Rotate clockwise',
-			'FLIPX' => 'Flip horizontally', 'FLIPY' => 'Flip vertically',
-			'FITX' => 'Fit horizontally', 'FITY' => 'Fit vertically', 'RESET' => 'Reset',
-			'TOGGLEFS' => 'Toggle fullscreen', 'GOTO' => 'Go to slide #%d',
-			'CLOSE' => 'Close', 'NEXT' => 'Next', 'PREV' => 'Previous',
-			'MODAL' => 'You can close this modal content with the ESC key',
-			'ERROR' => 'Something Went Wrong, Please Try Again Later', 'IMAGE_ERROR' => 'Image Not Found',
-			'ELEMENT_NOT_FOUND' => 'HTML Element Not Found', 'AJAX_NOT_FOUND' => 'Error Loading AJAX : Not Found',
-			'AJAX_FORBIDDEN' => 'Error Loading AJAX : Forbidden', 'IFRAME_ERROR' => 'Error Loading Page',
-			'TOGGLE_ZOOM' => 'Toggle zoom level', 'TOGGLE_THUMBS' => 'Toggle thumbnails',
-			'TOGGLE_SLIDESHOW' => 'Toggle slideshow', 'TOGGLE_FULLSCREEN' => 'Toggle full-screen mode',
-			'DOWNLOAD' => 'Download',
+			'PANUP' => __('Move up', 'ntronica'),
+			'PANDOWN' => __('Move down', 'ntronica'),
+			'PANLEFT' => __('Move left', 'ntronica'),
+			'PANRIGHT' => __('Move right', 'ntronica'),
+			'ZOOMIN' => __('Zoom in', 'ntronica'),
+			'ZOOMOUT' => __('Zoom out', 'ntronica'),
+			'TOGGLEZOOM' => __('Toggle zoom level', 'ntronica'),
+			'TOGGLE1TO1' => __('Toggle zoom level', 'ntronica'),
+			'ITERATEZOOM' => __('Toggle zoom level', 'ntronica'),
+			'ROTATECCW' => __('Rotate counterclockwise', 'ntronica'),
+			'ROTATECW' => __('Rotate clockwise', 'ntronica'),
+			'FLIPX' => __('Flip horizontally', 'ntronica'),
+			'FLIPY' => __('Flip vertically', 'ntronica'),
+			'FITX' => __('Fit horizontally', 'ntronica'),
+			'FITY' => __('Fit vertically', 'ntronica'),
+			'RESET' => __('Reset', 'ntronica'),
+			'TOGGLEFS' => __('Toggle fullscreen', 'ntronica'),
+			'GOTO' => __('Go to slide #%d', 'ntronica'),
+			'CLOSE' => __('Close', 'ntronica'),
+			'NEXT' => __('Next', 'ntronica'),
+			'PREV' => __('Previous', 'ntronica'),
+			'MODAL' => __('You can close this modal content with the ESC key', 'ntronica'),
+			'ERROR' => __('Something Went Wrong, Please Try Again Later', 'ntronica'),
+			'IMAGE_ERROR' => __('Image Not Found', 'ntronica'),
+			'ELEMENT_NOT_FOUND' => __('HTML Element Not Found', 'ntronica'),
+			'AJAX_NOT_FOUND' => __('Error Loading AJAX : Not Found', 'ntronica'),
+			'AJAX_FORBIDDEN' => __('Error Loading AJAX : Forbidden', 'ntronica'),
+			'IFRAME_ERROR' => __('Error Loading Page', 'ntronica'),
+			'TOGGLE_ZOOM' => __('Toggle zoom level', 'ntronica'),
+			'TOGGLE_THUMBS' => __('Toggle thumbnails', 'ntronica'),
+			'TOGGLE_SLIDESHOW' => __('Toggle slideshow', 'ntronica'),
+			'TOGGLE_FULLSCREEN' => __('Toggle full-screen mode', 'ntronica'),
+			'DOWNLOAD' => __('Download', 'ntronica'),
 		),
 	);
-	return array_map(static function ($group) { return array_map('ntronica_ui_text', $group); }, $labels);
+	return $labels;
 }
 
 /** Resolve the translated page rather than appending an English slug to /ru/. */

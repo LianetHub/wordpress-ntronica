@@ -85,9 +85,9 @@ $ntronica_use_slider = count($ntronica_items) > 4;
 
 			<?php if ($ntronica_use_slider) : ?>
 				<div class="slider-nav news-feed__nav">
-					<?php ntronica_slider_nav_button('prev', sprintf(ntronica_ui_text('Previous: %s'), $ntronica_nav_prefix)); ?>
+					<?php ntronica_slider_nav_button('prev', sprintf(__('Previous: %s', 'ntronica'), $ntronica_nav_prefix)); ?>
 					<p class="text-block slider-nav__fraction" aria-live="polite"></p>
-					<?php ntronica_slider_nav_button('next', sprintf(ntronica_ui_text('Next: %s'), $ntronica_nav_prefix)); ?>
+					<?php ntronica_slider_nav_button('next', sprintf(__('Next: %s', 'ntronica'), $ntronica_nav_prefix)); ?>
 				</div>
 			</div>
 			<?php endif; ?>

@@ -101,7 +101,7 @@ $ntronica_category_image = is_string($ntronica_category_image) ? $ntronica_categ
 			</div>
 		<?php elseif (! $ntronica_children) : ?>
 			<div class="product-category__empty">
-				<p class="text-block"><?php echo esc_html(ntronica_ui_text('No products found in this category.')); ?></p>
+				<p class="text-block"><?php echo esc_html__('No products found in this category.', 'ntronica'); ?></p>
 			</div>
 		<?php endif; ?>
 	</div>

@@ -60,13 +60,13 @@ $ntronica_bg_image = (string) ($ntronica_slider_items[0]['image'] ?? '');
 		</div>
 		<div class="progress-slider__footer row">
 			<div class="col-1 progress-slider__prev">
-				<?php ntronica_slider_nav_button('prev', ntronica_ui_text('Previous process')); ?>
+				<?php ntronica_slider_nav_button('prev', __('Previous process', 'ntronica')); ?>
 			</div>
 			<div class="col-1">
 				<div class="progress-slider__index is-first"><span class="swiper-pagination-current">1</span></div>
 			</div>
 			<div class="col-1 progress-slider__next">
-				<?php ntronica_slider_nav_button('next', ntronica_ui_text('Next process')); ?>
+				<?php ntronica_slider_nav_button('next', __('Next process', 'ntronica')); ?>
 			</div>
 		</div>
 	</div>

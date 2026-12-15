@@ -37,15 +37,15 @@ $ntronica_cin     = is_string($ntronica_cin) && '' !== $ntronica_cin ? $ntronica
 
 			<div class="col-12 col-md-6">
 				<ul class="info__list text-block">
-					<li data-label="<?php echo esc_attr(ntronica_ui_text('Mail')); ?>">
+					<li data-label="<?php echo esc_attr__('Mail', 'ntronica'); ?>">
 						<a href="mailto:<?php echo esc_attr($ntronica_email_1); ?>"><?php echo esc_html($ntronica_email_1); ?></a><br>
 						<a href="mailto:<?php echo esc_attr($ntronica_email_2); ?>"><?php echo esc_html($ntronica_email_2); ?></a>
 					</li>
-					<li data-label="<?php echo esc_attr(ntronica_ui_text('Tel')); ?>">
+					<li data-label="<?php echo esc_attr__('Tel', 'ntronica'); ?>">
 						<a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', $ntronica_phone)); ?>"><?php echo esc_html($ntronica_phone); ?></a>
 					</li>
 					<?php if ('' !== $ntronica_address) : ?>
-						<li data-label="<?php echo esc_attr(ntronica_ui_text('Add')); ?>">
+						<li data-label="<?php echo esc_attr__('Add', 'ntronica'); ?>">
 							<address><?php echo esc_html($ntronica_address); ?></address>
 						</li>
 					<?php endif; ?>

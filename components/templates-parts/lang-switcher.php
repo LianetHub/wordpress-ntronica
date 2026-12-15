@@ -29,7 +29,7 @@ foreach ($ntronica_languages as $ntronica_lang) {
 		href="<?php echo esc_url($ntronica_lang['url']); ?>"
 		hreflang="<?php echo esc_attr($ntronica_lang['language_code']); ?>"
 		lang="<?php echo esc_attr($ntronica_lang['language_code']); ?>"
-		aria-label="<?php echo esc_attr(sprintf(ntronica_ui_text('Switch to %s'), $ntronica_lang['native_name'])); ?>">
+		aria-label="<?php echo esc_attr(sprintf(__('Switch to %s', 'ntronica'), $ntronica_lang['native_name'])); ?>">
 		<?php echo esc_html(strtoupper($ntronica_lang['language_code'])); ?>
 	</a>
 <?php

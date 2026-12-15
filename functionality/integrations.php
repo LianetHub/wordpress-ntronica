@@ -16,19 +16,10 @@ add_filter('wpcf7_autop_or_not', '__return_false');
  */
 function ntronica_cf7_contact_messages()
 {
-	$form = function_exists('wpcf7_get_current_contact_form') ? wpcf7_get_current_contact_form() : null;
-	$is_ru = $form ? 0 === strpos($form->locale(), 'ru') : (function_exists('ntronica_current_language') && 'ru' === ntronica_current_language());
-	if ($is_ru) {
-		return array(
-			'your-name' => 'Введите ваше имя',
-			'email' => 'Введите правильный e-mail',
-			'phone' => 'Введите правильный телефон',
-		);
-	}
 	return array(
-		'your-name' => 'Enter your name',
-		'email'     => 'Enter a valid e-mail',
-		'phone'     => 'Enter a valid phone number',
+		'your-name' => __('Enter your name', 'ntronica'),
+		'email'     => __('Enter a valid e-mail', 'ntronica'),
+		'phone'     => __('Enter a valid phone number', 'ntronica'),
 	);
 }
 
@@ -134,11 +125,11 @@ add_filter(
 			$url      = isset($crumb[1]) ? (string) $crumb[1] : '';
 			if (0 === (int) $key && $url) {
 				$url = home_url('/');
-				$label = ntronica_ui_text('Home');
+				$label = __('Home', 'ntronica');
 			}
 			$is_last  = (int) $key === $last;
 			if (is_search() && $is_last) {
-				$label = ntronica_ui_text('Results');
+				$label = __('Results', 'ntronica');
 			}
 			$li_class = $is_last ? 'breadcrumbs__item breadcrumbs__item--last' : 'breadcrumbs__item';
 
@@ -169,7 +160,7 @@ add_filter(
 	function ($settings) {
 		$settings['separator'] = '';
 		$settings['home_link'] = home_url('/');
-		$settings['home_label'] = ntronica_ui_text('Home');
+		$settings['home_label'] = __('Home', 'ntronica');
 		return $settings;
 	}
 );
@@ -177,7 +168,7 @@ add_filter(
 add_filter(
 	'rank_math/frontend/breadcrumb/strings',
 	function ($strings) {
-		$strings['error404'] = 'ru' === ntronica_current_language() ? 'Ошибка 404' : 'Error 404';
+		$strings['error404'] = __('Error 404', 'ntronica');
 		return $strings;
 	}
 );

@@ -24,7 +24,7 @@ $ntronica_map_src = 'https://maps.google.com/maps?q=' . rawurlencode($ntronica_a
 			<iframe
 				class="contacts-representative__iframe"
 				src="<?php echo esc_url($ntronica_map_src); ?>"
-				title="<?php echo esc_attr(ntronica_ui_text('Map of N-tronica representative location')); ?>"
+				title="<?php echo esc_attr__('Map of N-tronica representative location', 'ntronica'); ?>"
 				loading="lazy"
 				referrerpolicy="no-referrer-when-downgrade"
 				allowfullscreen></iframe>

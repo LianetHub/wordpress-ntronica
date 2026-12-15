@@ -13,7 +13,7 @@ get_header();
 $ntronica_blog_id = (int) get_option('page_for_posts');
 
 // Hero fields: ACF override → page title → fallback.
-$ntronica_title   = $ntronica_blog_id ? get_the_title($ntronica_blog_id) : ntronica_ui_text('News');
+$ntronica_title   = $ntronica_blog_id ? get_the_title($ntronica_blog_id) : __('News', 'ntronica');
 $ntronica_tagline = $ntronica_blog_id ? get_the_excerpt($ntronica_blog_id) : '';
 $ntronica_image   = IMG_PATH . '/news/hero.webp';
 
@@ -144,7 +144,7 @@ get_template_part(
 		'news-feed',
 		array(
 			'id'    => 'events',
-			'title' => ntronica_ui_text('Events & news'),
+			'title' => __('Events & news', 'ntronica'),
 			'lead'  => $ntronica_events_lead,
 			'items' => $ntronica_events_items,
 		)
@@ -159,7 +159,7 @@ get_template_part(
 		'news-feed',
 		array(
 			'id'       => 'press',
-			'title'    => ntronica_ui_text('Press releases'),
+			'title'    => __('Press releases', 'ntronica'),
 			'lead'     => $ntronica_press_lead,
 			'modifier' => 'press',
 			'items'    => $ntronica_press_items,

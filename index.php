@@ -23,7 +23,7 @@ get_header();
 		the_posts_navigation();
 		?>
 	<?php else : ?>
-		<p><?php echo esc_html(ntronica_ui_text('Nothing found.')); ?></p>
+		<p><?php echo esc_html__('Nothing found.', 'ntronica'); ?></p>
 	<?php endif; ?>
 </div>
 <?php

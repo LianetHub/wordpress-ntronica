@@ -54,12 +54,8 @@ $ntronica_categories = array(
 				<div class="col-12 col-xl-4 cookie-notice__intro">
 					<p class="text-block-alternate cookie-notice__text">
 						<strong><?php echo esc_html__('This site uses cookies to improve service', 'ntronica'); ?></strong>
-						<?php if ('en' === ntronica_current_language()) : ?>
-							<?php echo esc_html__('Click to agree, personalize your experience', 'ntronica'); ?><br>
-							<?php echo esc_html__('and make your future visit even better', 'ntronica'); ?>
-						<?php else : ?>
-							<?php echo esc_html__('Click to agree, personalize your experience and make your future visit even better', 'ntronica'); ?>
-						<?php endif; ?>
+						<?php echo esc_html__('Click to agree, personalize your experience', 'ntronica'); ?><br>
+						<?php echo esc_html__('and make your future visit even better', 'ntronica'); ?>
 					</p>
 				</div>
 				<div class="col-12 col-md-6 col-xl-4">

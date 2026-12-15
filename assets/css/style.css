@@ -3991,6 +3991,8 @@ body.lang-ru .form__consent > span:last-child {
 }
 
 .page-hero {
+  --hero-wipe: 0%;
+  --hero-wipe-font: Nanotronica_Title, system-ui, -apple-system, Segoe UI, sans-serif;
   position: relative;
   overflow: hidden;
   display: -webkit-box;
@@ -4008,6 +4010,15 @@ body.lang-ru .form__consent > span:last-child {
   background-repeat: no-repeat;
   padding-top: 1.25rem;
   width: 100%;
+}
+
+.page-hero[data-hero-font=title],
+.page-hero[data-hero-font=reduct] {
+  --hero-wipe: 100%;
+}
+
+.page-hero[data-hero-font=reduct] {
+  --hero-wipe-font: Nanotronica_Reduct, system-ui, -apple-system, Segoe UI, sans-serif;
 }
 
 .page-hero__inner {
@@ -4028,7 +4039,6 @@ body.lang-ru .form__consent > span:last-child {
 }
 
 .page-hero__tagline {
-  --hero-wipe: 0%;
   --tagline-pad: 0;
   position: relative;
   max-width: 20.125rem;
@@ -4051,13 +4061,12 @@ body.lang-ru .form__consent > span:last-child {
   left: var(--tagline-pad);
   top: 0;
   width: calc(100% - var(--tagline-pad));
-  font-family: "Nanotronica_Reduct", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--hero-wipe-font);
   clip-path: inset(0 calc(100% - var(--hero-wipe) - min(0.25rem, var(--hero-wipe))) 0 0);
   pointer-events: none;
 }
 
 .page-hero__title {
-  --hero-wipe: 0%;
   position: relative;
   margin-top: auto;
   padding-top: 5rem;
@@ -4083,7 +4092,7 @@ body.lang-ru .form__consent > span:last-child {
   position: absolute;
   left: 0;
   bottom: 0;
-  font-family: "Nanotronica_Reduct", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--hero-wipe-font);
   clip-path: inset(0 calc(100% - var(--hero-wipe) - min(0.25rem, var(--hero-wipe))) -0.25em 0);
   pointer-events: none;
   padding-bottom: 0.5rem;

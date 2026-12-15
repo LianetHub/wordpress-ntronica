@@ -1,29 +1,40 @@
-/**
- * Page hero: reduct wipe on scroll.
- * Homepage also reveals sticky nav after the hero leaves the viewport.
- */
+const REDUCT_SCROLL_PX = 48;
+const MIN_TITLE_MS = 150;
+
+/** Page hero: Text → Title → Reduct, plus the homepage navbar reveal. */
 export class PageHero {
 	constructor(el) {
-		this.targets = [
-			el.querySelector(".page-hero__title[data-title]"),
-			el.querySelector(".page-hero__tagline[data-title]"),
-		].filter(Boolean);
-
-		if (this.targets.length) {
-			this.updateWipe = () => {
-				const wipe = window.scrollY > 0 ? "100%" : "0%";
-				this.targets.forEach((t) => {
-					t.style.setProperty("--hero-wipe", wipe);
-				});
-			};
-
-			this.updateWipe();
-			window.addEventListener("scroll", this.updateWipe, { passive: true });
-		}
+		this.initFontSteps(el);
 
 		if (el.classList.contains("page-hero--home")) {
 			this.initHomeNavbar(el);
 		}
+	}
+
+	initFontSteps(hero) {
+		let titleTimer = null;
+
+		const update = () => {
+			const y = window.scrollY;
+			// A single wheel tick can cross both thresholds.
+			if (y <= 0) {
+				window.clearTimeout(titleTimer);
+				titleTimer = null;
+			} else if (hero.dataset.heroFont === "text") {
+				titleTimer = window.setTimeout(() => {
+					titleTimer = null;
+					update();
+				}, MIN_TITLE_MS);
+			}
+
+			const reduct = y >= REDUCT_SCROLL_PX && titleTimer === null;
+			const font = y <= 0 ? "text" : reduct ? "reduct" : "title";
+			if (hero.dataset.heroFont !== font) hero.dataset.heroFont = font;
+		};
+
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		window.addEventListener("pageshow", update);
 	}
 
 	initHomeNavbar(hero) {

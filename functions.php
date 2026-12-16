@@ -21,6 +21,7 @@ define('JS_DIR', get_template_directory() . '/assets/js');
 define('STYLES_DIR', get_template_directory() . '/assets/css');
 
 require_once FUNC_PATH . 'localization.php';
+require_once FUNC_PATH . 'language-sitemaps.php';
 require_once FUNC_PATH . 'setup.php';
 require_once FUNC_PATH . 'cleanup.php';
 require_once FUNC_PATH . 'enqueue.php';

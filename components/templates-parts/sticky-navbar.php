@@ -45,7 +45,10 @@ if (! empty($args['reveal_after_hero'])) {
 					<ul class="sticky-navbar__nav-list">
 						<?php foreach ($nav as $nav_item) : ?>
 							<?php
-							$href = isset($nav_item['href']) ? (string) $nav_item['href'] : '';
+							$href = isset($nav_item['href']) ? ntronica_local_page_link((string) $nav_item['href']) : '';
+							if ('' === $href) {
+								continue;
+							}
 							$text = isset($nav_item['label']) ? (string) $nav_item['label'] : '';
 							?>
 							<li class="sticky-navbar__nav-item">

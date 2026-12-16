@@ -19,8 +19,12 @@ $ntronica_email_1     = is_string($ntronica_email_1) && '' !== $ntronica_email_1
 $ntronica_email_2     = is_string($ntronica_email_2) && '' !== $ntronica_email_2 ? $ntronica_email_2 : '';
 $ntronica_phone       = is_string($ntronica_phone) && '' !== $ntronica_phone ? $ntronica_phone : '';
 $ntronica_website     = is_string($ntronica_website) && '' !== $ntronica_website ? $ntronica_website : '';
-$ntronica_privacy_url = is_string($ntronica_privacy_url) && '' !== $ntronica_privacy_url ? $ntronica_privacy_url : ntronica_page_url('privacy-policy');
-$ntronica_terms_url   = is_string($ntronica_terms_url) && '' !== $ntronica_terms_url ? $ntronica_terms_url : ntronica_page_url('terms-of-use');
+$ntronica_privacy_url = is_string($ntronica_privacy_url) && '' !== $ntronica_privacy_url ? ntronica_local_page_link($ntronica_privacy_url, 'privacy-policy') : ntronica_page_url('privacy-policy');
+$ntronica_terms_url   = is_string($ntronica_terms_url) && '' !== $ntronica_terms_url ? ntronica_local_page_link($ntronica_terms_url, 'terms-of-use') : ntronica_page_url('terms-of-use');
+$ntronica_website_url = ntronica_local_page_link($ntronica_website, 'front_page');
+if ($ntronica_footer_ru && preg_match('~^https?://(?:www\.)?ntronica\.com/?$~i', $ntronica_website)) {
+	$ntronica_website_url = trailingslashit($ntronica_website) . 'ru/';
+}
 
 $ntronica_address_lines = array();
 if (is_string($ntronica_address) && '' !== $ntronica_address) {
@@ -64,7 +68,7 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 						<a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', $ntronica_phone)); ?>"><?php echo esc_html($ntronica_phone); ?></a>
 					</li>
 					<li data-label="<?php echo esc_attr__('Web', 'ntronica'); ?>">
-						<a href="<?php echo esc_url($ntronica_website); ?>"><?php echo esc_html(preg_replace('#^https?://#', '', $ntronica_website)); ?></a>
+						<a href="<?php echo esc_url($ntronica_website_url); ?>"><?php echo esc_html(preg_replace('#^https?://#', '', $ntronica_website)); ?></a>
 					</li>
 				</ul>
 			</div>

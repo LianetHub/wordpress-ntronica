@@ -15,7 +15,7 @@ $ntronica_features    = get_field('overview_features');
 
 $ntronica_title    = is_string($ntronica_title) && '' !== $ntronica_title ? $ntronica_title : '';
 $ntronica_intro    = is_string($ntronica_intro) ? $ntronica_intro : '';
-$ntronica_link_url = is_string($ntronica_link_url) && '' !== $ntronica_link_url ? $ntronica_link_url : '';
+$ntronica_link_url = is_string($ntronica_link_url) ? ntronica_local_page_link($ntronica_link_url, 'about') : '';
 $ntronica_link_text = is_string($ntronica_link_text) && '' !== $ntronica_link_text ? $ntronica_link_text : '';
 $ntronica_subtitle = is_string($ntronica_subtitle) && '' !== $ntronica_subtitle ? $ntronica_subtitle : '';
 ?>

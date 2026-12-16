@@ -15,6 +15,92 @@ add_filter('body_class', function ($classes) {
 	return $classes;
 });
 
+// Keep WPML translation relationships without advertising alternate pages.
+add_filter('wpml_head_langs', '__return_empty_array', PHP_INT_MAX);
+add_filter('wpml_hreflangs_html', '__return_empty_string', PHP_INT_MAX);
+
+/** WPML filters home_url() to include the active language directory. */
+function ntronica_site_root()
+{
+	return preg_replace('#/ru/$#', '/', home_url('/'));
+}
+
+/** Classify page paths only. External sites and shared files have no language. */
+function ntronica_url_language($url)
+{
+	if (! is_string($url) || '' === $url) {
+		return null;
+	}
+	$parts = wp_parse_url($url);
+	if (! is_array($parts)) {
+		return null;
+	}
+	if (isset($parts['host']) && 0 !== strcasecmp($parts['host'], wp_parse_url(home_url('/'), PHP_URL_HOST))) {
+		return null;
+	}
+	$path = $parts['path'] ?? (isset($parts['host']) ? '/' : '');
+	if (0 !== strpos($path, '/') || preg_match('#^/(wp-content|wp-includes|wp-admin|wp-json)/#', $path)) {
+		return null;
+	}
+	return preg_match('#^/ru(/|$)#', $path) ? 'ru' : 'en';
+}
+
+/** A copied canonical or WordPress URL guess must not point at the other site. */
+function ntronica_same_language_canonical($url)
+{
+	$language = ntronica_url_language($url);
+	return null === $language || $language === ntronica_current_language() ? $url : false;
+}
+add_filter('rank_math/frontend/canonical', 'ntronica_same_language_canonical', 99);
+add_filter('redirect_canonical', 'ntronica_same_language_canonical', 99);
+
+/** Resolve copied links against the current language, keeping section anchors. */
+function ntronica_local_page_link($url, $slug = '')
+{
+	$language = ntronica_url_language($url);
+	if (null === $language || $language === ntronica_current_language()) {
+		return $url;
+	}
+
+	$path = wp_parse_url($url, PHP_URL_PATH) ?: '/';
+	if ('front_page' === $slug || ('' === $slug && in_array($path, array('/', '/ru', '/ru/'), true))) {
+		$target = home_url('/');
+	} elseif ('' !== $slug) {
+		$target = ntronica_page_url($slug);
+	} else {
+		$target = apply_filters('wpml_permalink', ntronica_site_root() . ltrim($path, '/'), ntronica_current_language(), true);
+	}
+	if (! $target || ntronica_url_language($target) !== ntronica_current_language()) {
+		return '';
+	}
+	return $target . strpbrk($url, '?#');
+}
+
+/** Protect links pasted into the editor and CF7 without changing stored content. */
+function ntronica_local_content_links($html)
+{
+	if (is_admin() || ! is_string($html) || false === stripos($html, '<a') || ! class_exists('WP_HTML_Tag_Processor')) {
+		return $html;
+	}
+	$tags = new WP_HTML_Tag_Processor($html);
+	while ($tags->next_tag('a')) {
+		$href = $tags->get_attribute('href');
+		if (! is_string($href) || '' === $href) {
+			continue;
+		}
+		$local = ntronica_local_page_link($href);
+		if ('' === $local) {
+			$tags->remove_attribute('href');
+		} elseif ($local !== $href) {
+			$tags->set_attribute('href', $local);
+		}
+	}
+	return $tags->get_updated_html();
+}
+add_filter('the_content', 'ntronica_local_content_links', 99);
+add_filter('acf_the_content', 'ntronica_local_content_links', 99);
+add_filter('wpcf7_form_elements', 'ntronica_local_content_links', 99);
+
 /** Translate JavaScript labels through the theme text domain. */
 function ntronica_frontend_translations()
 {
@@ -79,8 +165,8 @@ function ntronica_page_url($slug)
 {
 	$page = get_page_by_path($slug);
 	if ($page) {
-		$id = apply_filters('wpml_object_id', $page->ID, 'page', true, ntronica_current_language());
-		return get_permalink($id);
+		$id = apply_filters('wpml_object_id', $page->ID, 'page', false, ntronica_current_language());
+		return $id ? get_permalink($id) : home_url('/');
 	}
 	return home_url('/' . trim($slug, '/') . '/');
 }

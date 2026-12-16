@@ -109,7 +109,7 @@ function ntronica_get_news_url()
 {
 	$ntronica_blog_id = (int) get_option('page_for_posts');
 	if ($ntronica_blog_id) {
-		return get_permalink($ntronica_blog_id);
+		return ntronica_local_page_link(get_permalink($ntronica_blog_id), 'news');
 	}
 
 	return ntronica_page_url('news');
@@ -294,7 +294,7 @@ function ntronica_render_breadcrumbs($crumbs)
 
 	foreach ($crumbs as $key => $crumb) {
 		$label   = isset($crumb['label']) ? (string) $crumb['label'] : '';
-		$url     = isset($crumb['url']) ? (string) $crumb['url'] : '';
+		$url     = isset($crumb['url']) ? ntronica_local_page_link((string) $crumb['url']) : '';
 		$is_last = (int) $key === $last;
 		$class   = $is_last ? 'breadcrumbs__item breadcrumbs__item--last' : 'breadcrumbs__item';
 

@@ -122,7 +122,7 @@ add_filter(
 
 		foreach ($crumbs as $key => $crumb) {
 			$label    = isset($crumb[0]) ? (string) $crumb[0] : '';
-			$url      = isset($crumb[1]) ? (string) $crumb[1] : '';
+			$url      = isset($crumb[1]) ? ntronica_local_page_link((string) $crumb[1]) : '';
 			if (0 === (int) $key && $url) {
 				$url = home_url('/');
 				$label = __('Home', 'ntronica');

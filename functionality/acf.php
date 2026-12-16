@@ -138,7 +138,7 @@ function ntronica_acf_get_nav_tree(): array
         $tree[] = array(
             'slug'     => $slug,
             'label'    => $label,
-            'url'      => $url,
+            'url'      => ntronica_local_page_link($url, $slug),
             'children' => $children,
         );
     }

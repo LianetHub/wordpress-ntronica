@@ -1,5 +1,5 @@
-const REDUCT_SCROLL_PX = 48;
-const MIN_TITLE_MS = 150;
+const REDUCT_SCROLL_PX = 80;
+const MIN_TITLE_MS = 300;
 
 /** Page hero: Text → Title → Reduct, plus the homepage navbar reveal. */
 export class PageHero {

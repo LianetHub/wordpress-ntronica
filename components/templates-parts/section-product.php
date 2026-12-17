@@ -49,7 +49,7 @@ $ntronica_gallery_count = count($ntronica_gallery);
 
 			<?php if ($ntronica_tagline) : ?>
 				<div class="col-12 col-md-6">
-					<p class="subtitle fs-italic product__tagline"><?php echo esc_html($ntronica_tagline); ?></p>
+					<p class="subtitle fs-italic product__tagline"><span><?php echo esc_html($ntronica_tagline); ?></span></p>
 				</div>
 			<?php endif; ?>
 		</div>

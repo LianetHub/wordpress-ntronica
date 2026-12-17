@@ -1764,11 +1764,19 @@ body:has(.sidebar--language-ru) .cookie-notice {
   --bar-bottom: calc((1lh - var(--font-ascent) - var(--font-descent)) / 2 + var(--font-descent));
   position: relative;
   padding-left: calc(var(--bar-width) + var(--bar-gap));
-  max-width: var(--tagline-max-width, 100%);
-  text-wrap: balance;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
   color: #acadaf;
   font-size: 1.25rem;
   line-height: 1.1;
+}
+
+.product__tagline > span {
+  display: block;
+  width: calc(100% - 2px);
+  overflow-wrap: anywhere;
 }
 
 .product__tagline::before {

@@ -25,12 +25,12 @@ function ntronica_get_cookie_consent()
 	}
 
 	$data = json_decode($raw, true);
-	if (! is_array($data)) {
+	if (! is_array($data) || 1 !== ($data['v'] ?? null) || true !== ($data['necessary'] ?? null)) {
 		return null;
 	}
 
 	return array(
-		'v'           => isset($data['v']) ? (int) $data['v'] : 1,
+		'v'           => 1,
 		'necessary'   => true,
 		'functional'  => ! empty($data['functional']),
 		'performance' => ! empty($data['performance']),
@@ -47,6 +47,13 @@ function ntronica_has_cookie_consent()
 {
 	return null !== ntronica_get_cookie_consent();
 }
+
+/** Keep personalized banner state and analytics out of the shared page cache. */
+add_action('template_redirect', function () {
+	if (function_exists('wpfc_exclude_current_page') && ntronica_has_cookie_consent()) {
+		wpfc_exclude_current_page();
+	}
+});
 
 /**
  * Whether a cookie category is allowed.

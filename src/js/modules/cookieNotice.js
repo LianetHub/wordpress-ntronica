@@ -49,18 +49,30 @@ export class CookieNotice {
 
 		this.resizeObserver = new ResizeObserver(this.syncDock);
 		this.resizeObserver.observe(this.root);
+		this.syncConsent();
+		window.addEventListener("pageshow", (event) => {
+			if (event.persisted) this.syncConsent();
+		});
+	}
+
+	// Cached HTML can reflect a different visitor's choice.
+	syncConsent() {
+		const consent = this.readConsent();
+		if (this.root.classList.contains("is-manage")) this.dismiss();
+		this.applyConsentToInputs(consent);
+		this.root.hidden = consent !== null;
 		this.syncDock();
+		if (consent?.performance === true) applyAnalyticsConsent(consent);
 	}
 
 	readConsent() {
-		const match = document.cookie.match(
-			new RegExp(`(?:^|; )${this.cookieName}=([^;]*)`),
-		);
-		if (!match) return null;
-
 		try {
+			const match = document.cookie.match(
+				new RegExp(`(?:^|;\\s*)${this.cookieName}=([^;]*)`),
+			);
+			if (!match) return null;
 			const data = JSON.parse(decodeURIComponent(match[1]));
-			return data && typeof data === "object" ? data : null;
+			return data?.v === 1 && data.necessary === true ? data : null;
 		} catch {
 			return null;
 		}

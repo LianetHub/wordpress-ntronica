@@ -20,8 +20,13 @@ const components = {
 	".news-article__share": ShareArticle,
 	".search-form": SearchForm,
 	".wpcf7 form": FormController,
-	".cookie-notice": CookieNotice,
 };
+
+// A page-specific widget failure must not prevent the consent check.
+document.addEventListener("DOMContentLoaded", () => {
+	const notice = document.querySelector(".cookie-notice");
+	if (notice) new CookieNotice(notice);
+});
 
 document.addEventListener("DOMContentLoaded", () => {
 	if (typeof Fancybox !== "undefined") {

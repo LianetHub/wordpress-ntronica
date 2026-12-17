@@ -22,7 +22,6 @@ const components = {
 	".wpcf7 form": FormController,
 };
 
-// A page-specific widget failure must not prevent the consent check.
 document.addEventListener("DOMContentLoaded", () => {
 	const notice = document.querySelector(".cookie-notice");
 	if (notice) new CookieNotice(notice);

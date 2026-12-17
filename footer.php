@@ -38,7 +38,7 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 			<div class="col-12 col-xxl-3 footer__copy">
 				<div class="row">
 					<div class="col-12 col-md-4 col-xxl-12">
-						<p class="footer__year"><?php echo esc_html__('Copyright (c) 2025-2026', 'ntronica'); ?></p>
+						<p class="footer__year"><?php echo esc_html_x('Copyright (c) 2025-2026', 'Footer', 'ntronica'); ?></p>
 					</div>
 					<div class="col-12 col-md-8 col-xxl-12">
 						<?php if ('ru' === ntronica_current_language()) : ?>
@@ -60,14 +60,14 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 
 			<div class="col-12 col-md-4 col-xxl-3">
 				<ul class="feature-list">
-					<li data-label="<?php echo esc_attr__('Mail', 'ntronica'); ?>" data-label-short="Eml">
+					<li data-label="<?php echo esc_attr_x('Mail', 'Footer', 'ntronica'); ?>" data-label-short="<?php echo esc_attr_x('Eml', 'Footer', 'ntronica'); ?>">
 						<a href="mailto:<?php echo esc_attr($ntronica_email_1); ?>"><?php echo esc_html($ntronica_email_1); ?></a><br>
 						<a href="mailto:<?php echo esc_attr($ntronica_email_2); ?>"><?php echo esc_html($ntronica_email_2); ?></a>
 					</li>
-					<li data-label="<?php echo esc_attr__('Tel', 'ntronica'); ?>">
+					<li data-label="<?php echo esc_attr_x('Tel', 'Footer', 'ntronica'); ?>">
 						<a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', $ntronica_phone)); ?>"><?php echo esc_html($ntronica_phone); ?></a>
 					</li>
-					<li data-label="<?php echo esc_attr__('Web', 'ntronica'); ?>">
+					<li data-label="<?php echo esc_attr_x('Web', 'Footer', 'ntronica'); ?>">
 						<a href="<?php echo esc_url($ntronica_website_url); ?>"><?php echo esc_html(preg_replace('#^https?://#', '', $ntronica_website)); ?></a>
 					</li>
 				</ul>
@@ -75,7 +75,7 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 
 			<div class="col-12 col-md-4 col-xxl-3">
 				<?php if (! empty($ntronica_address_lines)) : ?>
-					<address class="footer__address" data-label="<?php echo esc_attr__('Add', 'ntronica'); ?>">
+					<address class="footer__address" data-label="<?php echo esc_attr_x('Add', 'Footer', 'ntronica'); ?>">
 						<?php foreach ($ntronica_address_lines as $ntronica_line) : ?>
 							<?php $ntronica_line = trim($ntronica_line); ?>
 							<?php if ('' !== $ntronica_line) : ?>
@@ -89,11 +89,11 @@ if (is_string($ntronica_address) && '' !== $ntronica_address) {
 			<div class="col-12 col-md-4 col-xxl-3">
 				<div class="footer__links">
 					<div class="footer__search">
-						<?php get_search_form(array('ntronica_variant' => 'footer', 'ntronica_label' => esc_html__('Search', 'ntronica'))); ?>
+						<?php get_search_form(array('ntronica_variant' => 'footer', 'ntronica_label' => _x('Search', 'Footer', 'ntronica'))); ?>
 					</div>
 					<div class="footer__policies">
-						<a class="footer__link" href="<?php echo esc_url($ntronica_privacy_url); ?>"><?php esc_html_e('Privacy policy', 'ntronica'); ?></a>
-						<a class="footer__link" href="<?php echo esc_url($ntronica_terms_url); ?>"><?php esc_html_e('Terms of use', 'ntronica'); ?></a>
+						<a class="footer__link" href="<?php echo esc_url($ntronica_privacy_url); ?>"><?php echo esc_html_x('Privacy policy', 'Footer', 'ntronica'); ?></a>
+						<a class="footer__link" href="<?php echo esc_url($ntronica_terms_url); ?>"><?php echo esc_html_x('Terms of use', 'Footer', 'ntronica'); ?></a>
 					</div>
 				</div>
 			</div>

@@ -22,6 +22,7 @@ if ($ntronica_is_page) {
 	$ntronica_form_class .= ' search-form--footer';
 }
 $ntronica_label_class = $ntronica_is_page ? 'search-form__label screen-reader-text' : 'search-form__label';
+$ntronica_label = $args['ntronica_label'] ?? __('Search', 'ntronica');
 $ntronica_query = get_search_query(false);
 $ntronica_has_value = '' !== $ntronica_query;
 ?>
@@ -30,7 +31,7 @@ $ntronica_has_value = '' !== $ntronica_query;
 	method="get"
 	class="<?php echo esc_attr($ntronica_form_class); ?>"
 	action="<?php echo esc_url(home_url('/')); ?>">
-	<label class="<?php echo esc_attr($ntronica_label_class); ?>" for="<?php echo esc_attr($ntronica_search_id); ?>"><?php echo esc_html($args['ntronica_label'] ?? __('Search', 'ntronica')); ?></label>
+	<label class="<?php echo esc_attr($ntronica_label_class); ?>" for="<?php echo esc_attr($ntronica_search_id); ?>"><?php echo esc_html($ntronica_label); ?></label>
 	<div class="search-form__field">
 		<input
 			type="search"
@@ -52,6 +53,6 @@ $ntronica_has_value = '' !== $ntronica_query;
 		</button>
 	</div>
 	<?php if (! $ntronica_is_page) : ?>
-		<button type="submit" class="search-form__submit screen-reader-text"><?php echo esc_html__('Search', 'ntronica'); ?></button>
+		<button type="submit" class="search-form__submit screen-reader-text"><?php echo esc_html($ntronica_label); ?></button>
 	<?php endif; ?>
 </form>

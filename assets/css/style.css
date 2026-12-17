@@ -11357,6 +11357,10 @@ body.has-cookie-notice .site-body {
   .vacancy-card:hover .vacancy-card__title {
     color: #ffffff;
   }
+
+  .cookie-notice__default .btn--white:hover {
+    color: #acadaf;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

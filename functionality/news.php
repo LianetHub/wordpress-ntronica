@@ -198,60 +198,99 @@ function ntronica_news_admin_notice($post = null)
 		$warning = $warning || ! $rows[$language]['menu_visible'];
 	}
 	?>
-	<div class="notice <?php echo $warning ? 'notice-warning' : 'notice-info'; ?> inline" lang="<?php echo $ru ? 'ru' : 'en'; ?>">
-		<?php if ($ru) : ?>
-			<p><strong>Если хотя бы в одной рубрике не хватает публикаций, «Новости» и все подпункты исчезают из меню на этом языке.</strong></p>
-			<p>Страница остаётся доступна по прямой ссылке. На ней видны все секции, в которых достаточно записей.</p>
-		<?php else : ?>
-			<p><strong>If any category falls below its minimum, News and its submenu disappear from the menu for that language.</strong></p>
-			<p>Visitors can still open the page directly and see every section that meets its minimum.</p>
-		<?php endif; ?>
-		<table class="widefat striped ntronica-news-status">
-			<thead>
-				<tr>
-					<th scope="col"><?php echo $ru ? 'Язык' : 'Language'; ?></th>
-					<th scope="col"><?php echo $ru ? '«Новости» в меню' : 'News in the menu'; ?></th>
-					<?php foreach ($labels as $label) : ?>
-						<th scope="col"><?php echo esc_html($label); ?></th>
-					<?php endforeach; ?>
-				</tr>
-			</thead>
-			<tbody>
+	<details class="ntronica-news-status<?php echo $warning ? ' is-warning' : ''; ?>" lang="<?php echo $ru ? 'ru' : 'en'; ?>"<?php echo $warning ? ' open' : ''; ?>>
+		<summary class="ntronica-news-status__summary">
+			<svg class="ntronica-news-status__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+				<circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.6"/>
+				<path d="M10 5.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				<circle cx="10" cy="14" r="1.15" fill="currentColor"/>
+			</svg>
+			<span class="ntronica-news-status__rows">
 				<?php foreach ($rows as $language => $status) : ?>
-					<tr>
-						<th scope="row"><strong><?php echo esc_html(strtoupper($language)); ?></strong></th>
-						<td>
+					<span class="ntronica-news-status__row">
+						<span><strong><?php echo esc_html(strtoupper($language)); ?></strong></span>
+						<span>
+							<?php echo $ru ? '«Новости» в меню' : 'News in the menu'; ?>
 							<?php if ($status['menu_visible']) : ?>
 								<strong class="ntronica-news-status__visible"><?php echo $ru ? 'Видны' : 'Visible'; ?></strong>
 							<?php else : ?>
 								<strong class="ntronica-news-status__hidden"><?php echo $ru ? 'Скрыты' : 'Hidden'; ?></strong>
 							<?php endif; ?>
-							<?php if (! $status['page_id'] || 'publish' !== get_post_status($status['page_id'])) : ?>
-								<br><?php echo $ru ? 'Страница записей не назначена или не опубликована' : 'The posts page is missing or unpublished'; ?>
-							<?php endif; ?>
-						</td>
+						</span>
 						<?php foreach (NTRONICA_NEWS_MINIMUMS as $key => $minimum) : ?>
-							<td>
-								<strong><?php printf('%d/%d', $status['counts'][$key], $minimum); ?></strong>
-								<?php if (! $status['categories'][$key]) : ?>
-									<br><?php echo $ru ? 'Рубрика не выбрана или не переведена' : 'Category not selected or not translated'; ?>
-								<?php elseif (! $status['visible'][$key]) : ?>
-									<br><strong class="ntronica-news-status__hidden"><?php echo $ru ? 'Секция скрыта' : 'Section hidden'; ?></strong>
+							<span>
+								<?php echo esc_html($labels[$key]); ?>
+								<strong<?php echo $status['counts'][$key] < $minimum ? ' class="ntronica-news-status__shortfall"' : ''; ?>><?php printf('%d/%d', $status['counts'][$key], $minimum); ?></strong>
+								<?php if (! $status['visible'][$key]) : ?>
+									<strong class="ntronica-news-status__hidden"><?php echo $ru ? 'Секция скрыта' : 'Section hidden'; ?></strong>
 								<?php endif; ?>
-							</td>
+							</span>
 						<?php endforeach; ?>
-					</tr>
+					</span>
 				<?php endforeach; ?>
-			</tbody>
-		</table>
-		<?php if ($ru) : ?>
-			<p>Первое число — количество опубликованных записей без пароля, второе — минимум. Блок «СМИ о нас» на странице «Технологии» проверяется отдельно.</p>
-		<?php else : ?>
-			<p>The first number counts published posts without a password. The second is the minimum. The Media publications section on the Technology page is checked separately.</p>
-		<?php endif; ?>
-	</div>
+			</span>
+			<span class="ntronica-news-status__toggle">
+				<?php echo $ru ? 'Подробнее' : 'Details'; ?>
+				<svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true" focusable="false">
+					<path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+				</svg>
+			</span>
+		</summary>
+		<div class="ntronica-news-status__help">
+			<?php foreach ($rows as $language => $status) : ?>
+				<?php if ($status['menu_visible']) {
+					continue;
+				} ?>
+				<?php if (! $status['page_id'] || 'publish' !== get_post_status($status['page_id'])) : ?>
+					<p><strong><?php echo esc_html(strtoupper($language)); ?></strong> <?php echo $ru ? 'Страница записей не назначена или не опубликована.' : 'The posts page is missing or unpublished.'; ?></p>
+				<?php else : ?>
+					<?php foreach ($status['categories'] as $key => $category) : ?>
+						<?php $missing = NTRONICA_NEWS_MINIMUMS[$key] - $status['counts'][$key]; ?>
+						<?php if (! $category) : ?>
+							<p><strong><?php echo esc_html(strtoupper($language) . ' ' . $labels[$key]); ?></strong> <?php echo $ru ? 'Рубрика не выбрана или не переведена.' : 'Category not selected or not translated.'; ?></p>
+						<?php elseif ($missing > 0) : ?>
+							<p>
+								<strong><?php echo esc_html(strtoupper($language) . ' ' . $labels[$key]); ?></strong>
+								<?php
+								if ($ru) {
+									printf('Опубликуйте ещё %d %s.', $missing, 1 === $missing ? 'запись' : 'записи');
+								} else {
+									printf('Publish %d more %s.', $missing, 1 === $missing ? 'post' : 'posts');
+								}
+								?>
+							</p>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				<?php endif; ?>
+			<?php endforeach; ?>
+			<?php if ($ru) : ?>
+				<p>Первое число показывает, сколько записей опубликовано без пароля. Второе указывает минимум для показа секции.</p>
+				<p>Если хотя бы в одной рубрике не хватает записей, «Новости» и все подпункты исчезают из меню на этом языке. По прямой ссылке остаются доступны секции, набравшие минимум. Блок «СМИ о нас» на странице «Технологии» проверяется отдельно.</p>
+			<?php else : ?>
+				<p>The first number counts published posts without a password. The second is the minimum needed to show the section.</p>
+				<p>If any category falls below its minimum, News and its submenu disappear for that language. Visitors can still open the page directly to see sections that meet their minimums. The Technology page checks its media publications separately.</p>
+			<?php endif; ?>
+		</div>
+	</details>
 	<?php
 }
+
+// WordPress renders the bulk toolbar inside the posts form, after WPML's language links.
+add_action('admin_footer-edit.php', static function () {
+	$screen = get_current_screen();
+	if (! $screen || 'edit-post' !== $screen->id) {
+		return;
+	}
+	?>
+	<script>
+		(() => {
+			const panel = document.querySelector('details.ntronica-news-status');
+			const toolbar = document.querySelector('#posts-filter .tablenav.top');
+			if (panel && toolbar) toolbar.before(panel);
+		})();
+	</script>
+	<?php
+});
 
 add_action('admin_notices', static function () {
 	$screen = get_current_screen();

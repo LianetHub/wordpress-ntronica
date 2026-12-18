@@ -75,6 +75,8 @@ function ntronica_query_news_posts($category_slug, $number = 8)
 	return new WP_Query(
 		array(
 			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'has_password'        => false,
 			'posts_per_page'      => (int) $number,
 			'category_name'       => sanitize_title($category_slug),
 			'ignore_sticky_posts' => true,
@@ -107,7 +109,7 @@ function ntronica_get_category_lead($category_slug, $fallback = '')
  */
 function ntronica_get_news_url()
 {
-	$ntronica_blog_id = (int) get_option('page_for_posts');
+	$ntronica_blog_id = ntronica_news_page_id();
 	if ($ntronica_blog_id) {
 		return ntronica_local_page_link(get_permalink($ntronica_blog_id), 'news');
 	}
@@ -115,91 +117,16 @@ function ntronica_get_news_url()
 	return ntronica_page_url('news');
 }
 
-/**
- * Permalink of a published post for mock news cards.
- *
- * @return string
- */
-function ntronica_get_news_article_url()
-{
-	$ntronica_posts = get_posts(
-		array(
-			'numberposts'      => 1,
-			'post_status'      => 'publish',
-			'post_type'        => 'post',
-			'orderby'          => 'date',
-			'order'            => 'DESC',
-			'no_found_rows'    => true,
-			'suppress_filters' => false,
-		)
-	);
-
-	if ($ntronica_posts) {
-		return get_permalink($ntronica_posts[0]);
-	}
-
-	return ntronica_get_news_url();
-}
-
-/**
- * Hardcoded mock article used by the news article template.
- *
- * @return array{
- *     title: string,
- *     date: string,
- *     datetime: string,
- *     lead: string,
- *     paragraphs: array<int, string>,
- *     gallery: array<int, array{src: string, alt: string}>
- * }
- */
-function ntronica_get_mock_news_article()
-{
-	$ntronica_image = IMG_PATH . '/news/article.webp';
-	$ntronica_alt   = __('Technicians in cleanroom suits in a semiconductor facility', 'ntronica');
-
-	return array(
-		'title'      => 'Lorem ipsum dolor sit',
-		'date'       => '25.01.2023',
-		'datetime'   => '2023-01-25',
-		'lead'       => 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.',
-		'paragraphs' => array(
-			__('It may require more than one hundred tools to produce a single modern chip. Our goal is to cover at least half of those tools — whether you are performing research & development or running mass production. We are currently present across multiple stages of chip production, such as etching and deposition, epitaxy, thermal operations, and Chemical Mechanical Planarization (CMP).', 'ntronica'),
-			__('It may require more than one hundred tools to produce a single modern chip. Our goal is to cover at least half of those tools — whether you are performing research & development or running mass production.', 'ntronica'),
-		),
-		'gallery'    => array(
-			array(
-				'src' => $ntronica_image,
-				'alt' => $ntronica_alt,
-			),
-			array(
-				'src' => $ntronica_image,
-				'alt' => $ntronica_alt,
-			),
-			array(
-				'src' => $ntronica_image,
-				'alt' => $ntronica_alt,
-			),
-		),
-	);
-}
-
-/**
- * Breadcrumb crumbs for the mock news article: News — Title.
- *
- * @return array<int, array{label: string, url: string}>
- */
+/** Breadcrumbs are also rendered in the header before the WordPress loop starts. */
 function ntronica_get_news_article_crumbs()
 {
-	$ntronica_article = ntronica_get_mock_news_article();
-
 	return array(
 		array(
 			'label' => __('News', 'ntronica'),
 			'url'   => ntronica_get_news_url(),
 		),
 		array(
-			'label' => $ntronica_article['title'],
+			'label' => get_the_title(get_queried_object_id()),
 			'url'   => '',
 		),
 	);
@@ -497,7 +424,7 @@ function ntronica_get_page_section_nav($slug)
 
 	foreach (ntronica_get_nav_tree() as $ntronica_item) {
 		if ($slug === $ntronica_item['slug'] || $page_url === untrailingslashit($ntronica_item['url'] ?? '')) {
-			return $ntronica_item['children'];
+			return ntronica_news_section_links($ntronica_item['children'], $slug);
 		}
 	}
 

@@ -56,7 +56,7 @@
 					array(
 						'variant'   => 'nav',
 						'nav_label' => __('Technology sections', 'ntronica'),
-						'nav'       => $sticky_nav,
+						'nav'       => ntronica_news_section_links($sticky_nav, 'technology'),
 					)
 				);
 			} elseif (is_page('products') || is_page_template('page-products.php')) {
@@ -102,7 +102,7 @@
 					)
 				);
 			} elseif (is_home()) {
-				$ntronica_blog_id    = (int) get_option('page_for_posts');
+				$ntronica_blog_id    = ntronica_news_page_id();
 				$ntronica_nav_title  = $ntronica_blog_id ? get_the_title($ntronica_blog_id) : __('News', 'ntronica');
 				$sticky_nav = get_field('sticky_nav_news', 'option');
 				if (empty($sticky_nav)) {
@@ -114,7 +114,7 @@
 					array(
 						'variant'   => 'nav',
 						'nav_label' => sprintf(__('Sections: %s', 'ntronica'), $ntronica_nav_title),
-						'nav'       => $sticky_nav,
+						'nav'       => ntronica_news_section_links($sticky_nav, 'news'),
 					)
 				);
 			} elseif (is_singular('post')) {

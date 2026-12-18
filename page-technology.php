@@ -16,26 +16,8 @@ $ntronica_tech_hero_title   = is_string($ntronica_tech_hero_title) && '' !== $nt
 $ntronica_tech_hero_tagline = is_string($ntronica_tech_hero_tagline) && '' !== $ntronica_tech_hero_tagline ? $ntronica_tech_hero_tagline : '';
 $ntronica_tech_hero_image   = is_string($ntronica_tech_hero_image) && '' !== $ntronica_tech_hero_image ? $ntronica_tech_hero_image : IMG_PATH . '/technology/hero.webp';
 
-$ntronica_media_category = get_field('tech_media_category');
-$ntronica_media_category = $ntronica_media_category ? (int) $ntronica_media_category : 0;
-
-$ntronica_media_query = null;
-if ($ntronica_media_category > 0) {
-	$ntronica_media_query = new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'posts_per_page'      => -1,
-			'cat'                 => $ntronica_media_category,
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-		)
-	);
-}
-
-$ntronica_media_items = $ntronica_media_query && $ntronica_media_query->have_posts()
-	? ntronica_query_to_items($ntronica_media_query, 'media')
-	: array();
-
+$ntronica_media_category = ntronica_technology_media_category();
+$ntronica_media_items = ntronica_query_to_items(ntronica_news_query($ntronica_media_category, -1), 'media');
 ?>
 
 <?php

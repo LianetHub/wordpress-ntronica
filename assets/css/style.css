@@ -252,7 +252,8 @@ body:has(.sidebar--language-ru) .cookie-notice {
 }
 
 .feature-list,
-.utility__content ul {
+.utility__content ul,
+.news-article__content ul {
   --marker-size: 0.5rem;
   --marker-gap: 0.6875rem;
   --marker-col: 2.75rem;
@@ -272,18 +273,21 @@ body:has(.sidebar--language-ru) .cookie-notice {
 }
 
 .feature-list a,
-.utility__content ul a {
+.utility__content ul a,
+.news-article__content ul a {
   color: inherit;
 }
 
 .feature-list > li,
-.utility__content ul > li {
+.utility__content ul > li,
+.news-article__content ul > li {
   position: relative;
   padding-left: calc(var(--marker-col) + var(--marker-gap));
 }
 
 .feature-list > li::before,
-.utility__content ul > li::before {
+.utility__content ul > li::before,
+.news-article__content ul > li::before {
   content: "";
   position: absolute;
   top: var(--marker-offset);
@@ -294,19 +298,22 @@ body:has(.sidebar--language-ru) .cookie-notice {
 }
 
 .feature-list > li:has(br)::before,
-.utility__content ul > li:has(br)::before {
+.utility__content ul > li:has(br)::before,
+.news-article__content ul > li:has(br)::before {
   height: auto;
   bottom: 0.125rem;
 }
 
 .feature-list > li:has(address)::before,
-.utility__content ul > li:has(address)::before {
+.utility__content ul > li:has(address)::before,
+.news-article__content ul > li:has(address)::before {
   height: auto;
   bottom: 0.25rem;
 }
 
 .feature-list > li[data-label]::after,
-.utility__content ul > li[data-label]::after {
+.utility__content ul > li[data-label]::after,
+.news-article__content ul > li[data-label]::after {
   content: attr(data-label);
   position: absolute;
   top: 0;
@@ -319,7 +326,8 @@ body:has(.sidebar--language-ru) .cookie-notice {
 }
 
 .feature-list > li[data-label-short]::after,
-.utility__content ul > li[data-label-short]::after {
+.utility__content ul > li[data-label-short]::after,
+.news-article__content ul > li[data-label-short]::after {
   content: attr(data-label-short);
 }
 
@@ -3064,8 +3072,26 @@ body:has(.sidebar--language-ru) .cookie-notice {
           align-items: flex-start;
 }
 
-.news-article__content p + p {
-  margin-top: 0;
+.news-article__content {
+  overflow-wrap: anywhere;
+}
+
+.news-article__content > * + * {
+  margin-top: 1em;
+}
+
+.news-article__content ol {
+  list-style: decimal;
+  -webkit-padding-start: 1.5em;
+          padding-inline-start: 1.5em;
+}
+
+.news-article__content a {
+  text-decoration: underline;
+}
+
+.news-article__content img {
+  height: auto;
 }
 
 .news-article .news-article-slider {
@@ -5042,14 +5068,16 @@ body.has-cookie-notice .site-body {
   }
 
   .feature-list,
-  .utility__content ul {
+  .utility__content ul,
+  .news-article__content ul {
     gap: 0.5rem;
     --marker-col: 3.375rem;
     --marker-size: 0.625rem;
   }
 
   .feature-list > li[data-label-short]::after,
-  .utility__content ul > li[data-label-short]::after {
+  .utility__content ul > li[data-label-short]::after,
+  .news-article__content ul > li[data-label-short]::after {
     content: attr(data-label);
   }
 
@@ -6341,12 +6369,14 @@ body.has-cookie-notice .site-body {
   }
 
   .feature-list > li:has(br)::before,
-  .utility__content ul > li:has(br)::before {
+  .utility__content ul > li:has(br)::before,
+  .news-article__content ul > li:has(br)::before {
     bottom: 0.25rem;
   }
 
   .feature-list > li:has(address)::before,
-  .utility__content ul > li:has(address)::before {
+  .utility__content ul > li:has(address)::before,
+  .news-article__content ul > li:has(address)::before {
     bottom: 0.5rem;
   }
 
@@ -7019,7 +7049,8 @@ body.has-cookie-notice .site-body {
   }
 
   .feature-list,
-  .utility__content ul {
+  .utility__content ul,
+  .news-article__content ul {
     --marker-col: 3rem;
   }
 
@@ -7567,7 +7598,8 @@ body.has-cookie-notice .site-body {
   }
 
   .feature-list,
-  .utility__content ul {
+  .utility__content ul,
+  .news-article__content ul {
     --marker-size: 0.75rem;
     --marker-gap: 0.8125rem;
     --marker-col: 4.25rem;
@@ -8771,7 +8803,8 @@ body.has-cookie-notice .site-body {
   }
 
   .feature-list,
-  .utility__content ul {
+  .utility__content ul,
+  .news-article__content ul {
     --marker-size: 0.9375rem;
     --marker-gap: 0.9375rem;
     --marker-col: 4.5625rem;
@@ -9912,7 +9945,8 @@ body.has-cookie-notice .site-body {
   }
 
   .feature-list,
-  .utility__content ul {
+  .utility__content ul,
+  .news-article__content ul {
     --marker-size: 1.1875rem;
     --marker-gap: 1.1875rem;
     --marker-col: 5.875rem;

@@ -1,6 +1,7 @@
 @use "sass:math";
 @use "../variables" as *;
 @use "../mixins" as *;
+@use "../typography";
 
 // First visible page mirrors Swiper's grid.fill=row / slidesPerGroup ordering.
 @mixin initial-slider-grid($columns, $rows, $group-size) {
@@ -670,8 +671,27 @@
 
 	// news-article__content
 	&__content {
-		p+p {
-			margin-top: 0;
+		overflow-wrap: anywhere;
+
+		> * + * {
+			margin-top: 1em;
+		}
+
+		ul {
+			@extend .feature-list;
+		}
+
+		ol {
+			list-style: decimal;
+			padding-inline-start: 1.5em;
+		}
+
+		a {
+			text-decoration: underline;
+		}
+
+		img {
+			height: auto;
 		}
 	}
 

@@ -26,6 +26,7 @@ require_once FUNC_PATH . 'setup.php';
 require_once FUNC_PATH . 'cleanup.php';
 require_once FUNC_PATH . 'enqueue.php';
 require_once FUNC_PATH . 'helpers.php';
+require_once FUNC_PATH . 'news.php';
 require_once FUNC_PATH . 'vacancy.php';
 require_once FUNC_PATH . 'product.php';
 require_once FUNC_PATH . 'catalog.php';

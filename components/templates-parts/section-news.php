@@ -22,6 +22,9 @@ $ntronica_news = wp_parse_args(
 );
 
 $ntronica_items = is_array($ntronica_news['items']) ? $ntronica_news['items'] : array();
+if (count($ntronica_items) < NTRONICA_NEWS_MINIMUMS['events']) {
+	return;
+}
 $ntronica_news_url = ntronica_get_news_url();
 ?>
 <section class="news" id="news">

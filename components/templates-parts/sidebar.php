@@ -30,8 +30,12 @@ if (empty($ntronica_sidebar_items)) {
 		<ul class="sidebar__menu">
 			<?php foreach ($ntronica_sidebar_items as $ntronica_item) : ?>
 				<?php
+				if ('news' === $ntronica_item['slug'] && ! ntronica_news_status()['menu_visible']) {
+					continue;
+				}
+
 				$ntronica_is_current   = ntronica_is_nav_item_current($ntronica_item['slug']);
-				$ntronica_children     = $ntronica_item['children'];
+				$ntronica_children     = ntronica_news_section_links($ntronica_item['children'], $ntronica_item['slug']);
 				$ntronica_has_children = ! empty($ntronica_children);
 				$ntronica_item_class   = 'sidebar__item';
 				$ntronica_link_class   = 'sidebar__link';
